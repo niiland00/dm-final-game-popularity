@@ -25,7 +25,8 @@ import requests
 RAW = Path(__file__).parents[2] / "data" / "raw"
 INTERVAL = 1.0  # 每秒最多一個請求，避免造成對方負擔
 MONTHS = 3
-MAX_FAILURES_IN_A_ROW = 10  # 超過就視為網站故障，停止執行
+MAX_FAILURES_IN_A_ROW = 10  # 連續失敗這麼多款就檢查網站是否故障
+HEALTH_CHECK_APPID = "730"  # Counter-Strike 2，一定有資料
 FIELDS = ["AppID", "Game_Name", "Release_Date"] + [
     f"Month{i}_{kind}" for i in range(1, MONTHS + 1) for kind in ("Avg", "Peak")
 ]
@@ -67,7 +68,7 @@ def select_games() -> pd.DataFrame:
 
 def fetch_months(session: requests.Session, appid: str) -> dict[pd.Period, tuple]:
     """回傳 {月份: (平均, 最高)}；SteamCharts 沒有這款遊戲時回傳空 dict。"""
-    for wait in (INTERVAL, 5, 15):
+    for wait in (INTERVAL, 3):
         time.sleep(wait)
         try:
             resp = session.get(f"https://steamcharts.com/app/{appid}", timeout=30)
@@ -100,6 +101,8 @@ def main() -> None:
     parser.add_argument("-o", "--output", type=Path, required=True)
     parser.add_argument("--limit", type=int, help="只抓前幾款，測試用")
     args = parser.parse_args()
+    # 遊戲名稱有 ® 這類字元，中文 Windows 的 cp950 輸出不了
+    sys.stdout.reconfigure(errors="replace")
 
     games = select_games().head(args.limit)
     done = set()
@@ -123,7 +126,11 @@ def main() -> None:
                 failed.append(f"{game.appID} {game.name}")
                 failures_in_a_row += 1
                 if failures_in_a_row >= MAX_FAILURES_IN_A_ROW:
-                    sys.exit("SteamCharts 連續多款抓取失敗，先停止，晚點重跑會接著抓")
+                    try:
+                        fetch_months(session, HEALTH_CHECK_APPID)
+                    except FetchError:
+                        sys.exit("SteamCharts 目前無法使用，晚點重跑會接著抓")
+                    failures_in_a_row = 0
                 continue
             failures_in_a_row = 0
             row = {

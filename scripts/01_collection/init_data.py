@@ -28,7 +28,9 @@ IGDB_KEYS = ("TWITCH_CLIENT_ID", "TWITCH_CLIENT_SECRET")
 
 def run_script(name: str, output: Path, *args: str) -> None:
     command = [sys.executable, str(SCRIPTS / name), *args, "-o", str(output)]
-    subprocess.run(command, check=True)
+    result = subprocess.run(command, check=False)
+    if result.returncode:
+        sys.exit(result.returncode)
 
 
 def fetch_twitch(output: Path) -> None:
@@ -53,6 +55,11 @@ def fetch_igdb(output: Path) -> None:
     )
 
 
+def fetch_steamcharts(output: Path) -> None:
+    print("第一次約需 60 分鐘", flush=True)
+    run_script("steamcharts_to_csv.py", output)
+
+
 def main() -> None:
     load_dotenv(ROOT / ".env")
     RAW.mkdir(parents=True, exist_ok=True)
@@ -60,6 +67,7 @@ def main() -> None:
         ("twitch_top_games_monthly.csv", fetch_twitch),
         ("steam_games.csv", fetch_steam),
         ("igdb_games_2016_2023.csv", fetch_igdb),
+        ("steamcharts_first_3_months.csv", fetch_steamcharts),
     ):
         target = RAW / name
         if target.exists():
@@ -70,10 +78,6 @@ def main() -> None:
         partial = target.with_suffix(".part")
         fetch(partial)
         partial.replace(target)
-
-    # 這支自己會跳過已抓的遊戲，所以每次都執行
-    print("抓取 steamcharts_first_3_months.csv（第一次約需 30 分鐘以上）", flush=True)
-    run_script("steamcharts_to_csv.py", RAW / "steamcharts_first_3_months.csv")
 
 
 if __name__ == "__main__":

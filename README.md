@@ -26,7 +26,7 @@
 uv run scripts/01_collection/init_data.py
 ```
 
-已經有的檔案會跳過，中斷後重跑就會接著抓。SteamCharts 每秒最多抓一款，第一次要 30 分鐘以上。
+已經有的檔案會跳過，中斷後重跑就會接著抓。SteamCharts 每秒最多抓一款，第一次約需 60 分鐘。
 
 IGDB 每次都抓最新內容，筆數可能與表中不同。要讓全組的結果一致，就由一個人抓好，把 `igdb_games_2016_2023.csv` 放進其他人的 `data/raw/`。
 
@@ -42,6 +42,7 @@ IGDB 每次都抓最新內容，筆數可能與表中不同。要讓全組的結
 使用時要注意：
 
 - Twitch 的檔案編碼是 cp1252，其他是 UTF-8。
-- Twitch 沒有遊戲編號，只能用名稱對應 IGDB；IGDB 再用 `steam_appid` 對應 Steam，一款遊戲有多個時以 `|` 分隔。
+- Twitch 沒有遊戲編號，只能用名稱對應 IGDB，會混入同名的其他遊戲，例如 Steam 上有一款遊戲就叫 Just Chatting，合併後要檢查；IGDB 再用 `steam_appid` 對應 Steam，一款遊戲有多個時以 `|` 分隔。
 - Steam 的 `tags`、`user_score`、`score_rank` 在來源版本裡幾乎沒有值。
 - Steam 的評論數、擁有者數、`peak_ccu` 與遊玩時間是抓取當下的數字，不是發售初期的。
+- SteamCharts 只抓 2016–2023 年在 Steam 發售、且能對應到 Twitch 前 200 名的遊戲，共 1,072 款。其中約 100 款的頁面固定回傳伺服器錯誤，檔案裡沒有；另有少數在發售後三個月沒有紀錄，欄位是空的。
