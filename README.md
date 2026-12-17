@@ -6,8 +6,12 @@
 
 | 路徑 | 放什麼 |
 |---|---|
-| `scripts/` | 抓取與前處理程式 |
-| `analysis/` | R 腳本、Weka 設定與分析結果 |
+| `scripts/01_collection/` | 資料蒐集：抓取四份原始資料 |
+| `scripts/02_preprocessing/` | 前處理：清理缺值與重複、統一格式 |
+| `scripts/03_transformation/` | 轉換：合併資料、產生分析用的欄位 |
+| `scripts/04_mining/` | 探勘：分類與預測模型，包含 R 腳本與 Weka 設定 |
+| `scripts/05_evaluation/` | 評估與呈現：比較模型、畫圖 |
+| `results/` | 產出的圖表與分析結果 |
 | `data/raw/` | 原始資料，由程式抓到本機，不進 git |
 | `data/processed/` | 清理、合併後給 Weka／R 用的資料，不進 git |
 
@@ -19,7 +23,7 @@
 4. 抓資料：
 
 ```
-uv run scripts/init_data.py
+uv run scripts/01_collection/init_data.py
 ```
 
 已經有的檔案會跳過，中斷後重跑就會接著抓。SteamCharts 每秒最多抓一款，第一次要 30 分鐘以上。

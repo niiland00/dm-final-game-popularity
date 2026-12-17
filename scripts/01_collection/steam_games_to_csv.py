@@ -4,8 +4,8 @@
 那兩欄會讓檔案超過 GitHub 單檔 100 MB 的上限。
 
 用法：
-    uv run scripts/steam_games_to_csv.py -o data/raw/steam_games.csv
-    uv run scripts/steam_games_to_csv.py --source 已下載.parquet -o data/raw/steam_games.csv
+    uv run scripts/01_collection/steam_games_to_csv.py -o data/raw/steam_games.csv
+    uv run scripts/01_collection/steam_games_to_csv.py --source 已下載.parquet -o data/raw/steam_games.csv
 """
 
 import argparse

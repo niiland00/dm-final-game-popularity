@@ -6,13 +6,13 @@
 
 用法：
     # 全類型、指定發售期間
-    python igdb_games_to_csv.py --start 2023-01-01 --end 2026-12-01 -o games.csv
+    uv run scripts/01_collection/igdb_games_to_csv.py --start 2023-01-01 --end 2026-12-01 -o games.csv
 
     # 全類型、不限發售日（整個 IGDB，數量很大，要跑比較久）
-    python igdb_games_to_csv.py -o all_games.csv
+    uv run scripts/01_collection/igdb_games_to_csv.py -o all_games.csv
 
     # 只要恐怖遊戲（等同舊版）
-    python igdb_games_to_csv.py --start 2023-01-01 --end 2026-12-01 --theme Horror -o horror_games.csv
+    uv run scripts/01_collection/igdb_games_to_csv.py --start 2023-01-01 --end 2026-12-01 --theme Horror -o horror_games.csv
 
 篩選之後也能在 CSV 裡做：themes、genres 欄位都是以 | 分隔的名稱，
 例如 pandas 用 df[df["themes"].str.contains("Horror")]。

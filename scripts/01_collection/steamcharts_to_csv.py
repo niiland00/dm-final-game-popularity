@@ -7,7 +7,7 @@ Twitch 與 IGDB 以正規化後的遊戲名稱對應，再用 IGDB 的 steam_app
 這些遊戲不寫入，結束時列出，重跑時會再試。
 
 用法：
-    uv run scripts/steamcharts_to_csv.py -o data/raw/steamcharts_first_3_months.csv
+    uv run scripts/01_collection/steamcharts_to_csv.py -o data/raw/steamcharts_first_3_months.csv
 """
 
 import argparse
@@ -22,7 +22,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-RAW = Path(__file__).parent.parent / "data" / "raw"
+RAW = Path(__file__).parents[2] / "data" / "raw"
 INTERVAL = 1.0  # 每秒最多一個請求，避免造成對方負擔
 MONTHS = 3
 MAX_FAILURES_IN_A_ROW = 10  # 超過就視為網站故障，停止執行

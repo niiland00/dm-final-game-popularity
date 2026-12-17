@@ -3,7 +3,7 @@
 已經有的檔案會跳過，中斷後重跑就會接著抓。
 
 用法：
-    uv run scripts/init_data.py
+    uv run scripts/01_collection/init_data.py
 """
 
 import io
@@ -16,8 +16,8 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).parent.parent
-SCRIPTS = ROOT / "scripts"
+ROOT = Path(__file__).parents[2]
+SCRIPTS = Path(__file__).parent
 RAW = ROOT / "data" / "raw"
 TWITCH_URL = (
     "https://www.kaggle.com/api/v1/datasets/download/"

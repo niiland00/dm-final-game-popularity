@@ -12,5 +12,5 @@ __pycache__/
 # Office 暫存檔
 ~$*
 
-# 資料由 scripts/init_data.py 抓到本機，不進版控
+# 資料由 scripts/01_collection/init_data.py 抓到本機，不進版控
 /data/
