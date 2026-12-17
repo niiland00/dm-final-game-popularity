@@ -1,0 +1,4 @@
+* text=auto
+# 資料檔保持原始位元組，不轉換行尾
+*.csv -text
+*.arff -text

@@ -1,0 +1,19 @@
+[project]
+name = "dm-final-game-popularity"
+version = "0.1.0"
+description = "用 Twitch、IGDB 與 Steam 資料分析遊戲發售前後的人氣"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "ruff==0.17.1",
+]

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.ruff_cache/
+.env
+
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Office 暫存檔
+~$*
+
+# 資料由 scripts/init_data.py 抓到本機，不進版控
+/data/

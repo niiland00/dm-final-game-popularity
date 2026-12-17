@@ -1,0 +1,43 @@
+# dm-final-game-popularity
+
+用 Twitch 直播數據與 IGDB、Steam 的遊戲資料，分析 2016–2023 年遊戲發售前後的人氣變化，並嘗試用發售初期的表現預測後續人氣。
+
+## 資料夾
+
+| 路徑 | 放什麼 |
+|---|---|
+| `scripts/` | 抓取與前處理程式 |
+| `analysis/` | R 腳本、Weka 設定與分析結果 |
+| `data/raw/` | 原始資料，由程式抓到本機，不進 git |
+| `data/processed/` | 清理、合併後給 Weka／R 用的資料，不進 git |
+
+## 開始使用
+
+1. 安裝 [uv](https://docs.astral.sh/uv/)。
+2. 到 [Twitch 開發者後台](https://dev.twitch.tv/console/apps)註冊一個應用程式，取得 Client ID 與 Client Secret，抓 IGDB 資料要用。
+3. 把 `.env.example` 複製成 `.env`，填入這兩個值。`.env` 不會進 git。
+4. 抓資料：
+
+```
+uv run scripts/init_data.py
+```
+
+已經有的檔案會跳過，中斷後重跑就會接著抓。SteamCharts 每秒最多抓一款，第一次要 30 分鐘以上。
+
+IGDB 每次都抓最新內容，筆數可能與表中不同。要讓全組的結果一致，就由一個人抓好，把 `igdb_games_2016_2023.csv` 放進其他人的 `data/raw/`。
+
+## 資料
+
+| 資料 | 來源 | 檔案 |
+|---|---|---|
+| Twitch 每月前 200 名遊戲（2016-01 至 2024-09） | [Kaggle](https://www.kaggle.com/datasets/rankirsh/evolution-of-top-games-on-twitch/data)，CC0 | `data/raw/twitch_top_games_monthly.csv` |
+| IGDB 遊戲資訊（125,778 款） | [IGDB API](https://api-docs.igdb.com/) | `data/raw/igdb_games_2016_2023.csv` |
+| Steam 遊戲資訊（124,146 款） | [Steam Games Dataset](https://huggingface.co/datasets/FronkonGames/steam-games-dataset)，MIT | `data/raw/steam_games.csv` |
+| SteamCharts 發售後三個月在線人數 | [SteamCharts](https://steamcharts.com/) | `data/raw/steamcharts_first_3_months.csv` |
+
+使用時要注意：
+
+- Twitch 的檔案編碼是 cp1252，其他是 UTF-8。
+- Twitch 沒有遊戲編號，只能用名稱對應 IGDB；IGDB 再用 `steam_appid` 對應 Steam，一款遊戲有多個時以 `|` 分隔。
+- Steam 的 `tags`、`user_score`、`score_rank` 在來源版本裡幾乎沒有值。
+- Steam 的評論數、擁有者數、`peak_ccu` 與遊玩時間是抓取當下的數字，不是發售初期的。
