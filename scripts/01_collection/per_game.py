@@ -17,7 +17,7 @@ from typing import Any
 
 import pandas as pd
 import requests
-from mapping import match_twitch, matched_games, read_steam
+from mapping import match_twitch, matched_games, read_steam, steam_release_dates
 
 INTERVAL = 1.0  # 每秒最多一個請求，避免造成對方負擔
 MAX_FAILURES_IN_A_ROW = 10  # 連續失敗這麼多款就檢查網站是否故障
@@ -29,11 +29,14 @@ class FetchError(Exception):
 
 
 def select_games() -> pd.DataFrame:
+    """研究範圍內的 Steam 遊戲。release_date 是對齊用的日期：有搶先體驗的是開始日。"""
     games = matched_games(match_twitch())
     appids = set(games["steam_appid"].dropna().str.split("|").explode())
     steam = read_steam(["name", "release_date"])
     games = steam[steam["appID"].isin(appids)].copy()
-    games["release_date"] = pd.to_datetime(games["release_date"], format="mixed")
+    released = pd.to_datetime(games["release_date"], format="mixed")
+    fixed = pd.to_datetime(games["appID"].map(steam_release_dates()))
+    games["release_date"] = fixed.fillna(released)
     return games[games["release_date"].dt.year.between(2016, 2023)]
 
 
@@ -61,6 +64,23 @@ def drop_partial_line(path: Path) -> None:
             f.truncate(f.read().rfind(b"\n") + 1)
 
 
+def drop_outdated(path: Path, games: pd.DataFrame) -> None:
+    """刪掉依舊發售日抓的列，讓續抓時重抓。
+
+    Release_Date 欄決定各月份的欄位對到哪個日曆月，發售日改了整列都要重算。
+    """
+    rows = pd.read_csv(path, dtype=str, keep_default_na=False)
+    current = rows["AppID"].map(
+        games.set_index("appID")["release_date"].dt.strftime("%Y-%m-%d")
+    )
+    outdated = current.notna() & (current != rows["Release_Date"])
+    if outdated.any():
+        print(f"發售日有變，重抓 {outdated.sum()} 款", flush=True)
+        part = path.with_suffix(".part")
+        rows[~outdated].to_csv(part, index=False, lineterminator="\r\n")
+        part.replace(path)
+
+
 def collect(
     description: str,
     fields: list[str],
@@ -82,6 +102,8 @@ def collect(
     games = select_games().head(args.limit)
     drop_partial_line(args.output)
     started = args.output.exists() and args.output.stat().st_size > 0
+    if started and "Release_Date" in fields:
+        drop_outdated(args.output, games)
     done = set()
     if started:
         done = set(pd.read_csv(args.output, dtype=str)["AppID"])

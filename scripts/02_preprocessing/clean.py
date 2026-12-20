@@ -104,6 +104,11 @@ def clean_steamcharts(steam: pd.DataFrame) -> pd.DataFrame:
     raw = pd.read_csv(RAW / "steamcharts_first_12_months.csv", dtype={"AppID": str})
     games = raw[raw["AppID"].isin(steam["appID"])].copy()
     report("SteamCharts 排除不在範圍內的遊戲", len(raw), len(games))
+    released = games["AppID"].map(steam.set_index("appID")["release_date"])
+    if (games["Release_Date"] != released).any():
+        raise ValueError(
+            "SteamCharts 原始檔的發售日和目前的不同，重跑 steamcharts_to_csv.py"
+        )
     first = games["Month1_Avg"].where(games["Month1_Avg"] > 0)
     games["Month3_to_Month1_Avg"] = games["Month3_Avg"] / first
     peaks = [c for c in games.columns if c.endswith("_Peak")]

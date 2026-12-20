@@ -6,6 +6,8 @@
   IGDB 記的編號有不少是舊的或記反的，不能拿來填。
 - release_date 是修正過的發售日（有搶先體驗的遊戲填開始搶先體驗那天），只用於
   Twitch 的月份對齊；release_date_source 是查證來源。一款遊戲只填在一列。
+- steam_release_date 是 steam_appid 這款在 Steam 上開始搶先體驗的日期，取代
+  Steam 資料集的正式版日期；搶先體驗不在 Steam 上的遊戲不填。
 - release_date 早於 STUDY_START 的遊戲自動排除，不必另外填原因。
 - exclude_reason 有值代表這款遊戲整個排除，只用在延續舊作、不算新遊戲的情況。
 """
@@ -67,6 +69,12 @@ def read_steam(columns: list[str]) -> pd.DataFrame:
         usecols=["appID", *columns],
         dtype={"appID": str},
     )
+
+
+def steam_release_dates() -> pd.Series:
+    """appid → 對照表指定的 Steam 對齊日。"""
+    rows = read_table(OVERRIDES).dropna(subset=["steam_release_date"])
+    return rows.set_index("steam_appid", verify_integrity=True)["steam_release_date"]
 
 
 def month_key(rows: pd.DataFrame) -> pd.Series:

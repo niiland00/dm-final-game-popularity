@@ -150,7 +150,7 @@ flowchart LR
 
 ### 月份怎麼對齊
 
-相對月份 0 是發售當月。Twitch 用 `twitch_release_date`：IGDB 的首次發售日，有搶先體驗或 IGDB 日期失真的遊戲由對照表的 `release_date` 修正。修正範圍是觀看時數前 200 名裡有搶先體驗的遊戲。搶先體驗早於 2016-01-01 開始的遊戲（例如 Rust、DayZ）和延續舊作一樣排除：它們不是研究期間的新遊戲，Twitch 資料也涵蓋不到發售初期。SteamCharts 與評論用 Steam 的發售日，所以 `panel_monthly.csv` 同一列的 Twitch 與 Steam 數字可能來自不同的日曆月（`month` 與 `steam_month`）。
+相對月份 0 是發售當月。Twitch 用 `twitch_release_date`：IGDB 的首次發售日，有搶先體驗或 IGDB 日期失真的遊戲由對照表的 `release_date` 修正。修正範圍是觀看時數前 200 名裡有搶先體驗的遊戲。搶先體驗早於 2016-01-01 開始的遊戲（例如 Rust、DayZ）和延續舊作一樣排除：它們不是研究期間的新遊戲，Twitch 資料也涵蓋不到發售初期。SteamCharts 與評論用 Steam 的發售日，搶先體驗在 Steam 上進行的遊戲用開始搶先體驗的日期（對照表的 `steam_appid`、`steam_release_date`），所以 `panel_monthly.csv` 同一列的 Twitch 與 Steam 數字可能來自不同的日曆月（`month` 與 `steam_month`）。
 
 SteamCharts 的 `Month1` 是 Steam 發售後第一個完整日曆月：
 
@@ -167,7 +167,7 @@ SteamCharts 只有 12 個月，相對月份 -3 到 -1 一律空白。
 |---|---|
 | `twitch_game_id`、`igdb_id`、`steam_appid` | 三個編號，一款遊戲以 `igdb_id` 識別；對照表指定的遊戲可能沒有 `twitch_game_id`，也可能兩款共用同一個（Overwatch 與 Overwatch 2 都是 515025），合併資料時不要拿它當唯一鍵。對不到 Steam 資料時 `steam_appid` 與所有 `steam_` 欄位空白：可能是沒出 Steam、已下架或不在 Steam 資料集，或 2024 年後才上 Steam，不能一律當成沒出 Steam。有多個 appid 時取 Steam 資料集裡評論數最多的 |
 | `name`、`game_type` | IGDB 的名稱與類型 |
-| `igdb_release_date`、`twitch_release_date`、`steam_release_date` | IGDB 首次發售日、Twitch 對齊用的發售日、Steam 發售日 |
+| `igdb_release_date`、`twitch_release_date`、`steam_release_date` | IGDB 首次發售日、Twitch 對齊用的發售日、Steam 對齊用的發售日 |
 | `release_gap_months` | Steam 發售月減 `twitch_release_date` 的月份 |
 | `steam_aligned` | 有 Steam 版時，`release_gap_months` 的絕對值小於等於 1 記 1，否則記 0；沒有 Steam 版時空白。Steam 驗證的樣本用它篩 |
 | `hypes` | IGDB 的發售前期待度 |
