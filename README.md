@@ -132,7 +132,7 @@ flowchart LR
 | `igdb_clean.csv` | 一款遊戲一列；一個分類有多筆 IGDB 時取 Main Game，其次最早發售 |
 | `steam_clean.csv` | 研究範圍內的 Steam 遊戲，加 `is_free`；不含評論數、擁有人數、`peak_ccu`、遊玩時間 |
 | `steamcharts_clean.csv` | 12 個月寬表，加 `Month3_to_Month1_Avg` |
-| `steam_reviews_clean.csv` | 從第一個有評論的月份到抓取前一個月，沒有評論的月份補 0 |
+| `steam_reviews_clean.csv` | 從第一個有評論的月份到抓取前一個月，中間沒有評論的月份補 0。原始檔沒記抓取時間，所以假設每款遊戲自己最後一個有評論的月份就是抓取當月，不納入；很久沒有新評論的遊戲會因此少掉最後一個月 |
 | `games.csv` | 分析用：一款遊戲一列 |
 | `panel_monthly.csv` | 分析用：一款遊戲一個月一列 |
 
@@ -187,4 +187,4 @@ SteamCharts 只有 12 個月，相對月份 -3 到 -1 一律空白。
 | `Avg_viewers_share`、`Avg_channels_share` | 占平台同月總量的比例 |
 | `rank200_viewers_share` | 當月第 200 名的觀眾占比，不在榜的遊戲可拿它當上限 |
 | `steam_avg_players`、`steam_peak_players` | SteamCharts 在線人數 |
-| `reviews_up`、`reviews_down` | 當月好評與負評數；第一個有評論的月份之前、抓取當月之後空白 |
+| `reviews_up`、`reviews_down` | 當月好評與負評數；第一個有評論的月份之前、該款最後一個有評論的月份起空白 |

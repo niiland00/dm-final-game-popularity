@@ -115,10 +115,11 @@ def clean_reviews(steam: pd.DataFrame) -> pd.DataFrame:
     raw = pd.read_csv(RAW / "steam_reviews_monthly.csv", dtype={"AppID": str})
     games = raw[raw["AppID"].isin(steam["appID"])]
     report("Steam 評論排除不在範圍內的遊戲（列）", len(raw), len(games))
-    # 檔案裡最晚的月份就是抓取當月；用它而不是今天，重跑結果才不會變
-    end = pd.Period(raw["Month"].max(), "M") - 1
     filled = []
     for appid, rows in games.groupby("AppID"):
+        # 原始檔沒記抓取時間，續抓的遊戲各在不同月份抓的。各款最後一個月當作它的
+        # 抓取當月（未滿一個月），不納入
+        end = pd.Period(rows["Month"].max(), "M") - 1
         months = pd.period_range(rows["Month"].min(), end, freq="M").astype(str)
         full = rows.set_index("Month").reindex(months).rename_axis("Month")
         full = full.reset_index().assign(AppID=appid)
@@ -126,7 +127,7 @@ def clean_reviews(steam: pd.DataFrame) -> pd.DataFrame:
     result = pd.concat(filled)[raw.columns]
     counts = ["Recommendations_Up", "Recommendations_Down"]
     result[counts] = result[counts].astype(int)
-    report(f"Steam 評論補 0 到 {end}（列）", len(games), len(result))
+    report("Steam 評論各款去掉最後一個月、中間補 0（列）", len(games), len(result))
     return result.sort_values(["AppID", "Month"])
 
 
