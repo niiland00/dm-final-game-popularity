@@ -1,0 +1,80 @@
+﻿feature,label,median_positive,median_negative,games_yes,positive_rate_yes,games_no,positive_rate_no
+release_month,發售月份（1–12）,8,7,,,,
+game_type,遊戲版本類型,,,,,,
+hypes,發售前期待度,9,3,,,,
+genre_adventure,類型：冒險,,,349,0.0744986,271,0.217712
+genre_arcade,類型：街機,,,39,0.0769231,581,0.141136
+genre_card_board_game,類型：卡牌與桌遊,,,20,0.25,600,0.133333
+genre_fighting,類型：格鬥,,,37,0.162162,583,0.135506
+genre_hack_and_slash_beat_em_up,類型：砍殺與清版,,,43,0.0930233,577,0.140381
+genre_indie,類型：獨立,,,239,0.0292887,381,0.204724
+genre_moba,類型：MOBA,,,4,0.25,616,0.136364
+genre_music,類型：音樂,,,9,0.222222,611,0.135843
+genre_platform,類型：平台跳躍,,,52,0.0961538,568,0.140845
+genre_point_and_click,類型：指向點擊,,,18,0,602,0.141196
+genre_puzzle,類型：解謎,,,77,0.038961,543,0.151013
+genre_quiz_trivia,類型：問答,,,1,0,619,0.137318
+genre_racing,類型：競速,,,25,0,595,0.142857
+genre_real_time_strategy_rts,類型：即時戰略,,,32,0.09375,588,0.139456
+genre_role_playing_rpg,類型：角色扮演,,,200,0.115,420,0.147619
+genre_shooter,類型：射擊,,,139,0.18705,481,0.122661
+genre_simulator,類型：模擬,,,180,0.105556,440,0.15
+genre_sport,類型：運動,,,65,0.307692,555,0.117117
+genre_strategy,類型：策略,,,153,0.124183,467,0.141328
+genre_tactical,類型：戰術,,,39,0.153846,581,0.135972
+genre_turn_based_strategy_tbs,類型：回合制策略,,,34,0.235294,586,0.131399
+genre_visual_novel,類型：視覺小說,,,8,0,612,0.138889
+theme_4x_explore_expand_exploit_and_exterminate,題材：4X,,,7,0,613,0.138662
+theme_action,題材：動作,,,429,0.118881,191,0.17801
+theme_business,題材：經營,,,27,0.148148,593,0.136594
+theme_comedy,題材：喜劇,,,50,0.06,570,0.14386
+theme_drama,題材：劇情,,,33,0.0606061,587,0.141397
+theme_educational,題材：教育,,,4,0,616,0.137987
+theme_fantasy,題材：奇幻,,,177,0.158192,443,0.128668
+theme_historical,題材：歷史,,,45,0.155556,575,0.135652
+theme_horror,題材：恐怖,,,82,0.097561,538,0.143123
+theme_kids,題材：兒童,,,23,0.173913,597,0.135678
+theme_mystery,題材：懸疑,,,45,0.0222222,575,0.146087
+theme_non_fiction,題材：寫實,,,39,0.307692,581,0.125645
+theme_open_world,題材：開放世界,,,107,0.102804,513,0.14425
+theme_party,題材：派對,,,21,0.238095,599,0.133556
+theme_romance,題材：戀愛,,,5,0.2,615,0.136585
+theme_sandbox,題材：沙盒,,,55,0.109091,565,0.139823
+theme_science_fiction,題材：科幻,,,141,0.12766,479,0.139875
+theme_stealth,題材：潛行,,,34,0.0882353,586,0.139932
+theme_survival,題材：生存,,,98,0.102041,522,0.143678
+theme_thriller,題材：驚悚,,,24,0,596,0.142617
+theme_warfare,題材：戰爭,,,43,0.232558,577,0.129983
+mode_battle_royale,模式：大逃殺,,,19,0.315789,601,0.131448
+mode_co_operative,模式：合作,,,248,0.189516,372,0.102151
+mode_massively_multiplayer_online_mmo,模式：大型多人線上,,,50,0.12,570,0.138596
+mode_multiplayer,模式：多人,,,355,0.208451,265,0.0415094
+mode_single_player,模式：單人,,,559,0.143113,61,0.0819672
+mode_split_screen,模式：分割畫面,,,34,0.205882,586,0.133106
+perspective_auditory,視角：聽覺,,,1,1,619,0.135703
+perspective_bird_view_isometric,視角：俯瞰／等角,,,156,0.160256,464,0.12931
+perspective_first_person,視角：第一人稱,,,179,0.134078,441,0.138322
+perspective_side_view,視角：側視,,,99,0.0909091,521,0.145873
+perspective_text,視角：文字,,,20,0.2,600,0.135
+perspective_third_person,視角：第三人稱,,,257,0.171206,363,0.112948
+perspective_virtual_reality,視角：虛擬實境,,,17,0.117647,603,0.137645
+listed_m0,第 0 月在榜,,,542,0.151292,78,0.0384615
+log_viewers_share_m0,第 0 月觀眾占比,-2.08263,-3.08345,,,,
+channels_share_m0,第 0 月頻道數占比,0.00557232,0.000411593,,,,
+viewer_ratio_m0,第 0 月每台平均觀眾,43.725,60.155,,,,
+peak_ratio_m0,第 0 月最高／平均觀看人數,9.25803,34.2839,,,,
+listed_m1,第 1 月在榜,,,389,0.215938,231,0.004329
+log_viewers_share_m1,第 1 月觀眾占比,-2.37984,-3.20343,,,,
+channels_share_m1,第 1 月頻道數占比,0.00462326,0.000597729,,,,
+viewer_ratio_m1,第 1 月每台平均觀眾,28.495,35.8,,,,
+peak_ratio_m1,第 1 月最高／平均觀看人數,7.15176,26.3936,,,,
+listed_m2,第 2 月在榜,,,183,0.437158,437,0.0114416
+log_viewers_share_m2,第 2 月觀眾占比,-2.70598,-3.30663,,,,
+channels_share_m2,第 2 月頻道數占比,0.00289354,0.000603104,,,,
+viewer_ratio_m2,第 2 月每台平均觀眾,21.975,24.21,,,,
+peak_ratio_m2,第 2 月最高／平均觀看人數,9.12191,23.1138,,,,
+listed_m3,第 3 月在榜,,,140,0.592857,480,0.00416667
+log_viewers_share_m3,第 3 月觀眾占比,-2.90007,-3.34776,,,,
+channels_share_m3,第 3 月頻道數占比,0.00181676,0.000626062,,,,
+viewer_ratio_m3,第 3 月每台平均觀眾,20.54,26.04,,,,
+peak_ratio_m3,第 3 月最高／平均觀看人數,10.295,22.8882,,,,

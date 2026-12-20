@@ -1,0 +1,80 @@
+﻿feature,label,source_month,month1_version,month3_version,naive_bayes,known_because
+release_month,發售月份（1–12）,發售時,True,True,True,發售日本身
+game_type,遊戲版本類型,發售時,True,True,True,本體、重製等，發售時已經決定
+hypes,發售前期待度,發售時,True,True,True,IGDB 定義為發售前的追蹤人數
+genre_adventure,類型：冒險,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_arcade,類型：街機,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_card_board_game,類型：卡牌與桌遊,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_fighting,類型：格鬥,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_hack_and_slash_beat_em_up,類型：砍殺與清版,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_indie,類型：獨立,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_moba,類型：MOBA,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_music,類型：音樂,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_platform,類型：平台跳躍,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_point_and_click,類型：指向點擊,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_puzzle,類型：解謎,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_quiz_trivia,類型：問答,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_racing,類型：競速,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_real_time_strategy_rts,類型：即時戰略,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_role_playing_rpg,類型：角色扮演,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_shooter,類型：射擊,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_simulator,類型：模擬,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_sport,類型：運動,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_strategy,類型：策略,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_tactical,類型：戰術,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_turn_based_strategy_tbs,類型：回合制策略,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+genre_visual_novel,類型：視覺小說,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_4x_explore_expand_exploit_and_exterminate,題材：4X,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_action,題材：動作,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_business,題材：經營,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_comedy,題材：喜劇,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_drama,題材：劇情,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_educational,題材：教育,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_fantasy,題材：奇幻,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_historical,題材：歷史,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_horror,題材：恐怖,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_kids,題材：兒童,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_mystery,題材：懸疑,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_non_fiction,題材：寫實,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_open_world,題材：開放世界,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_party,題材：派對,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_romance,題材：戀愛,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_sandbox,題材：沙盒,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_science_fiction,題材：科幻,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_stealth,題材：潛行,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_survival,題材：生存,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_thriller,題材：驚悚,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+theme_warfare,題材：戰爭,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+mode_battle_royale,模式：大逃殺,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+mode_co_operative,模式：合作,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+mode_massively_multiplayer_online_mmo,模式：大型多人線上,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+mode_multiplayer,模式：多人,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+mode_single_player,模式：單人,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+mode_split_screen,模式：分割畫面,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+perspective_auditory,視角：聽覺,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+perspective_bird_view_isometric,視角：俯瞰／等角,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+perspective_first_person,視角：第一人稱,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+perspective_side_view,視角：側視,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+perspective_text,視角：文字,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+perspective_third_person,視角：第三人稱,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+perspective_virtual_reality,視角：虛擬實境,發售時,True,True,True,遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）
+listed_m0,第 0 月在榜,第 0 月,True,True,True,第 0 個月結束時，該月榜單已經公布
+log_viewers_share_m0,第 0 月觀眾占比,第 0 月,True,True,True,第 0 個月結束時，該月榜單已經公布
+channels_share_m0,第 0 月頻道數占比,第 0 月,True,True,False,第 0 個月結束時，該月榜單已經公布
+viewer_ratio_m0,第 0 月每台平均觀眾,第 0 月,True,True,True,第 0 個月結束時，該月榜單已經公布
+peak_ratio_m0,第 0 月最高／平均觀看人數,第 0 月,True,True,True,第 0 個月結束時，該月榜單已經公布
+listed_m1,第 1 月在榜,第 1 月,True,True,True,第 1 個月結束時，該月榜單已經公布
+log_viewers_share_m1,第 1 月觀眾占比,第 1 月,True,True,True,第 1 個月結束時，該月榜單已經公布
+channels_share_m1,第 1 月頻道數占比,第 1 月,True,True,False,第 1 個月結束時，該月榜單已經公布
+viewer_ratio_m1,第 1 月每台平均觀眾,第 1 月,True,True,True,第 1 個月結束時，該月榜單已經公布
+peak_ratio_m1,第 1 月最高／平均觀看人數,第 1 月,True,True,True,第 1 個月結束時，該月榜單已經公布
+listed_m2,第 2 月在榜,第 2 月,False,True,True,第 2 個月結束時，該月榜單已經公布
+log_viewers_share_m2,第 2 月觀眾占比,第 2 月,False,True,True,第 2 個月結束時，該月榜單已經公布
+channels_share_m2,第 2 月頻道數占比,第 2 月,False,True,False,第 2 個月結束時，該月榜單已經公布
+viewer_ratio_m2,第 2 月每台平均觀眾,第 2 月,False,True,True,第 2 個月結束時，該月榜單已經公布
+peak_ratio_m2,第 2 月最高／平均觀看人數,第 2 月,False,True,True,第 2 個月結束時，該月榜單已經公布
+listed_m3,第 3 月在榜,第 3 月,False,True,True,第 3 個月結束時，該月榜單已經公布
+log_viewers_share_m3,第 3 月觀眾占比,第 3 月,False,True,True,第 3 個月結束時，該月榜單已經公布
+channels_share_m3,第 3 月頻道數占比,第 3 月,False,True,False,第 3 個月結束時，該月榜單已經公布
+viewer_ratio_m3,第 3 月每台平均觀眾,第 3 月,False,True,True,第 3 個月結束時，該月榜單已經公布
+peak_ratio_m3,第 3 月最高／平均觀看人數,第 3 月,False,True,True,第 3 個月結束時，該月榜單已經公布

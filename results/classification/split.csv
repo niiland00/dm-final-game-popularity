@@ -1,0 +1,4 @@
+﻿set,games,positives,positive_rate,release_from,release_to
+train,620,85,0.137097,2016-01,2019-12
+gap,130,16,0.123077,2020-01,2020-12
+test,388,42,0.108247,2021-01,2023-09
