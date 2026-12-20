@@ -165,7 +165,7 @@ SteamCharts 只有 12 個月，相對月份 -3 到 -1 一律空白。
 
 | 欄位 | 說明 |
 |---|---|
-| `twitch_game_id`、`igdb_id`、`steam_appid` | 三個編號，一款遊戲以 `igdb_id` 識別；對照表指定的遊戲可能沒有 `twitch_game_id`。對不到 Steam 資料時 `steam_appid` 與所有 `steam_` 欄位空白：可能是沒出 Steam、已下架或不在 Steam 資料集，或 2024 年後才上 Steam，不能一律當成沒出 Steam。有多個 appid 時取 Steam 資料集裡評論數最多的 |
+| `twitch_game_id`、`igdb_id`、`steam_appid` | 三個編號，一款遊戲以 `igdb_id` 識別；對照表指定的遊戲可能沒有 `twitch_game_id`，也可能兩款共用同一個（Overwatch 與 Overwatch 2 都是 515025），合併資料時不要拿它當唯一鍵。對不到 Steam 資料時 `steam_appid` 與所有 `steam_` 欄位空白：可能是沒出 Steam、已下架或不在 Steam 資料集，或 2024 年後才上 Steam，不能一律當成沒出 Steam。有多個 appid 時取 Steam 資料集裡評論數最多的 |
 | `name`、`game_type` | IGDB 的名稱與類型 |
 | `igdb_release_date`、`twitch_release_date`、`steam_release_date` | IGDB 首次發售日、Twitch 對齊用的發售日、Steam 發售日 |
 | `release_gap_months` | Steam 發售月減 `twitch_release_date` 的月份 |
