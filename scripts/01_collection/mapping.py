@@ -8,8 +8,9 @@
   Twitch 的月份對齊；release_date_source 是日期的實際出處。一款遊戲只填在一列。
   early_access_review.csv 判為搶先體驗的遊戲都必須填。
 - steam_appid 有值代表搶先體驗在 Steam 上進行，這款 Steam 的對齊日改用開始日。
-  Steam 上的開始日就是 release_date；只有 Steam 晚了超過 SAME_START_DAYS 天
-  （先在別的平台開始）才另外填 steam_release_date，出處是 Steam 評論圖表第一天。
+  Steam 上的開始日就是 release_date；只有 Steam 晚到不同月份（先在別的平台開始）
+  才另外填 steam_release_date，出處是 Steam 評論圖表第一天。release_date 是最早的
+  開始日，steam_release_date 不能比它早。
 - 對齊日（release_date，沒填就用 IGDB 的 first_release_date）不在
   STUDY_START（含）到 STUDY_END（不含）之間的遊戲自動排除，不必另外填原因。
 - exclude_reason 有值代表這款遊戲整個排除，只用在延續舊作、不算新遊戲的情況。
@@ -27,8 +28,6 @@ OVERRIDES = Path(__file__).parent / "twitch_igdb_overrides.csv"
 REVIEW = Path(__file__).parent / "early_access_review.csv"
 STUDY_START = "2016-01-01"
 STUDY_END = "2024-01-01"
-# 兩個平台的開始日在這個天數內算同一次開始（各來源的時區與記法差一兩天）
-SAME_START_DAYS = 31
 
 
 def read_twitch(path: Path = RAW / "twitch_top_games_monthly.csv") -> pd.DataFrame:
@@ -79,19 +78,27 @@ def read_steam(columns: list[str]) -> pd.DataFrame:
 
 
 def read_overrides() -> pd.DataFrame:
-    """對照表；同一件事有兩種寫法、或和查證清單對不起來時丟例外。"""
+    """對照表；同一件事有兩種寫法、規則互相矛盾、或和查證清單對不起來時丟例外。"""
     rows = read_table(OVERRIDES)
     on_steam = rows["steam_appid"].notna()
     if (rows["steam_release_date"].notna() & ~on_steam).any():
         raise ValueError("steam_release_date 要和 steam_appid 一起填")
-    gap = pd.to_datetime(rows["steam_release_date"]) - pd.to_datetime(
-        rows["release_date"]
+    steam, first = rows["steam_release_date"], rows["release_date"]
+    # 月份對齊只看到月，同月的兩個日期是同一件事
+    wrong = (steam.str[:7] == first.str[:7]) | (steam < first)
+    wrong |= on_steam & first.isna()
+    if wrong.any():
+        names = rows.loc[wrong, "Game"].tolist()
+        raise ValueError(
+            f"release_date 填最早的開始日，Steam 晚到不同月份才另外填：{names}"
+        )
+    out_of_range = first.notna() & ~first.between(
+        STUDY_START, STUDY_END, inclusive="left"
     )
-    repeated = gap.abs() <= pd.Timedelta(days=SAME_START_DAYS)
-    missing = on_steam & rows["release_date"].isna()
-    if (repeated | missing).any():
-        names = rows.loc[repeated | missing, "Game"].tolist()
-        raise ValueError(f"搶先體驗開始日只填 release_date：{names}")
+    both = rows["exclude_reason"].notna() & out_of_range
+    if both.any():
+        names = rows.loc[both, "Game"].tolist()
+        raise ValueError(f"研究期間外的遊戲由發售日排除，不填 exclude_reason：{names}")
 
     review = read_table(REVIEW)
     early = review.loc[review["verdict"] == "搶先體驗", "igdb_id"]

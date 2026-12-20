@@ -3,6 +3,7 @@
 --end 之後才推出正式版、或沒有正式發售日的遊戲，只要搶先體驗在 --end 之前開始，
 也會收進來；first_release_date 不含搶先體驗，只看它會整款漏掉。這些遊戲不受
 --start 限制，是否早於研究起點由對照表的發售日判斷。
+--id 指定的遊戲不論日期都收：付費測試 IGDB 不一定記成 Early Access。
 
 金鑰見 twitch_auth.py。
 
@@ -24,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import itertools
 import time
 from collections.abc import Iterator
 from datetime import UTC, datetime
@@ -184,6 +186,11 @@ def starts_early_access_before(game: dict[str, Any], end: int) -> bool:
     )
 
 
+def iter_ids(client: IGDBClient, ids: list[int]) -> Iterator[list[dict[str, Any]]]:
+    for batch in itertools.batched(ids, PAGE_SIZE):
+        yield from client.iter_games(GAME_FIELDS, f"id = ({','.join(map(str, batch))})")
+
+
 def category_filters(client: IGDBClient, args: argparse.Namespace) -> list[str]:
     parts: list[str] = []
     if args.theme:
@@ -208,9 +215,13 @@ def iter_selected(
     print(f"篩選條件：{condition or '無（全部遊戲）'}")
     yield from client.iter_games(GAME_FIELDS, condition)
 
-    if not args.end:
-        return
-    end = to_unix(args.end)
+    if args.end:
+        yield from iter_later_early_access(client, to_unix(args.end), filters)
+
+
+def iter_later_early_access(
+    client: IGDBClient, end: int, filters: list[str]
+) -> Iterator[list[dict[str, Any]]]:
     later = f"(first_release_date = null | first_release_date >= {end})"
     condition = " & ".join([f"release_dates.status = {EARLY_ACCESS}", later, *filters])
     print(f"補收搶先體驗遊戲：{condition}")
@@ -232,6 +243,9 @@ def main() -> None:
         action="append",
         help="只要含此 genre 的遊戲，可重複指定（任一符合即可）",
     )
+    parser.add_argument(
+        "--id", type=int, action="append", help="另外一定要收的遊戲 id，可重複指定"
+    )
     parser.add_argument("-o", "--output", default="games.csv")
     args = parser.parse_args()
 
@@ -243,8 +257,12 @@ def main() -> None:
         args.output, "w", newline="", encoding="utf-8-sig"
     ) as f:  # utf-8-sig：Excel 開啟不會亂碼
         writer: csv.DictWriter | None = None
-        for page in iter_selected(client, args):
-            rows = [flatten(g) for g in page]
+        seen: set[int] = set()
+        for page in itertools.chain(
+            iter_selected(client, args), iter_ids(client, args.id or [])
+        ):
+            rows = [flatten(g) for g in page if g["id"] not in seen]
+            seen.update(g["id"] for g in page)
             if not rows:
                 continue
             if writer is None:

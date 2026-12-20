@@ -16,6 +16,7 @@ from pathlib import Path
 
 import requests
 from dotenv import load_dotenv
+from mapping import OVERRIDES, STUDY_END, STUDY_START, read_table
 from twitch_auth import KEYS
 
 ROOT = Path(__file__).parents[2]
@@ -60,8 +61,15 @@ def require_keys() -> None:
 
 def fetch_igdb(output: Path) -> None:
     require_keys()
+    listed = read_table(OVERRIDES)["igdb_id"].unique()
     run_script(
-        "igdb_games_to_csv.py", output, "--start", "2016-01-01", "--end", "2024-01-01"
+        "igdb_games_to_csv.py",
+        output,
+        "--start",
+        STUDY_START,
+        "--end",
+        STUDY_END,
+        *(f"--id={i}" for i in listed),
     )
 
 
