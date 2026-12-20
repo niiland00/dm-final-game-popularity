@@ -116,7 +116,7 @@ IGDB 每次都抓最新內容，筆數可能與表中不同。要讓全組的結
 - Steam 的 `tags`、`user_score`、`score_rank` 在來源版本裡幾乎沒有值。
 - Steam 的評論數、擁有者數、`peak_ccu` 與遊玩時間是抓取當下的數字，不是發售初期的。
 - SteamCharts 與 Steam 評論數只抓 2016–2023 年在 Steam 發售或開始搶先體驗、且能對應到 Twitch 前 200 名的遊戲。檔案裡可能有目前選樣以外的遊戲，前處理時排除。
-- SteamCharts 約有 60 款的頁面固定回傳 HTTP 500，檔案裡沒有，每次抓到的款式可能略有不同；另有遊戲在發售後某些月份沒有紀錄，欄位是空的。`Month1` 是發售後第一個完整日曆月。
+- SteamCharts 約有 60 款的頁面固定回傳 HTTP 500，檔案裡沒有，每次抓到的款式可能略有不同；另有遊戲在發售後某些月份沒有紀錄，欄位是空的。`Month1` 是發售後第一個完整日曆月。`init_data.py` 遇到檔案已存在會跳過，要重試失敗的遊戲請直接重跑：`uv run scripts/01_collection/steamcharts_to_csv.py -o data/raw/steamcharts_first_12_months.csv`。
 - Steam 評論數是一款遊戲一個月一列（`Month` 為 UTC 的 `YYYY-MM`），包含所有語言，含發售當月與更早的搶先體驗期間。最後一個月是抓取當月，未滿一個月。沒有評論的月份不會有列，月份並不連續，分析時要補 0。
 - Steam 評論數的加總和 `steam_games.csv` 的 `positive`、`negative` 不相等：抓取時間不同，部分遊戲的差距超過三成，兩者不要混用。
 - 少數遊戲（剛發售或已下架）的評論圖表只有週彙整或沒有內容，Steam 評論數檔案裡沒有。
