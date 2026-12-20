@@ -1,0 +1,6 @@
+﻿group,all_games,sample_games,sample_positives,sample_positive_rate,train_games,train_positives,train_positive_rate,test_games,test_positives,test_positive_rate
+從未上榜,110,0,0,,0,0,,0,0,
+只上榜 1 個月,620,534,0,0,273,0,0,196,0,0
+短暫上榜,466,428,9,0.021028,245,7,0.0285714,138,1,0.00724638
+多月在榜,143,135,93,0.688889,76,52,0.684211,47,34,0.723404
+高占比常駐,42,41,41,1,26,26,1,7,7,1
