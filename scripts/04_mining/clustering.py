@@ -1,7 +1,6 @@
 """熱度曲線分群：兩個人工標示組，其餘用 KMeans（高斯混合模型的 EM 對照）。"""
 
 from itertools import combinations
-from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -13,7 +12,6 @@ from sklearn.metrics import adjusted_rand_score
 from sklearn.mixture import GaussianMixture
 from sklearn.preprocessing import minmax_scale
 
-OUT = Path(__file__).parents[2] / "results" / "clustering"
 # 分群輸入是相對月份 0–9；對照版本用 0–12
 INPUT_MONTHS = 10
 KS = range(2, 9)
@@ -152,7 +150,6 @@ def stability_chart(table: pd.DataFrame, games: int) -> None:
         "群數與亂數種子的穩定性",
         f"第 0–9 月至少上榜 2 個月的 {games} 款遊戲；每個群數用 {len(SEEDS)} 個種子。"
         "adjusted Rand index 1 代表分組完全相同，0 代表和隨機分組差不多。",
-        OUT,
     )
 
 
@@ -209,7 +206,6 @@ def curve_chart(table: pd.DataFrame, sizes: pd.Series) -> None:
         f"分成 {CHOSEN_K} 群。灰底的第 10–12 月不是分群輸入。"
         "各月分母是榜單涵蓋到該月的遊戲；占比只算當月在榜的遊戲。"
         f"空心點的中位數不到 {FEW_GAMES} 款算出，各月款數見 curves.csv。",
-        OUT,
     )
 
 
@@ -227,7 +223,7 @@ def run(games: pd.DataFrame, panel: pd.DataFrame) -> pd.DataFrame:
     long = long.loc[long.index.intersection(main.index)]
 
     stability = stability_table(values)
-    save_table(stability, "stability", OUT)
+    save_table(stability, "stability")
     stability_chart(stability, len(main))
 
     def clusters(table: pd.DataFrame, method: str, source: np.ndarray) -> pd.Series:
@@ -250,7 +246,6 @@ def run(games: pd.DataFrame, panel: pd.DataFrame) -> pd.DataFrame:
             columns=["compared_with_main", "games", "ari", "same_cluster_ratio"],
         ),
         "comparison",
-        OUT,
     )  # fmt: skip
     overlap = []
     for c in range(1, CHOSEN_K + 1):
@@ -264,7 +259,6 @@ def run(games: pd.DataFrame, panel: pd.DataFrame) -> pd.DataFrame:
             columns=["group", "games_9", "games_13", "games_both", "jaccard"],
         ),
         "overlap_13_months",
-        OUT,
     )
 
     order = [NEVER, ONCE, *NAMES]
@@ -277,7 +271,6 @@ def run(games: pd.DataFrame, panel: pd.DataFrame) -> pd.DataFrame:
     save_table(
         vectors.assign(name=names).reset_index()[["igdb_id", "name", *vectors.columns]],
         "inputs",
-        OUT,
     )
     assignments = pd.DataFrame(
         {
@@ -289,8 +282,8 @@ def run(games: pd.DataFrame, panel: pd.DataFrame) -> pd.DataFrame:
             "cluster_normalized": scaled.astype("Int64").reindex(vectors.index),
         }
     ).rename_axis("igdb_id")
-    save_table(assignments.reset_index(), "groups", OUT)
+    save_table(assignments.reset_index(), "groups")
     curves = curve_table(panel, groups)
-    save_table(curves, "curves", OUT)
+    save_table(curves, "curves")
     curve_chart(curves, groups.value_counts(sort=False))
     return assignments

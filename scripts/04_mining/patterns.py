@@ -12,11 +12,12 @@ from samples import read
 
 def main() -> None:
     games, panel = read("games"), read("panel_monthly")
-    plot.setup()
+    plot.setup("clustering")
     assignments = clustering.run(games, panel)
+    plot.setup("rules")
     rules.run(games, assignments)
     print(assignments["group"].value_counts(sort=False).to_string())
-    print(f"輸出到 {clustering.OUT.parent}")
+    print(f"輸出到 {plot.RESULTS}")
 
 
 if __name__ == "__main__":

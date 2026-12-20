@@ -4,14 +4,11 @@
 「無」的欄位若也當成項目，項目集組合會爆炸。
 """
 
-from pathlib import Path
-
 import numpy as np
 import pandas as pd
 from mlxtend.frequent_patterns import apriori, association_rules
 from plot import save_table
 
-OUT = Path(__file__).parents[2] / "results" / "rules"
 PREFIXES = ("genre_", "theme_", "mode_", "perspective_")
 HYPES_TREATMENTS = {"zero": "缺值當 0", "missing": "缺值當缺值"}
 HYPES_LEVELS = {"low": "低", "mid": "中", "high": "高"}
@@ -199,8 +196,8 @@ def run(games: pd.DataFrame, assignments: pd.DataFrame) -> None:
             table["group"], categories=groups.cat.categories
         )
         table = table.sort_values("group", kind="stable")
-        save_table(table, f"rules_hypes_{treatment}", OUT)
-        save_table(top_rules(table), f"top_rules_hypes_{treatment}", OUT)
+        save_table(table, f"rules_hypes_{treatment}")
+        save_table(top_rules(table), f"top_rules_hypes_{treatment}")
         solid = (table["few"] == 0) & (table["unstable_lift"] == 0)
         summary.append(
             {
@@ -214,5 +211,5 @@ def run(games: pd.DataFrame, assignments: pd.DataFrame) -> None:
                 "rules_solid_lift_above_1": int((solid & (table["lift"] > 1)).sum()),
             }
         )
-    save_table(pd.DataFrame(summary), "summary", OUT)
-    save_table(pd.DataFrame(sensitivity), "robustness_hypes_high", OUT)
+    save_table(pd.DataFrame(summary), "summary")
+    save_table(pd.DataFrame(sensitivity), "robustness_hypes_high")

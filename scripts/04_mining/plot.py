@@ -1,4 +1,4 @@
-"""描述分析共用的圖表樣式與輸出。"""
+"""各分析共用的圖表樣式與輸出。"""
 
 import textwrap
 import warnings
@@ -13,7 +13,9 @@ import pandas as pd
 from matplotlib import font_manager
 from matplotlib.ticker import FuncFormatter, NullFormatter
 
-OUT = Path(__file__).parents[2] / "results" / "describe"
+RESULTS = Path(__file__).parents[2] / "results"
+# setup() 指定的輸出資料夾；沒呼叫就存檔會直接出錯
+OUT: Path | None = None
 
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
@@ -23,7 +25,10 @@ percent = FuncFormatter(lambda value, _: f"{value * 100:g}%")
 plain = FuncFormatter(lambda value, _: f"{value:g}")
 
 
-def setup() -> None:
+def setup(name: str) -> None:
+    """套用樣式，之後的圖表寫到 results/<name>/。"""
+    global OUT
+    OUT = RESULTS / name
     installed = {font.name for font in font_manager.fontManager.ttflist}
     family = next((name for name in FONTS if name in installed), None)
     if family is None:
@@ -61,7 +66,7 @@ def share_ticks(axis, ticks: list[float]) -> None:
     axis.set_minor_formatter(NullFormatter())
 
 
-def save_figure(figure, name: str, title: str, note: str, out: Path = OUT) -> None:
+def save_figure(figure, name: str, title: str, note: str) -> None:
     """加上標題與圖說後存成 PNG。圖說一個全形字算一格，依圖寬換行。"""
     width = int(figure.get_figwidth() * 72 / 9.5)
     lines = [
@@ -73,17 +78,17 @@ def save_figure(figure, name: str, title: str, note: str, out: Path = OUT) -> No
     figure.text(
         0.01, -extra, "\n".join(lines), fontsize=9, color=MUTED, va="bottom", ha="left"
     )
-    out.mkdir(parents=True, exist_ok=True)
-    figure.savefig(out / f"{name}.png", bbox_inches="tight", facecolor="white")
+    OUT.mkdir(parents=True, exist_ok=True)
+    figure.savefig(OUT / f"{name}.png", bbox_inches="tight", facecolor="white")
     plt.close(figure)
 
 
-def save_table(table: pd.DataFrame, name: str, out: Path = OUT) -> None:
-    out.mkdir(parents=True, exist_ok=True)
+def save_table(table: pd.DataFrame, name: str, float_format: str = "%.6g") -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
     table.to_csv(
-        out / f"{name}.csv",
+        OUT / f"{name}.csv",
         index=False,
         encoding="utf-8-sig",
-        float_format="%.6g",
+        float_format=float_format,
         lineterminator="\n",
     )

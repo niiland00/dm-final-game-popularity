@@ -1,0 +1,297 @@
+﻿version,balance,feature,label,share
+month1,none,channels_share_m1,第 1 月頻道數占比,0.126331
+month1,none,peak_ratio_m0,第 0 月最高／平均觀看人數,0.115509
+month1,none,log_viewers_share_m1,第 1 月觀眾占比,0.113006
+month1,none,peak_ratio_m1,第 1 月最高／平均觀看人數,0.108911
+month1,none,channels_share_m0,第 0 月頻道數占比,0.0852818
+month1,none,log_viewers_share_m0,第 0 月觀眾占比,0.0685653
+month1,none,viewer_ratio_m1,第 1 月每台平均觀眾,0.0551653
+month1,none,viewer_ratio_m0,第 0 月每台平均觀眾,0.039334
+month1,none,hypes,發售前期待度,0.0283209
+month1,none,release_month,發售月份（1–12）,0.0250068
+month1,none,mode_multiplayer,模式：多人,0.0157824
+month1,none,genre_adventure,類型：冒險,0.0153663
+month1,none,genre_indie,類型：獨立,0.0118655
+month1,none,listed_m1,第 1 月在榜,0.0114473
+month1,none,genre_sport,類型：運動,0.0080847
+month1,none,game_type,遊戲版本類型,0.00778255
+month1,none,theme_action,題材：動作,0.00742505
+month1,none,genre_role_playing_rpg,類型：角色扮演,0.00707405
+month1,none,perspective_text,視角：文字,0.00689298
+month1,none,theme_open_world,題材：開放世界,0.00637785
+month1,none,mode_co_operative,模式：合作,0.00627242
+month1,none,genre_card_board_game,類型：卡牌與桌遊,0.00597406
+month1,none,perspective_third_person,視角：第三人稱,0.005968
+month1,none,perspective_first_person,視角：第一人稱,0.00545177
+month1,none,genre_simulator,類型：模擬,0.00519533
+month1,none,genre_shooter,類型：射擊,0.0048566
+month1,none,theme_fantasy,題材：奇幻,0.00479184
+month1,none,genre_strategy,類型：策略,0.00452629
+month1,none,genre_music,類型：音樂,0.00445588
+month1,none,theme_science_fiction,題材：科幻,0.00443044
+month1,none,mode_massively_multiplayer_online_mmo,模式：大型多人線上,0.004178
+month1,none,mode_battle_royale,模式：大逃殺,0.00414293
+month1,none,theme_warfare,題材：戰爭,0.00408227
+month1,none,perspective_bird_view_isometric,視角：俯瞰／等角,0.00405179
+month1,none,genre_tactical,類型：戰術,0.00378743
+month1,none,perspective_auditory,視角：聽覺,0.00373536
+month1,none,theme_survival,題材：生存,0.00364424
+month1,none,theme_party,題材：派對,0.00338802
+month1,none,mode_single_player,模式：單人,0.00337735
+month1,none,theme_non_fiction,題材：寫實,0.00325719
+month1,none,genre_turn_based_strategy_tbs,類型：回合制策略,0.00302528
+month1,none,theme_horror,題材：恐怖,0.0028113
+month1,none,genre_hack_and_slash_beat_em_up,類型：砍殺與清版,0.00269062
+month1,none,theme_kids,題材：兒童,0.00265933
+month1,none,mode_split_screen,模式：分割畫面,0.00265326
+month1,none,perspective_side_view,視角：側視,0.00257574
+month1,none,theme_comedy,題材：喜劇,0.0025065
+month1,none,theme_business,題材：經營,0.00248836
+month1,none,theme_historical,題材：歷史,0.00233906
+month1,none,genre_real_time_strategy_rts,類型：即時戰略,0.00219299
+month1,none,genre_fighting,類型：格鬥,0.00217612
+month1,none,theme_drama,題材：劇情,0.00213092
+month1,none,genre_platform,類型：平台跳躍,0.00212598
+month1,none,genre_arcade,類型：街機,0.00206433
+month1,none,listed_m0,第 0 月在榜,0.00185841
+month1,none,theme_sandbox,題材：沙盒,0.00181488
+month1,none,theme_stealth,題材：潛行,0.00157116
+month1,none,genre_puzzle,類型：解謎,0.00155337
+month1,none,genre_racing,類型：競速,0.00152493
+month1,none,theme_mystery,題材：懸疑,0.00132371
+month1,none,perspective_virtual_reality,視角：虛擬實境,0.0009208
+month1,none,genre_moba,類型：MOBA,0.000828969
+month1,none,theme_romance,題材：戀愛,0.000640263
+month1,none,theme_thriller,題材：驚悚,0.000192956
+month1,none,theme_4x_explore_expand_exploit_and_exterminate,題材：4X,0.000168914
+month1,none,genre_point_and_click,類型：指向點擊,4.59608e-05
+month1,none,theme_educational,題材：教育,1.83535e-05
+month1,none,genre_quiz_trivia,類型：問答,0
+month1,none,genre_visual_novel,類型：視覺小說,0
+month1,balanced,log_viewers_share_m1,第 1 月觀眾占比,0.135676
+month1,balanced,peak_ratio_m0,第 0 月最高／平均觀看人數,0.120455
+month1,balanced,channels_share_m1,第 1 月頻道數占比,0.110411
+month1,balanced,peak_ratio_m1,第 1 月最高／平均觀看人數,0.0951123
+month1,balanced,channels_share_m0,第 0 月頻道數占比,0.0740122
+month1,balanced,log_viewers_share_m0,第 0 月觀眾占比,0.0608899
+month1,balanced,viewer_ratio_m1,第 1 月每台平均觀眾,0.0567567
+month1,balanced,viewer_ratio_m0,第 0 月每台平均觀眾,0.0349067
+month1,balanced,listed_m1,第 1 月在榜,0.0294331
+month1,balanced,hypes,發售前期待度,0.0276725
+month1,balanced,mode_multiplayer,模式：多人,0.0259317
+month1,balanced,release_month,發售月份（1–12）,0.0209881
+month1,balanced,genre_indie,類型：獨立,0.0203466
+month1,balanced,genre_adventure,類型：冒險,0.019616
+month1,balanced,theme_action,題材：動作,0.00948448
+month1,balanced,genre_sport,類型：運動,0.00878127
+month1,balanced,perspective_third_person,視角：第三人稱,0.00702594
+month1,balanced,mode_co_operative,模式：合作,0.00645233
+month1,balanced,theme_open_world,題材：開放世界,0.00563279
+month1,balanced,genre_role_playing_rpg,類型：角色扮演,0.00536085
+month1,balanced,theme_fantasy,題材：奇幻,0.00517717
+month1,balanced,genre_strategy,類型：策略,0.00483686
+month1,balanced,mode_battle_royale,模式：大逃殺,0.00456808
+month1,balanced,mode_single_player,模式：單人,0.00435381
+month1,balanced,perspective_first_person,視角：第一人稱,0.00429076
+month1,balanced,theme_comedy,題材：喜劇,0.00419021
+month1,balanced,genre_shooter,類型：射擊,0.00404114
+month1,balanced,listed_m0,第 0 月在榜,0.00399802
+month1,balanced,genre_simulator,類型：模擬,0.00394842
+month1,balanced,genre_turn_based_strategy_tbs,類型：回合制策略,0.00385807
+month1,balanced,perspective_bird_view_isometric,視角：俯瞰／等角,0.00384581
+month1,balanced,game_type,遊戲版本類型,0.00383717
+month1,balanced,theme_survival,題材：生存,0.00376067
+month1,balanced,genre_racing,類型：競速,0.00362661
+month1,balanced,theme_science_fiction,題材：科幻,0.00359775
+month1,balanced,genre_tactical,類型：戰術,0.00353489
+month1,balanced,theme_drama,題材：劇情,0.00323723
+month1,balanced,theme_mystery,題材：懸疑,0.00316554
+month1,balanced,genre_card_board_game,類型：卡牌與桌遊,0.00313098
+month1,balanced,theme_warfare,題材：戰爭,0.00287139
+month1,balanced,genre_hack_and_slash_beat_em_up,類型：砍殺與清版,0.00277184
+month1,balanced,mode_massively_multiplayer_online_mmo,模式：大型多人線上,0.00276706
+month1,balanced,perspective_side_view,視角：側視,0.00273424
+month1,balanced,genre_music,類型：音樂,0.0025193
+month1,balanced,theme_sandbox,題材：沙盒,0.00246729
+month1,balanced,genre_real_time_strategy_rts,類型：即時戰略,0.00238542
+month1,balanced,theme_party,題材：派對,0.00232047
+month1,balanced,theme_non_fiction,題材：寫實,0.00221077
+month1,balanced,genre_arcade,類型：街機,0.0021886
+month1,balanced,genre_fighting,類型：格鬥,0.00214732
+month1,balanced,theme_stealth,題材：潛行,0.00204773
+month1,balanced,theme_kids,題材：兒童,0.00199905
+month1,balanced,genre_puzzle,類型：解謎,0.00197571
+month1,balanced,perspective_auditory,視角：聽覺,0.00196374
+month1,balanced,theme_horror,題材：恐怖,0.00185087
+month1,balanced,perspective_text,視角：文字,0.00177157
+month1,balanced,theme_historical,題材：歷史,0.0017288
+month1,balanced,theme_business,題材：經營,0.00162804
+month1,balanced,mode_split_screen,模式：分割畫面,0.00154099
+month1,balanced,genre_platform,類型：平台跳躍,0.00128196
+month1,balanced,perspective_virtual_reality,視角：虛擬實境,0.00121931
+month1,balanced,theme_thriller,題材：驚悚,0.000880866
+month1,balanced,genre_moba,類型：MOBA,0.000768976
+month1,balanced,theme_romance,題材：戀愛,0.000755289
+month1,balanced,theme_4x_explore_expand_exploit_and_exterminate,題材：4X,0.000717469
+month1,balanced,genre_point_and_click,類型：指向點擊,0.000374018
+month1,balanced,genre_visual_novel,類型：視覺小說,8.23417e-05
+month1,balanced,genre_quiz_trivia,類型：問答,7.77119e-05
+month1,balanced,theme_educational,題材：教育,7.33619e-06
+month3,none,peak_ratio_m3,第 3 月最高／平均觀看人數,0.123652
+month3,none,log_viewers_share_m3,第 3 月觀眾占比,0.106592
+month3,none,channels_share_m3,第 3 月頻道數占比,0.0790556
+month3,none,peak_ratio_m2,第 2 月最高／平均觀看人數,0.0704335
+month3,none,log_viewers_share_m2,第 2 月觀眾占比,0.0697265
+month3,none,viewer_ratio_m3,第 3 月每台平均觀眾,0.0634819
+month3,none,channels_share_m2,第 2 月頻道數占比,0.0508826
+month3,none,listed_m3,第 3 月在榜,0.0474219
+month3,none,channels_share_m1,第 1 月頻道數占比,0.0419212
+month3,none,peak_ratio_m0,第 0 月最高／平均觀看人數,0.0349881
+month3,none,peak_ratio_m1,第 1 月最高／平均觀看人數,0.0338969
+month3,none,channels_share_m0,第 0 月頻道數占比,0.0323977
+month3,none,viewer_ratio_m2,第 2 月每台平均觀眾,0.0316172
+month3,none,log_viewers_share_m1,第 1 月觀眾占比,0.0291112
+month3,none,log_viewers_share_m0,第 0 月觀眾占比,0.0228825
+month3,none,viewer_ratio_m0,第 0 月每台平均觀眾,0.0201283
+month3,none,viewer_ratio_m1,第 1 月每台平均觀眾,0.0182701
+month3,none,hypes,發售前期待度,0.0122906
+month3,none,listed_m2,第 2 月在榜,0.011245
+month3,none,release_month,發售月份（1–12）,0.00889212
+month3,none,mode_multiplayer,模式：多人,0.00606823
+month3,none,genre_indie,類型：獨立,0.00430517
+month3,none,theme_open_world,題材：開放世界,0.00397565
+month3,none,genre_adventure,類型：冒險,0.00396132
+month3,none,theme_action,題材：動作,0.00287203
+month3,none,genre_simulator,類型：模擬,0.00273174
+month3,none,theme_fantasy,題材：奇幻,0.00263446
+month3,none,mode_co_operative,模式：合作,0.00260679
+month3,none,genre_role_playing_rpg,類型：角色扮演,0.00259155
+month3,none,genre_sport,類型：運動,0.00244318
+month3,none,genre_tactical,類型：戰術,0.00231333
+month3,none,perspective_side_view,視角：側視,0.00222583
+month3,none,genre_hack_and_slash_beat_em_up,類型：砍殺與清版,0.00221522
+month3,none,mode_single_player,模式：單人,0.00220572
+month3,none,perspective_third_person,視角：第三人稱,0.00219399
+month3,none,genre_shooter,類型：射擊,0.00198521
+month3,none,perspective_first_person,視角：第一人稱,0.00192928
+month3,none,theme_drama,題材：劇情,0.0017818
+month3,none,perspective_bird_view_isometric,視角：俯瞰／等角,0.00173297
+month3,none,listed_m1,第 1 月在榜,0.00168531
+month3,none,genre_fighting,類型：格鬥,0.0016654
+month3,none,theme_comedy,題材：喜劇,0.00161026
+month3,none,theme_science_fiction,題材：科幻,0.00158686
+month3,none,perspective_text,視角：文字,0.00158277
+month3,none,genre_strategy,類型：策略,0.001554
+month3,none,mode_massively_multiplayer_online_mmo,模式：大型多人線上,0.00152954
+month3,none,genre_card_board_game,類型：卡牌與桌遊,0.0015272
+month3,none,theme_kids,題材：兒童,0.00152068
+month3,none,theme_stealth,題材：潛行,0.00144987
+month3,none,theme_mystery,題材：懸疑,0.00134746
+month3,none,genre_music,類型：音樂,0.0013088
+month3,none,genre_platform,類型：平台跳躍,0.00130364
+month3,none,theme_horror,題材：恐怖,0.00129819
+month3,none,perspective_auditory,視角：聽覺,0.00121716
+month3,none,theme_survival,題材：生存,0.00121142
+month3,none,game_type,遊戲版本類型,0.00119879
+month3,none,theme_party,題材：派對,0.00116603
+month3,none,mode_split_screen,模式：分割畫面,0.00116206
+month3,none,theme_warfare,題材：戰爭,0.00115426
+month3,none,mode_battle_royale,模式：大逃殺,0.00112788
+month3,none,genre_turn_based_strategy_tbs,類型：回合制策略,0.00106524
+month3,none,genre_arcade,類型：街機,0.00105129
+month3,none,theme_non_fiction,題材：寫實,0.00102217
+month3,none,theme_sandbox,題材：沙盒,0.000783907
+month3,none,theme_historical,題材：歷史,0.000779659
+month3,none,genre_racing,類型：競速,0.000719418
+month3,none,perspective_virtual_reality,視角：虛擬實境,0.000656599
+month3,none,listed_m0,第 0 月在榜,0.000655481
+month3,none,genre_real_time_strategy_rts,類型：即時戰略,0.000640276
+month3,none,theme_business,題材：經營,0.000544889
+month3,none,genre_moba,類型：MOBA,0.000351184
+month3,none,genre_puzzle,類型：解謎,0.000325672
+month3,none,theme_thriller,題材：驚悚,0.000172652
+month3,none,theme_romance,題材：戀愛,0.000153964
+month3,none,genre_visual_novel,類型：視覺小說,0.000140286
+month3,none,genre_point_and_click,類型：指向點擊,3.5937e-05
+month3,none,theme_4x_explore_expand_exploit_and_exterminate,題材：4X,2.66605e-05
+month3,none,theme_educational,題材：教育,7.35964e-06
+month3,none,genre_quiz_trivia,類型：問答,0
+month3,balanced,peak_ratio_m3,第 3 月最高／平均觀看人數,0.143854
+month3,balanced,channels_share_m3,第 3 月頻道數占比,0.10195
+month3,balanced,log_viewers_share_m3,第 3 月觀眾占比,0.0903497
+month3,balanced,listed_m3,第 3 月在榜,0.0793624
+month3,balanced,viewer_ratio_m3,第 3 月每台平均觀眾,0.0706057
+month3,balanced,log_viewers_share_m2,第 2 月觀眾占比,0.062751
+month3,balanced,peak_ratio_m2,第 2 月最高／平均觀看人數,0.0599818
+month3,balanced,channels_share_m2,第 2 月頻道數占比,0.0399557
+month3,balanced,viewer_ratio_m2,第 2 月每台平均觀眾,0.0398924
+month3,balanced,channels_share_m1,第 1 月頻道數占比,0.033183
+month3,balanced,peak_ratio_m0,第 0 月最高／平均觀看人數,0.0319864
+month3,balanced,listed_m2,第 2 月在榜,0.0317336
+month3,balanced,log_viewers_share_m1,第 1 月觀眾占比,0.0316732
+month3,balanced,channels_share_m0,第 0 月頻道數占比,0.0250273
+month3,balanced,peak_ratio_m1,第 1 月最高／平均觀看人數,0.0197837
+month3,balanced,viewer_ratio_m1,第 1 月每台平均觀眾,0.0190873
+month3,balanced,log_viewers_share_m0,第 0 月觀眾占比,0.0162047
+month3,balanced,viewer_ratio_m0,第 0 月每台平均觀眾,0.0152186
+month3,balanced,hypes,發售前期待度,0.0087725
+month3,balanced,mode_multiplayer,模式：多人,0.00772392
+month3,balanced,release_month,發售月份（1–12）,0.0046485
+month3,balanced,genre_indie,類型：獨立,0.00441175
+month3,balanced,theme_drama,題材：劇情,0.0038771
+month3,balanced,listed_m1,第 1 月在榜,0.00329312
+month3,balanced,genre_adventure,類型：冒險,0.00319106
+month3,balanced,theme_comedy,題材：喜劇,0.00293355
+month3,balanced,theme_mystery,題材：懸疑,0.00235114
+month3,balanced,theme_stealth,題材：潛行,0.00233315
+month3,balanced,theme_open_world,題材：開放世界,0.00225462
+month3,balanced,theme_fantasy,題材：奇幻,0.00221065
+month3,balanced,genre_racing,類型：競速,0.00199375
+month3,balanced,perspective_side_view,視角：側視,0.00179293
+month3,balanced,theme_non_fiction,題材：寫實,0.00171431
+month3,balanced,genre_fighting,類型：格鬥,0.00171277
+month3,balanced,genre_role_playing_rpg,類型：角色扮演,0.00168084
+month3,balanced,mode_single_player,模式：單人,0.00167609
+month3,balanced,theme_action,題材：動作,0.00156626
+month3,balanced,mode_co_operative,模式：合作,0.00153571
+month3,balanced,perspective_third_person,視角：第三人稱,0.00146215
+month3,balanced,genre_sport,類型：運動,0.0014567
+month3,balanced,mode_battle_royale,模式：大逃殺,0.00125681
+month3,balanced,genre_platform,類型：平台跳躍,0.00124616
+month3,balanced,genre_shooter,類型：射擊,0.00115982
+month3,balanced,listed_m0,第 0 月在榜,0.0011229
+month3,balanced,perspective_first_person,視角：第一人稱,0.00110477
+month3,balanced,genre_card_board_game,類型：卡牌與桌遊,0.00108586
+month3,balanced,genre_tactical,類型：戰術,0.000986631
+month3,balanced,genre_simulator,類型：模擬,0.000980273
+month3,balanced,theme_horror,題材：恐怖,0.000911401
+month3,balanced,perspective_bird_view_isometric,視角：俯瞰／等角,0.000880423
+month3,balanced,theme_survival,題材：生存,0.000875633
+month3,balanced,genre_strategy,類型：策略,0.000831396
+month3,balanced,mode_massively_multiplayer_online_mmo,模式：大型多人線上,0.000779567
+month3,balanced,theme_science_fiction,題材：科幻,0.00077773
+month3,balanced,genre_hack_and_slash_beat_em_up,類型：砍殺與清版,0.000776205
+month3,balanced,game_type,遊戲版本類型,0.000702256
+month3,balanced,theme_sandbox,題材：沙盒,0.000668774
+month3,balanced,genre_puzzle,類型：解謎,0.000579752
+month3,balanced,genre_turn_based_strategy_tbs,類型：回合制策略,0.000552963
+month3,balanced,perspective_text,視角：文字,0.000550249
+month3,balanced,genre_moba,類型：MOBA,0.000535951
+month3,balanced,theme_historical,題材：歷史,0.000523797
+month3,balanced,theme_warfare,題材：戰爭,0.00052373
+month3,balanced,genre_real_time_strategy_rts,類型：即時戰略,0.000408627
+month3,balanced,theme_party,題材：派對,0.000392229
+month3,balanced,theme_kids,題材：兒童,0.000359768
+month3,balanced,genre_arcade,類型：街機,0.000350805
+month3,balanced,theme_thriller,題材：驚悚,0.000321895
+month3,balanced,genre_music,類型：音樂,0.000292853
+month3,balanced,perspective_auditory,視角：聽覺,0.000242554
+month3,balanced,genre_visual_novel,類型：視覺小說,0.000241928
+month3,balanced,theme_business,題材：經營,0.000199945
+month3,balanced,mode_split_screen,模式：分割畫面,0.000186452
+month3,balanced,perspective_virtual_reality,視角：虛擬實境,0.000182425
+month3,balanced,genre_point_and_click,類型：指向點擊,8.58913e-05
+month3,balanced,theme_romance,題材：戀愛,7.32054e-05
+month3,balanced,theme_4x_explore_expand_exploit_and_exterminate,題材：4X,3.96612e-05
+month3,balanced,theme_educational,題材：教育,1.55292e-05
+month3,balanced,genre_quiz_trivia,類型：問答,0

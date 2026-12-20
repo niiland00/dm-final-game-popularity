@@ -13,7 +13,7 @@ from samples import read
 
 def main() -> None:
     games, panel = read("games"), read("panel_monthly")
-    plot.setup()
+    plot.setup("describe")
     twitch_describe.run(games, panel)
     igdb_describe.run(games, panel)
     steam_describe.run(games, panel)
