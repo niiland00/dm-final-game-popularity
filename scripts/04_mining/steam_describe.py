@@ -2,7 +2,7 @@
 
 import matplotlib.pyplot as plt
 import pandas as pd
-from plot import AQUA, BLUE, MUTED, ORANGE, percent, save_figure, save_table
+from plot import AQUA, BLUE, ORANGE, percent, save_figure, save_table
 from samples import fully_observed
 
 SERIES = {
@@ -111,10 +111,14 @@ def average_curves(panel: pd.DataFrame) -> None:
     save_table(every, "steam_curves_unconditional")
 
 
-def peak_timing(panel: pd.DataFrame) -> None:
-    """在兩邊都觀察得到的日曆月內比高峰月份。"""
-    rows, first, single = [], [], []
-    for _, game in panel.groupby("igdb_id"):
+def peak_timing(games: pd.DataFrame, panel: pd.DataFrame) -> None:
+    """Twitch 與 Steam 高峰先後。
+
+    這份資料回答不了先後，所以只輸出摘要數字，說明原因，不畫圖。
+    """
+    true_peak = games.set_index("igdb_id")["twitch_peak_month"]
+    rows = []
+    for igdb_id, game in panel.groupby("igdb_id"):
         players = game.dropna(subset=["steam_avg_players"])
         players = players.set_index("steam_month")["steam_avg_players"]
         covered = game.dropna(subset=["in_top200"]).set_index("month")
@@ -126,54 +130,34 @@ def peak_timing(panel: pd.DataFrame) -> None:
         # 同值取較早的月份
         twitch = pd.Period(share.sort_index().idxmax(), "M")
         steam = pd.Period(players[window].sort_index().idxmax(), "M")
-        rows.append((twitch - steam).n)
         start = pd.Period(min(window), "M")
-        first.append(twitch == start and steam == start)
-        single.append(len(share) == 1)
-    diff = pd.Series(rows)
-    counts = diff.value_counts().reindex(range(-12, 13), fill_value=0)
-    counts = counts.loc[diff.min() : diff.max()]
-    save_table(
-        counts.rename_axis("twitch_minus_steam_months").rename("games").reset_index(),
-        "steam_peak_timing",
-    )
-    shares = {
-        "earlier": (diff < 0).mean(),
-        "same": (diff == 0).mean(),
-        "later": (diff > 0).mean(),
+        rows.append(
+            {
+                "diff": (twitch - steam).n,
+                "both_first": twitch == start and steam == start,
+                "listed_months": len(share),
+                "peak_at_release": true_peak[igdb_id] == 0,
+            }
+        )
+    table = pd.DataFrame(rows)
+    month0 = panel[panel["month_offset"] == 0]["steam_avg_players"].count()
+    summary = {
+        "aligned_games": len(games),
+        "aligned_games_with_steam_month0": month0,
+        "games": len(table),
+        "earlier": (table["diff"] < 0).mean(),
+        "same": (table["diff"] == 0).mean(),
+        "later": (table["diff"] > 0).mean(),
+        "twitch_peak_at_release": table["peak_at_release"].mean(),
+        "both_peak_first_month": table["both_first"].mean(),
+        "twitch_listed_once": (table["listed_months"] == 1).mean(),
     }
-    save_table(
-        pd.DataFrame(
-            [
-                {
-                    "games": len(diff),
-                    "median": diff.median(),
-                    **shares,
-                    "both_peak_first_month": pd.Series(first).mean(),
-                    "twitch_listed_once": pd.Series(single).mean(),
-                }
-            ]
-        ),
-        "steam_peak_timing_summary",
-    )
-    figure, axis = plt.subplots(figsize=(8.8, 4.6), layout="constrained")
-    bars = axis.bar(counts.index, counts, color=BLUE, width=0.75)
-    axis.bar_label(
-        bars, labels=[str(v) if v else "" for v in counts], fontsize=8, color=MUTED
-    )
-    axis.set_xticks(counts.index)
-    axis.set_xlabel("Twitch 高峰月減 Steam 在線人數高峰月（負值：Twitch 較早）")
-    axis.set_ylabel("遊戲數")
-    axis.grid(axis="x", visible=False)
-    save_figure(
-        figure,
-        "steam_peak_timing",
-        f"高峰同月 {shares['same']:.0%}，Twitch 較早 {shares['earlier']:.0%}，較晚 {shares['later']:.0%}",
-        f"樣本 {len(diff)} 款。只在兩邊都有資料的日曆月內找高峰（至少 11 個月，"
-        "多為發售後第 1–12 個月，不含發售當月）。月資料分不出同一個月內的先後。"
-        f"{pd.Series(first).mean():.0%} 的遊戲兩邊高峰都在可比期間的第一個月；"
-        f"{pd.Series(single).mean():.0%} 的 Twitch 在期間內只上榜一個月，高峰沒有其他選擇。",
-    )
+    for months in (2, 3):
+        subset = table[table["listed_months"] >= months]
+        summary[f"games_listed_{months}plus"] = len(subset)
+        summary[f"same_listed_{months}plus"] = (subset["diff"] == 0).mean()
+        summary[f"both_first_listed_{months}plus"] = subset["both_first"].mean()
+    save_table(pd.DataFrame([summary]), "steam_peak_timing_summary")
 
 
 def retention(games: pd.DataFrame, panel: pd.DataFrame) -> None:
@@ -232,5 +216,5 @@ def run(games: pd.DataFrame, panel: pd.DataFrame) -> None:
     games = games[games["steam_aligned"] == 1]
     panel = panel[panel["igdb_id"].isin(games["igdb_id"])]
     average_curves(panel)
-    peak_timing(panel)
+    peak_timing(games, panel)
     retention(games, panel)
