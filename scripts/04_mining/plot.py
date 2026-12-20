@@ -11,7 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib import font_manager
-from matplotlib.ticker import FuncFormatter
+from matplotlib.ticker import FuncFormatter, NullFormatter
 
 OUT = Path(__file__).parents[2] / "results" / "describe"
 
@@ -53,6 +53,13 @@ def setup() -> None:
         }
     )
     OUT.mkdir(parents=True, exist_ok=True)
+
+
+def share_ticks(axis, ticks: list[float]) -> None:
+    """對數占比軸只標指定的刻度。"""
+    axis.set_ticks(ticks)
+    axis.set_major_formatter(percent)
+    axis.set_minor_formatter(NullFormatter())
 
 
 def save_figure(figure, name: str, title: str, note: str) -> None:

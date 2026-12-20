@@ -2,10 +2,17 @@
 
 import matplotlib.pyplot as plt
 import pandas as pd
-from plot import BLUE, MUTED, percent, plain, save_figure, save_table
+from plot import (
+    BLUE,
+    MUTED,
+    plain,
+    save_figure,
+    save_table,
+    share_ticks,
+)
 from samples import fully_observed
 
-# 款數少於這個數的類別不畫進圖，CSV 仍保留並標記
+# 實際用來算統計的款數少於這個數，該類別不畫進那張圖；CSV 仍保留
 MIN_GAMES = 20
 GENRES = {
     "adventure": "冒險", "arcade": "街機", "card_board_game": "卡牌與桌遊",
@@ -44,8 +51,8 @@ def category_table(games: pd.DataFrame, prefix: str, labels: dict) -> pd.DataFra
                 "category": key,
                 "label": label,
                 "games": len(members),
-                "too_few": int(len(members) < MIN_GAMES),
                 "release_listed_games": len(share),
+                "release_listed_ratio": len(share) / len(members),
                 "release_share_p25": share.quantile(0.25),
                 "release_share_median": share.median(),
                 "release_share_p75": share.quantile(0.75),
@@ -58,14 +65,16 @@ def category_table(games: pd.DataFrame, prefix: str, labels: dict) -> pd.DataFra
     return pd.DataFrame(rows)
 
 
-def omitted(table: pd.DataFrame) -> str:
-    small = table[table["too_few"] == 1]
-    names = "、".join(f"{r.label} {r.games}" for r in small.itertuples())
-    return f"少於 {MIN_GAMES} 款不畫：{names}。一款遊戲可屬於多個類別。"
+def omitted(table: pd.DataFrame, column: str) -> str:
+    small = table[table[column] < MIN_GAMES]
+    names = "、".join(f"{r.label} {getattr(r, column)}" for r in small.itertuples())
+    return f"用來計算的款數少於 {MIN_GAMES} 不畫：{names}。一款遊戲可屬於多個類別。"
 
 
 def share_chart(table: pd.DataFrame, name: str, kind: str, overall: float) -> None:
-    rows = table[table["too_few"] == 0].sort_values("release_share_median")
+    rows = table[table["release_listed_games"] >= MIN_GAMES].sort_values(
+        "release_share_median"
+    )
     figure, axis = plt.subplots(
         figsize=(8.4, 1.8 + 0.3 * len(rows)), layout="constrained"
     )
@@ -78,12 +87,13 @@ def share_chart(table: pd.DataFrame, name: str, kind: str, overall: float) -> No
     axis.axvline(overall, color=MUTED, linewidth=1, linestyle="--", label="全體中位數")
     axis.set_yticks(
         y,
-        [f"{r.label}（{r.release_listed_games}/{r.games}）" for r in rows.itertuples()],
+        [
+            f"{r.label}（{r.release_listed_games}/{r.games}，{r.release_listed_ratio:.0%}）"
+            for r in rows.itertuples()
+        ],
     )
     axis.set_xscale("log")
-    axis.set_xticks([0.001, 0.002, 0.005, 0.01, 0.02])
-    axis.xaxis.set_major_formatter(percent)
-    axis.xaxis.set_minor_formatter(plt.NullFormatter())
+    share_ticks(axis.xaxis, [0.0005, 0.001, 0.002, 0.005, 0.01])
     axis.set_xlabel("發售當月觀眾占比（對數尺度）")
     axis.grid(axis="y", visible=False)
     figure.legend(loc="outside upper right", ncols=3, fontsize=9)
@@ -92,12 +102,13 @@ def share_chart(table: pd.DataFrame, name: str, kind: str, overall: float) -> No
         figure,
         name,
         f"各{kind}發售當月熱度：{top['label']}的中位數最高",
-        "括號是「發售當月在榜款數／總款數」，占比只用在榜的遊戲計算。" + omitted(table),
+        "括號是「發售當月在榜款數／總款數，在榜比例」，占比只用在榜的遊戲計算。"
+        + omitted(table, "release_listed_games"),
     )
 
 
 def months_chart(table: pd.DataFrame, name: str, kind: str, overall: float) -> None:
-    rows = table[table["too_few"] == 0].sort_values(
+    rows = table[table["months_games"] >= MIN_GAMES].sort_values(
         ["months_median", "months_mean", "category"]
     )
     figure, axis = plt.subplots(
@@ -117,7 +128,7 @@ def months_chart(table: pd.DataFrame, name: str, kind: str, overall: float) -> N
         name,
         f"各{kind}在榜月數中位數都在 {low:g}–{high:g} 個月",
         f"全體中位數 {overall:g} 個月。括號是榜單完整涵蓋 0–12 個月的款數。"
-        "中位數相同時，依平均在榜月數排序。" + omitted(table),
+        "中位數相同時，依平均在榜月數排序。" + omitted(table, "months_games"),
     )
 
 
@@ -125,6 +136,9 @@ def hype_chart(games: pd.DataFrame) -> None:
     with_hype = games[games["hypes"].notna()]
     rows = with_hype.dropna(subset=["release_share"])
     rho = rows[["hypes", "release_share"]].rank().corr().iloc[0, 1]
+    # IGDB 的 hypes 最小值是 1，空值可能代表 0
+    filled = games.fillna({"hypes": 0}).dropna(subset=["release_share"])
+    rho_filled = filled[["hypes", "release_share"]].rank().corr().iloc[0, 1]
     save_table(
         pd.DataFrame(
             [
@@ -134,6 +148,8 @@ def hype_chart(games: pd.DataFrame) -> None:
                     "hypes_ratio": len(with_hype) / len(games),
                     "games_in_correlation": len(rows),
                     "spearman": rho,
+                    "games_missing_as_zero": len(filled),
+                    "spearman_missing_as_zero": rho_filled,
                 }
             ]
         ),
@@ -146,13 +162,13 @@ def hype_chart(games: pd.DataFrame) -> None:
     axis.set_xscale("log")
     axis.set_yscale("log")
     axis.xaxis.set_major_formatter(plain)
-    axis.yaxis.set_major_formatter(percent)
+    share_ticks(axis.yaxis, [0.0002, 0.0005, 0.001, 0.01, 0.1])
     axis.set_xlabel("發售前期待度 hypes（對數尺度）")
     axis.set_ylabel("發售當月觀眾占比（對數尺度）")
     save_figure(
         figure,
         "igdb_hypes",
-        f"期待度愈高，發售當月熱度傾向愈高（Spearman {rho:.2f}）",
+        f"期待度與發售當月觀眾占比（Spearman {rho:.2f}）",
         f"有期待度的遊戲 {len(with_hype):,}/{len(games):,} 款（{len(with_hype) / len(games):.0%}）；"
         f"其中發售當月在榜、納入計算的 {len(rows):,} 款。",
     )

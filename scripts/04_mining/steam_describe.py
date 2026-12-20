@@ -53,22 +53,62 @@ def overlay(rows: pd.DataFrame, name: str, title: str, note: str) -> pd.DataFram
     return table
 
 
+def steam_only(panel: pd.DataFrame) -> pd.DataFrame:
+    """不限 Twitch 在榜，兩個 Steam 指標各自相對第 1 個月的中位數，作為對照。"""
+    rows = panel[panel["month_offset"].isin(MONTHS)]
+    values = {
+        "players": rows["steam_avg_players"],
+        "reviews": rows["reviews_up"] + rows["reviews_down"],
+    }
+    columns = {}
+    for key, value in values.items():
+        wide = rows.assign(value=value).pivot(
+            index="igdb_id", columns="month_offset", values="value"
+        )
+        ratio = wide.div(wide[1].where(wide[1] > 0), axis=0)
+        columns[f"{key}_median"] = ratio.median()
+        columns[f"{key}_games"] = ratio.count()
+    return pd.DataFrame(columns).rename_axis("month_offset").reset_index()
+
+
 def average_curves(panel: pd.DataFrame) -> None:
     rows = monthly_values(panel)
     complete = rows.groupby("igdb_id").size() == len(MONTHS)
     balanced = rows[rows["igdb_id"].isin(complete[complete].index)]
+    every = steam_only(panel)
     note = (
         "每款遊戲各指標先除以自己第 1 個月的值，再逐月取中位數。SteamCharts 多數遊戲沒有第 0 個月，"
-        "所以基準用第 1 個月。只算三個指標都有值的遊戲月（Twitch 不在榜的月份不算）。"
+        "所以基準用第 1 個月。三條線都只算當月仍在 Twitch 前 200 名、且三個指標都有值的遊戲月。"
     )
+    last = rows[rows["month_offset"] == 12][list(SERIES)].median()
+    every_last = every.set_index("month_offset").loc[12]
+    middle = balanced.groupby("month_offset")[list(SERIES)].median().loc[4:11]
+    games = balanced["igdb_id"].nunique()
+
+    def span(key: str) -> str:
+        return f"{middle[key].min():.0%}–{middle[key].max():.0%}"
+
     tables = [
-        overlay(rows, "steam_curves", "Steam 在線人數退得比 Twitch 熱度和評論數慢",
-                note + "每個月的遊戲組成不同。").assign(sample="available_months"),
-        overlay(balanced, "steam_curves_balanced", "固定同一批遊戲，在線人數仍退得最少",
-                note + f"只用第 1–12 個月全部有值的 {balanced['igdb_id'].nunique()} 款，"
-                "是長期留在 Twitch 榜上的遊戲。").assign(sample="all_12_months"),
-    ]  # fmt: skip
+        overlay(
+            rows,
+            "steam_curves",
+            f"仍在榜的遊戲，第 12 個月：Twitch {last['twitch']:.0%}、"
+            f"評論 {last['reviews']:.0%}、在線 {last['players']:.0%}",
+            note + "每個月的遊戲組成不同。"
+            f"不加在榜條件時，第 12 個月在線人數是 {every_last['players_median']:.0%}"
+            f"（{every_last['players_games']:.0f} 款）、評論數是 {every_last['reviews_median']:.0%}"
+            f"（{every_last['reviews_games']:.0f} 款）。",
+        ).assign(sample="available_months"),
+        overlay(
+            balanced,
+            "steam_curves_balanced",
+            f"固定 {games} 款，第 4–11 個月：在線 {span('players')}，Twitch {span('twitch')}",
+            note
+            + f"只用第 1–12 個月全部有值的 {games} 款，是長期留在 Twitch 榜上的遊戲。",
+        ).assign(sample="all_12_months"),
+    ]
     save_table(pd.concat(tables), "steam_curves")
+    save_table(every, "steam_curves_unconditional")
 
 
 def peak_timing(panel: pd.DataFrame) -> None:
@@ -182,7 +222,7 @@ def retention(games: pd.DataFrame, panel: pd.DataFrame) -> None:
     save_figure(
         figure,
         "steam_retention",
-        f"Twitch 在榜月數和 Steam 玩家留存沒有單調關係（Spearman {rho:.2f}）",
+        f"Twitch 在榜月數與 Steam 玩家留存（Spearman {rho:.2f}）",
         f"樣本 {len(rows)} 款：第 1、12 個月都有在線人數，且 Twitch 榜單完整涵蓋 0–12 個月。"
         "相關係數用未分組的月數計算。這是相關，不代表直播造成留存。",
     )

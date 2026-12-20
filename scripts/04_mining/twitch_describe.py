@@ -4,7 +4,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
-from plot import BLUE, MUTED, ORANGE, percent, plain, save_figure, save_table
+from plot import (
+    BLUE,
+    MUTED,
+    ORANGE,
+    percent,
+    plain,
+    save_figure,
+    save_table,
+    share_ticks,
+)
 from samples import WINDOW_MONTHS, fully_observed
 
 # igdb_id → 挑選的曲線類型，理由寫在 README
@@ -39,6 +48,7 @@ def average_curve(panel: pd.DataFrame) -> None:
             "share_p25": share.quantile(0.25),
             "share_median": share.median(),
             "share_p75": share.quantile(0.75),
+            "rank200_share_median": by_month["rank200_viewers_share"].median(),
         }
     ).reset_index()
     save_table(table, "twitch_curve")
@@ -51,10 +61,10 @@ def average_curve(panel: pd.DataFrame) -> None:
     top.fill_between(x, table["share_p25"], table["share_p75"], color=BLUE, alpha=0.18,
                      linewidth=0, label="四分位範圍")  # fmt: skip
     top.plot(x, table["share_median"], color=BLUE, marker="o", label="中位數")
+    top.plot(x, table["rank200_share_median"], color=MUTED, linewidth=1.2,
+             linestyle="--", label="第 200 名的占比（在榜下限）")  # fmt: skip
     top.set_yscale("log")
-    top.yaxis.set_major_formatter(percent)
-    top.yaxis.set_minor_formatter(plt.NullFormatter())
-    top.set_yticks([0.001, 0.002, 0.005, 0.01])
+    share_ticks(top.yaxis, [0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01])
     top.set_ylabel("觀眾占比（對數尺度）")
     top.set_title("在榜遊戲的觀眾占比", loc="left", fontsize=11)
     top.legend()
@@ -65,12 +75,14 @@ def average_curve(panel: pd.DataFrame) -> None:
     bottom.set_title("同一個月有多少遊戲在榜", loc="left", fontsize=11)
     bottom.set_xticks(x)
     bottom.set_xlabel("相對發售月的月數（0 為發售當月）")
+    listed = table.set_index("month_offset")["listed_ratio"]
     save_figure(
         figure,
         "twitch_curve",
-        "發售當月在榜最多，之後大多數遊戲掉出前 200 名",
+        f"在榜比例：發售當月 {listed[0]:.0%}，第 2 個月 {listed[2]:.0%}",
         "占比＝平均觀看人數 ÷ Twitch 全平台同月平均觀看人數。中位數與四分位只算該月在前 200 名的遊戲，"
         "不在榜的月份沒有數字、不當成 0；因此第 2 個月以後的曲線描述的是留在榜上的少數遊戲。\n"
+        "虛線是當月第 200 名占比的中位數，在榜遊戲的數字不會低於當月的這個下限。"
         "在榜比例的分母是榜單涵蓋該月的遊戲。",
     )
 
@@ -99,7 +111,7 @@ def example_curves(games: pd.DataFrame, panel: pd.DataFrame) -> None:
     save_figure(
         figure,
         "twitch_examples",
-        "六款代表遊戲的熱度曲線形狀差很多",
+        "六款代表遊戲的熱度曲線",
         "六張子圖共用縱軸。沒有點的月份是不在前 200 名，不是 0。",
     )
 
@@ -131,9 +143,12 @@ def correlation(panel: pd.DataFrame) -> None:
     save_figure(
         figure,
         "twitch_metric_correlation",
-        "觀看時數和平均觀看人數、實況時數和平均頻道數幾乎重複",
+        f"觀眾量與供給量相關 {matrix.loc['Avg_viewers', 'Avg_channels']:.2f}，"
+        f"每台平均觀眾與觀眾量 {matrix.loc['Avg_viewers', 'Avg_viewer_ratio']:.2f}",
         f"樣本：相對月份 -3 到 12 且在榜的 {len(listed):,} 個遊戲月，使用原始值。"
-        "白線分組：觀眾量（前 3 項）、供給量（中間 4 項）、集中度（每台平均觀眾）。",
+        "白線分組：觀眾量（前 3 項）、供給量（中間 4 項）、集中度（每台平均觀眾）。"
+        "觀看時數與平均觀看人數、實況時數與平均頻道數是同一個量換單位（總時數＝平均值×當月時數），"
+        "相關 1.00 是定義造成的。",
     )
 
 
@@ -149,8 +164,8 @@ def popularity_scatter(panel: pd.DataFrame) -> None:
 
     figure, axis = plt.subplots(figsize=(8.4, 7), layout="constrained")
     for mask, color, label in (
-        (concentrated, BLUE, "少數台撐起：每台觀眾高於平台平均"),
-        (~concentrated, ORANGE, "很多人播：每台觀眾低於平台平均"),
+        (concentrated, BLUE, "每台觀眾高於平台平均"),
+        (~concentrated, ORANGE, "每台觀眾低於平台平均"),
     ):
         axis.scatter(points.loc[mask, shares[1]], points.loc[mask, shares[0]], s=14,
                      color=color, alpha=0.65, linewidths=0,
@@ -160,18 +175,18 @@ def popularity_scatter(panel: pd.DataFrame) -> None:
               label="觀眾占比＝頻道數占比")  # fmt: skip
     axis.set_xscale("log")
     axis.set_yscale("log")
-    for target in (axis.xaxis, axis.yaxis):
-        target.set_major_formatter(percent)
+    axis.xaxis.set_major_formatter(percent)
     axis.set_xlabel("實況台數占比（平均頻道數占全平台比例，對數尺度）")
+    share_ticks(axis.yaxis, [0.0002, 0.0005, 0.001, 0.01, 0.1])
     axis.set_ylabel("觀眾占比（對數尺度）")
     axis.legend(loc="upper left", fontsize=10)
     save_figure(
         figure,
         "twitch_viewers_vs_channels",
-        f"多數上榜遊戲屬於少數台撐起型（{concentrated.mean():.0%}）",
-        f"一點一款遊戲（{len(points):,} 款），取相對月份 0–12 在榜月份的中位數。"
-        "虛線上方代表該遊戲每台平均觀眾高於全平台平均。這是所有頻道的平均值，"
-        "無法分辨觀眾集中在幾個大台，還是各台都偏多。",
+        f"{concentrated.mean():.0%} 的上榜遊戲每台觀眾高於全平台平均",
+        f"一點一款遊戲（{len(points):,} 款），兩個占比各取在榜月份（相對月份 0–12）的中位數再比大小。\n"
+        "虛線上方是觀眾占比不低於頻道數占比。前 200 名依觀眾數排名，頻道數相同時觀眾多的遊戲較容易上榜，"
+        "所以高於平均的比例偏高。每台觀眾是所有頻道的平均，無法分辨觀眾集中在幾個大台，還是各台都偏多。",
     )
 
 
@@ -211,7 +226,7 @@ def curve_features(games: pd.DataFrame) -> None:
 
     for name, column, last, title, xlabel, note in (
         ("twitch_peak_month", "peak_month_games", 12,
-         f"多數遊戲在發售當月就到高峰（{(peak == 0).mean():.0%}）",
+         f"{(peak == 0).mean():.0%} 的遊戲高峰在發售當月",
          "觀眾占比最高的相對月份",
          f"樣本：榜單完整涵蓋 0–12 個月、且期間進過前 200 名的 {len(peak):,} 款。"),
         ("twitch_months_listed", "months_in_top200_games", 13,
