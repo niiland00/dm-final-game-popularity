@@ -148,8 +148,13 @@ def curve_features(panel: pd.DataFrame) -> pd.DataFrame:
         index="igdb_id", columns="month_offset", values="Avg_viewers_share"
     )
     grouped = window.groupby("igdb_id")
+    first = window[window["month_offset"] <= 1].groupby("igdb_id")["in_top200"]
+    # 沒上榜要兩個月都在榜單涵蓋範圍內才能確定
+    hit = first.sum() > 0
+    early = hit.astype("Int64").where(hit | (first.count() == 2), pd.NA)
     return pd.DataFrame(
         {
+            "early_top200": early,
             "twitch_peak_month": peak.set_index("igdb_id")["month_offset"],
             "twitch_months_in_top200": grouped["in_top200"].sum(),
             "twitch_months_observed": grouped["in_top200"].count(),
