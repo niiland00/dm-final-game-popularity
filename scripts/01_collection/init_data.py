@@ -16,6 +16,7 @@ from pathlib import Path
 
 import requests
 from dotenv import load_dotenv
+from twitch_auth import KEYS
 
 ROOT = Path(__file__).parents[2]
 SCRIPTS = Path(__file__).parent
@@ -24,7 +25,6 @@ TWITCH_URL = (
     "https://www.kaggle.com/api/v1/datasets/download/"
     "rankirsh/evolution-of-top-games-on-twitch?datasetVersionNumber=17"
 )
-IGDB_KEYS = ("TWITCH_CLIENT_ID", "TWITCH_CLIENT_SECRET")
 
 
 def run_script(name: str, output: Path, *args: str) -> None:
@@ -50,12 +50,16 @@ def fetch_steam(output: Path) -> None:
     run_script("steam_games_to_csv.py", output)
 
 
-def fetch_igdb(output: Path) -> None:
-    if not all(os.environ.get(key) for key in IGDB_KEYS):
+def require_keys() -> None:
+    if not all(os.environ.get(key) for key in KEYS):
         sys.exit(
-            "抓 IGDB 需要 Twitch 的 API 金鑰：把 .env.example 複製成 .env，"
-            "填好後重跑。申請方式見 README。"
+            "抓 IGDB 與 Twitch 分類編號需要 Twitch 的 API 金鑰：把 .env.example "
+            "複製成 .env，填好後重跑。申請方式見 README。"
         )
+
+
+def fetch_igdb(output: Path) -> None:
+    require_keys()
     run_script(
         "igdb_games_to_csv.py", output, "--start", "2016-01-01", "--end", "2024-01-01"
     )

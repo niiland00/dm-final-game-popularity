@@ -1,8 +1,6 @@
 """從 IGDB API 撈遊戲資料（預設全類型），攤平後輸出成 CSV。
 
-需要環境變數：
-    TWITCH_CLIENT_ID      Twitch 開發者應用程式的 Client ID
-    TWITCH_CLIENT_SECRET  同一個應用程式的 Client Secret
+金鑰見 twitch_auth.py。
 
 用法：
     # 全類型、指定發售期間
@@ -22,15 +20,13 @@ from __future__ import annotations
 
 import argparse
 import csv
-import os
 import time
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from typing import Any
 
-import requests
+from twitch_auth import app_session
 
-TOKEN_URL = "https://id.twitch.tv/oauth2/token"
 API_BASE = "https://api.igdb.com/v4"
 PAGE_SIZE = 500  # IGDB 每次請求上限 500 筆
 MIN_INTERVAL = 0.26  # IGDB 限制每秒 4 個請求，留一點餘裕
@@ -64,29 +60,9 @@ GAME_FIELDS = ", ".join(  # noqa: FLY002 一欄一行比單行長字串好維護
 )
 
 
-def get_app_token(client_id: str, client_secret: str) -> str:
-    resp = requests.post(
-        TOKEN_URL,
-        params={
-            "client_id": client_id,
-            "client_secret": client_secret,
-            "grant_type": "client_credentials",
-        },
-        timeout=30,
-    )
-    resp.raise_for_status()
-    return resp.json()["access_token"]
-
-
 class IGDBClient:
-    def __init__(self, client_id: str, token: str) -> None:
-        self._session = requests.Session()
-        self._session.headers.update(
-            {
-                "Client-ID": client_id,
-                "Authorization": f"Bearer {token}",
-            }
-        )
+    def __init__(self) -> None:
+        self._session = app_session()
         self._last_call = 0.0
 
     def query(self, endpoint: str, body: str, retries: int = 5) -> list[dict[str, Any]]:
@@ -226,9 +202,7 @@ def main() -> None:
     parser.add_argument("-o", "--output", default="games.csv")
     args = parser.parse_args()
 
-    client_id = os.environ["TWITCH_CLIENT_ID"]
-    token = get_app_token(client_id, os.environ["TWITCH_CLIENT_SECRET"])
-    client = IGDBClient(client_id, token)
+    client = IGDBClient()
 
     condition = build_condition(client, args)
     print(f"篩選條件：{condition or '無（全部遊戲）'}")
