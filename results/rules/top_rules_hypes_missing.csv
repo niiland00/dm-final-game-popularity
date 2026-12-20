@@ -1,0 +1,19 @@
+﻿antecedent,items,group,count,antecedent_count,support,confidence,base_rate,lift,lift_low,lift_high,meets_5pct,few,unstable_lift
+genre_puzzle & hypes=中 & mode_single_player,3,只上榜 1 個月,32,46,0.0231716,0.695652,0.44895,1.54951,1.22941,1.80243,0,0,0
+genre_adventure & genre_indie & genre_puzzle & mode_single_player & perspective_first_person,5,只上榜 1 個月,31,46,0.0224475,0.673913,0.44895,1.50109,1.17981,1.76265,0,0,0
+genre_adventure & genre_indie & genre_strategy & theme_action,4,只上榜 1 個月,33,49,0.0238957,0.673469,0.44895,1.5001,1.18898,1.75504,0,0,0
+genre_adventure & genre_indie & theme_science_fiction,3,只上榜 1 個月,33,49,0.0238957,0.673469,0.44895,1.5001,1.18898,1.75504,0,0,0
+genre_adventure & genre_indie & mode_single_player & perspective_first_person & theme_action & theme_horror,6,只上榜 1 個月,30,45,0.0217234,0.666667,0.44895,1.48495,1.15983,1.75167,0,0,0
+genre_simulator & hypes=高,2,短暫上榜,30,52,0.0217234,0.576923,0.321506,1.79444,1.3746,2.18136,0,0,0
+hypes=低 & mode_multiplayer & perspective_third_person & theme_action,4,短暫上榜,40,70,0.0289645,0.571429,0.321506,1.77735,1.41452,2.11706,0,0,0
+genre_role_playing_rpg & hypes=低 & mode_multiplayer,3,短暫上榜,32,60,0.0231716,0.533333,0.321506,1.65886,1.27193,2.03331,0,0,0
+hypes=低 & mode_co_operative & perspective_third_person,3,短暫上榜,32,60,0.0231716,0.533333,0.321506,1.65886,1.27193,2.03331,0,0,0
+genre_adventure & hypes=低 & mode_multiplayer & theme_action,4,短暫上榜,32,62,0.0231716,0.516129,0.321506,1.60535,1.22696,1.97788,0,0,0
+hypes=高 & mode_single_player & theme_fantasy,3,多月在榜,30,109,0.0217234,0.275229,0.119479,2.30359,1.67495,3.06031,0,0,0
+genre_adventure & hypes=高 & mode_single_player & perspective_third_person & theme_action,5,多月在榜,36,134,0.0260681,0.268657,0.119479,2.24858,1.68085,2.92422,0,0,0
+genre_role_playing_rpg & hypes=高,2,多月在榜,33,130,0.0238957,0.253846,0.119479,2.12462,1.56381,2.80368,0,0,0
+hypes=高 & mode_multiplayer & mode_single_player,3,多月在榜,37,157,0.0267922,0.235669,0.119479,1.97248,1.47381,2.57683,0,0,0
+perspective_third_person & theme_action & theme_open_world,3,多月在榜,30,129,0.0217234,0.232558,0.119479,1.94644,1.40641,2.61593,0,0,0
+mode_co_operative & mode_multiplayer,2,高占比常駐,31,538,0.0224475,0.0576208,0.0304127,1.89463,1.34441,2.65109,0,0,0
+mode_multiplayer & mode_single_player,2,高占比常駐,37,647,0.0267922,0.057187,0.0304127,1.88036,1.37347,2.55913,0,0,0
+mode_multiplayer & theme_action,2,高占比常駐,31,586,0.0224475,0.052901,0.0304127,1.73944,1.23356,2.4368,0,0,0
