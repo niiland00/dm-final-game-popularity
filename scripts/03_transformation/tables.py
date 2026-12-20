@@ -210,6 +210,10 @@ def build_tables(cleaned: dict) -> dict[str, pd.DataFrame]:
         "release_gap_months",
         gap.astype("Int64"),
     )
+    aligned = (gap.abs() <= 1).astype("Int64").where(gap.notna(), pd.NA)
+    games.insert(
+        games.columns.get_loc("release_gap_months") + 1, "steam_aligned", aligned
+    )
 
     panel = build_panel(cleaned, games)
     games = games.join(curve_features(panel), on="igdb_id")

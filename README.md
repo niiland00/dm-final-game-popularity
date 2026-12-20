@@ -56,6 +56,7 @@ flowchart TD
   | `twitch_peak_month`、`twitch_months_in_top200`、`twitch_months_observed`、`twitch_share_month3_to_month1` | 由發售後 12 個月的熱度算出，是標籤 |
 
   `is_series` 會偷看到未來：Among Us 在 2018 年發售時不是系列作，後來才出衍生作，欄位卻是 1。
+- 做 Steam 驗證，也就是比較 Twitch 和 SteamCharts 或評論時，只用 `games.csv` 的 `steam_aligned` 為 1 的遊戲。`panel_monthly.csv` 同一列的 Twitch 是首發後第 N 個月，Steam 是 Steam 上架後第 N 個月，兩個發售日差距大的遊戲，這兩者不是同一段時間。只做 Twitch 分析時全部遊戲照用。
 - 結論是相關，不能說成直播造成銷量或人氣。
 - 遊戲掉出前 200 名的月份沒有數字，記成「低於當月第 200 名」，不要當成 0。
 - 發售前就進前 200 名的遊戲不多，而且混有搶先體驗、其他平台先發售與同名誤配，「發售前」的分析要先清理。
@@ -168,6 +169,7 @@ SteamCharts 只有 12 個月，相對月份 -3 到 -1 一律空白。
 | `name`、`game_type` | IGDB 的名稱與類型 |
 | `igdb_release_date`、`twitch_release_date`、`steam_release_date` | IGDB 首次發售日、Twitch 對齊用的發售日、Steam 發售日 |
 | `release_gap_months` | Steam 發售月減 `twitch_release_date` 的月份 |
+| `steam_aligned` | 有 Steam 版時，`release_gap_months` 的絕對值小於等於 1 記 1，否則記 0；沒有 Steam 版時空白。Steam 驗證的樣本用它篩 |
 | `hypes` | IGDB 的發售前期待度 |
 | `rating`、`aggregated_rating`、`total_rating` 與各自的 `_count` | 玩家、媒體、綜合評分與評分數，是抓取當下的值 |
 | `is_series` | 1 代表 IGDB 有登記系列作 |
