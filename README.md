@@ -55,7 +55,6 @@ flowchart TD
 
 - 「後續人氣」用哪個衡量：Twitch 是否仍在前 200 名、SteamCharts 在線人數、Steam 每月評論數，或多個並用。
 - 是否把每款遊戲的熱度曲線分群，例如爆紅後下滑、慢熱、長青。
-- 是否用 Twitch 官方 API 把遊戲名稱換成分類編號，和 IGDB 的 `twitch_game_id` 精確對應，取代名稱比對。
 
 ## 資料夾
 
@@ -73,7 +72,7 @@ flowchart TD
 ## 開始使用
 
 1. 安裝 [uv](https://docs.astral.sh/uv/)。
-2. 到 [Twitch 開發者後台](https://dev.twitch.tv/console/apps)註冊一個應用程式，取得 Client ID 與 Client Secret，抓 IGDB 資料要用。
+2. 到 [Twitch 開發者後台](https://dev.twitch.tv/console/apps)註冊一個應用程式，取得 Client ID 與 Client Secret，抓 IGDB 資料與 Twitch 分類編號要用。
 3. 把 `.env.example` 複製成 `.env`，填入這兩個值。`.env` 不會進 git。
 4. 抓資料：
 
@@ -92,18 +91,98 @@ IGDB 每次都抓最新內容，筆數可能與表中不同。要讓全組的結
 | Twitch 每月前 200 名遊戲（2016-01 至 2024-09） | [Kaggle](https://www.kaggle.com/datasets/rankirsh/evolution-of-top-games-on-twitch/data)，CC0 | `data/raw/twitch_top_games_monthly.csv` |
 | Twitch 平台每月總量（2016-01 至 2024-09） | 同上 | `data/raw/twitch_global_monthly.csv` |
 | IGDB 遊戲資訊（125,778 款） | [IGDB API](https://api-docs.igdb.com/) | `data/raw/igdb_games_2016_2023.csv` |
+| Twitch 分類編號 | [Twitch Helix API](https://dev.twitch.tv/docs/api/reference/#get-games) | `data/raw/twitch_categories.csv` |
 | Steam 遊戲資訊（124,146 款） | [Steam Games Dataset](https://huggingface.co/datasets/FronkonGames/steam-games-dataset)，MIT | `data/raw/steam_games.csv` |
 | SteamCharts 發售後 12 個月在線人數 | [SteamCharts](https://steamcharts.com/) | `data/raw/steamcharts_first_12_months.csv` |
 | Steam 每月評論數 | [Steam 商店](https://store.steampowered.com/)的評論圖表 | `data/raw/steam_reviews_monthly.csv` |
 
 使用時要注意：
 
-- Twitch 的檔案編碼是 cp1252，其他是 UTF-8。
-- Twitch 沒有遊戲編號，只能用名稱對應 IGDB，會混入同名的其他遊戲，例如 Steam 上有一款遊戲就叫 Just Chatting，合併後要檢查；IGDB 再用 `steam_appid` 對應 Steam，一款遊戲有多個時以 `|` 分隔。
+- Twitch 遊戲榜混用編碼：多數列是 UTF-8，少數列是 cp1252，另有名稱把字元寫成 `<U+00E9>` 這樣的文字。用 `scripts/01_collection/mapping.py` 的 `read_twitch()` 讀；前處理後的 `twitch_clean.csv` 已經轉好。
+- Twitch 遊戲榜只有名稱，對應方式是：用 Twitch Helix API 把名稱換成分類編號，再對 IGDB 的 `twitch_game_id`，最後用 IGDB 的 `steam_appid` 接到 Steam。IGDB 的兩個欄位有多個值時以 `|` 分隔。
+- Helix 比對名稱不分大小寫與重音符號，標點與空格要相同。有些分類改名後用榜上的舊名查不到，例如 Red Dead Redemption 2、Sekiro: Shadows Die Twice；有些查到的分類和 IGDB 記的編號不同，例如 It Takes Two、重製版的 Resident Evil 2 與 4。這些遊戲不在分析範圍內。
 - Steam 的 `tags`、`user_score`、`score_rank` 在來源版本裡幾乎沒有值。
 - Steam 的評論數、擁有者數、`peak_ccu` 與遊玩時間是抓取當下的數字，不是發售初期的。
-- SteamCharts 與 Steam 評論數只抓 2016–2023 年在 Steam 發售、且能對應到 Twitch 前 200 名的遊戲，共 1,072 款。
+- SteamCharts 與 Steam 評論數只抓 2016–2023 年在 Steam 發售、且能對應到 Twitch 前 200 名的遊戲。檔案裡可能有目前選樣以外的遊戲，前處理時排除。
 - SteamCharts 約有 90 款的頁面回傳伺服器錯誤，檔案裡沒有，每次抓到的款式可能略有不同；另有遊戲在發售後某些月份沒有紀錄，欄位是空的。`Month1` 是發售後第一個完整日曆月。
 - Steam 評論數是一款遊戲一個月一列（`Month` 為 UTC 的 `YYYY-MM`），包含所有語言，含發售當月與更早的搶先體驗期間。最後一個月是抓取當月，未滿一個月。沒有評論的月份不會有列，月份並不連續，分析時要補 0。
 - Steam 評論數的加總和 `steam_games.csv` 的 `positive`、`negative` 不相等：抓取時間不同，部分遊戲的差距超過三成，兩者不要混用。
 - 少數遊戲（剛發售或已下架）的評論圖表只有週彙整或沒有內容，Steam 評論數檔案裡沒有。
+
+## 前處理與轉換
+
+```
+uv run scripts/02_preprocessing/run.py
+```
+
+讀 `data/raw/`，一次跑完 `02_preprocessing` 與 `03_transformation`，覆蓋 `data/processed/`。同樣的原始檔會得到完全相同的輸出。CSV 是 UTF-8 with BOM，可以直接用 Excel 開。
+
+```mermaid
+flowchart LR
+    R["data/raw/"] --> C["*_clean.csv<br/>各資料分別清理"]
+    C --> G["games.csv<br/>一款一列"]
+    C --> P["panel_monthly.csv<br/>一款一個月一列"]
+```
+
+| 檔案 | 內容 |
+|---|---|
+| `twitch_clean.csv` | 對得到 IGDB 2016–2023 年遊戲的榜單列，加上占比 `Avg_viewers_share`、`Avg_channels_share`（除以平台同月總量） |
+| `igdb_clean.csv` | 一個 Twitch 分類一列；一個分類有多筆 IGDB 時取 Main Game，其次最早發售 |
+| `steam_clean.csv` | 研究範圍內的 Steam 遊戲，加 `is_free`；不含評論數、擁有人數、`peak_ccu`、遊玩時間 |
+| `steamcharts_clean.csv` | 12 個月寬表，加 `Month3_to_Month1_Avg` |
+| `steam_reviews_clean.csv` | 從第一個有評論的月份到抓取前一個月，沒有評論的月份補 0 |
+| `games.csv` | 分析用：一款遊戲一列 |
+| `panel_monthly.csv` | 分析用：一款遊戲一個月一列 |
+
+同一分類同一個月在榜單出現兩次時（改名、同名的重製版），只留名次高的一列。
+
+### 月份怎麼對齊
+
+相對月份 0 是發售當月。Twitch 用 IGDB 的首次發售日，SteamCharts 與評論用 Steam 的發售日，所以 `panel_monthly.csv` 同一列的 Twitch 與 Steam 數字可能來自不同的日曆月（`month` 與 `steam_month`）。
+
+SteamCharts 的 `Month1` 是 Steam 發售後第一個完整日曆月：
+
+| Steam 發售日 | `Month{i}` 的相對月份 | 相對月份 0 |
+|---|---|---|
+| 某月 1 日 | i − 1 | `Month1` |
+| 其他日期 | i | 沒有資料 |
+
+SteamCharts 只有 12 個月，相對月份 -3 到 -1 一律空白。
+
+### `games.csv` 欄位
+
+| 欄位 | 說明 |
+|---|---|
+| `twitch_game_id`、`igdb_id`、`steam_appid` | 三個編號；沒有 Steam 版時 `steam_appid` 與所有 `steam_` 欄位空白。有多個 appid 時取最早發售的，同日取編號小的 |
+| `name`、`game_type` | IGDB 的名稱與類型 |
+| `igdb_release_date`、`steam_release_date` | 兩個發售日 |
+| `release_gap_months` | Steam 發售月減 IGDB 首次發售月 |
+| `hypes` | IGDB 的發售前期待度 |
+| `rating`、`aggregated_rating`、`total_rating` 與各自的 `_count` | 玩家、媒體、綜合評分與評分數，是抓取當下的值 |
+| `is_series` | 1 代表 IGDB 有登記系列作 |
+| `genre_*`、`theme_*`、`mode_*`、`perspective_*` | 0/1：類型、題材、遊玩模式、視角 |
+| `steam_name_on_steam` | Steam 上的名稱 |
+| `steam_genres`、`steam_categories`、`steam_supported_languages`、`steam_developers`、`steam_publishers` | 以 `\|` 分隔 |
+| `steam_price`、`steam_is_free` | 抓取當下的價格；價格 0 視為免費 |
+| `steam_metacritic_score`、`steam_required_age`、`steam_dlc_count`、`steam_achievements` | Steam 資料集的原值 |
+| `steam_windows`、`steam_mac`、`steam_linux` | 0/1：支援的作業系統 |
+| `twitch_peak_month` | 相對月份 0–12 內觀眾占比最高的月份；這段期間沒進過前 200 名時空白 |
+| `twitch_months_in_top200` | 相對月份 0–12 內在前 200 名的月數 |
+| `twitch_months_observed` | 相對月份 0–12 內榜單涵蓋的月數；小於 13 代表超出 2016-01 至 2024-09 |
+| `twitch_share_month3_to_month1` | 相對月份 3 的觀眾占比除以相對月份 1 的；任一個月不在前 200 名時空白 |
+
+### `panel_monthly.csv` 欄位
+
+每款遊戲固定 16 列，相對月份 -3 到 12。
+
+| 欄位 | 說明 |
+|---|---|
+| `twitch_game_id`、`igdb_id`、`steam_appid`、`name` | 同 `games.csv` |
+| `month_offset` | 相對月份 |
+| `month`、`steam_month` | 這一列的 Twitch 日曆月與 Steam 日曆月 |
+| `in_top200` | 1 在榜、0 不在榜；榜單沒涵蓋的月份空白 |
+| `Rank`、`Hours_watched`、`Hours_streamed`、`Peak_viewers`、`Peak_channels`、`Streamers`、`Avg_viewers`、`Avg_channels`、`Avg_viewer_ratio` | Twitch 原始值；不在榜時空白，不是 0 |
+| `Avg_viewers_share`、`Avg_channels_share` | 占平台同月總量的比例 |
+| `rank200_viewers_share` | 當月第 200 名的觀眾占比，不在榜的遊戲可拿它當上限 |
+| `steam_avg_players`、`steam_peak_players` | SteamCharts 在線人數 |
+| `reviews_up`、`reviews_down` | 當月好評與負評數；第一個有評論的月份之前、抓取當月之後空白 |
