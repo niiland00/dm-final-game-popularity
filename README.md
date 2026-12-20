@@ -149,7 +149,7 @@ flowchart LR
 
 ### 月份怎麼對齊
 
-相對月份 0 是發售當月。Twitch 用 `twitch_release_date`：IGDB 的首次發售日，有搶先體驗或 IGDB 日期失真的遊戲由對照表的 `release_date` 修正。修正範圍是觀看時數前 200 名裡有搶先體驗的遊戲。SteamCharts 與評論用 Steam 的發售日，所以 `panel_monthly.csv` 同一列的 Twitch 與 Steam 數字可能來自不同的日曆月（`month` 與 `steam_month`）。
+相對月份 0 是發售當月。Twitch 用 `twitch_release_date`：IGDB 的首次發售日，有搶先體驗或 IGDB 日期失真的遊戲由對照表的 `release_date` 修正。修正範圍是觀看時數前 200 名裡有搶先體驗的遊戲。2016 年以前就開始搶先體驗的遊戲（例如 Rust、DayZ），Twitch 資料涵蓋不到發售初期，曲線特徵與 `early_top200` 多半空白。SteamCharts 與評論用 Steam 的發售日，所以 `panel_monthly.csv` 同一列的 Twitch 與 Steam 數字可能來自不同的日曆月（`month` 與 `steam_month`）。
 
 SteamCharts 的 `Month1` 是 Steam 發售後第一個完整日曆月：
 
