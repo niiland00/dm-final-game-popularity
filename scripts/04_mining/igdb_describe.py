@@ -3,6 +3,7 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 from plot import BLUE, MUTED, percent, plain, save_figure, save_table
+from samples import fully_observed
 
 # 款數少於這個數的類別不畫進圖，CSV 仍保留並標記
 MIN_GAMES = 20
@@ -37,9 +38,7 @@ def category_table(games: pd.DataFrame, prefix: str, labels: dict) -> pd.DataFra
     for key, label in labels.items():
         members = games[games[f"{prefix}{key}"] == 1]
         share = members["release_share"].dropna()
-        months = members.loc[
-            members["twitch_months_observed"] == 13, "twitch_months_in_top200"
-        ]
+        months = fully_observed(members)["twitch_months_in_top200"]
         rows.append(
             {
                 "category": key,
@@ -165,9 +164,7 @@ def run(games: pd.DataFrame, panel: pd.DataFrame) -> None:
     ]
     games = games.assign(release_share=games["igdb_id"].map(release))
     overall_share = games["release_share"].median()
-    overall_months = games.loc[
-        games["twitch_months_observed"] == 13, "twitch_months_in_top200"
-    ].median()
+    overall_months = fully_observed(games)["twitch_months_in_top200"].median()
     for prefix, labels, stem, kind in (
         ("genre_", GENRES, "igdb_genre", "類型"),
         ("theme_", THEMES, "igdb_theme", "題材"),

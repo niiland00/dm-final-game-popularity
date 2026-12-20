@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 from plot import BLUE, MUTED, ORANGE, percent, plain, save_figure, save_table
+from samples import WINDOW_MONTHS, fully_observed
 
 # igdb_id → 挑選的曲線類型，理由寫在 README
 EXAMPLES = {
@@ -175,8 +176,7 @@ def popularity_scatter(panel: pd.DataFrame) -> None:
 
 
 def curve_features(games: pd.DataFrame) -> None:
-    # 榜單沒涵蓋完整 0–12 個月的遊戲無法比較
-    full = games[games["twitch_months_observed"] == 13]
+    full = fully_observed(games)
     peak = full["twitch_peak_month"].dropna().astype(int)
     months = full["twitch_months_in_top200"]
     ratio = full["twitch_share_month3_to_month1"].dropna()
@@ -200,7 +200,7 @@ def curve_features(games: pd.DataFrame) -> None:
         ),
         "twitch_curve_features",
     )
-    counts = pd.DataFrame({"value": range(13 + 1)})
+    counts = pd.DataFrame({"value": range(WINDOW_MONTHS + 1)})
     counts["peak_month_games"] = (
         counts["value"].map(peak.value_counts()).fillna(0).astype(int)
     )

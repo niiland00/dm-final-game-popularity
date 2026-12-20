@@ -3,6 +3,7 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 from plot import AQUA, BLUE, MUTED, ORANGE, percent, save_figure, save_table
+from samples import fully_observed
 
 SERIES = {
     "twitch": ("Twitch 觀眾占比", BLUE),
@@ -140,7 +141,7 @@ def retention(games: pd.DataFrame, panel: pd.DataFrame) -> None:
         index="igdb_id", columns="month_offset", values="steam_avg_players"
     )
     ratio = (players[12] / players[1].where(players[1] > 0)).rename("retention")
-    rows = games[games["twitch_months_observed"] == 13].join(ratio, on="igdb_id")
+    rows = fully_observed(games).join(ratio, on="igdb_id")
     rows = rows.dropna(subset=["retention"])
     months = rows["twitch_months_in_top200"]
     rho = rows[["twitch_months_in_top200", "retention"]].rank().corr().iloc[0, 1]
