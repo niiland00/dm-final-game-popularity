@@ -1,5 +1,9 @@
 """從 IGDB API 撈遊戲資料（預設全類型），攤平後輸出成 CSV。
 
+--end 之後才推出正式版、或沒有正式發售日的遊戲，只要搶先體驗在 --end 之前開始，
+也會收進來；first_release_date 不含搶先體驗，只看它會整款漏掉。這些遊戲不受
+--start 限制，是否早於研究起點由對照表的發售日判斷。
+
 金鑰見 twitch_auth.py。
 
 用法：
@@ -30,6 +34,7 @@ from twitch_auth import app_session
 API_BASE = "https://api.igdb.com/v4"
 PAGE_SIZE = 500  # IGDB 每次請求上限 500 筆
 MIN_INTERVAL = 0.26  # IGDB 限制每秒 4 個請求，留一點餘裕
+EARLY_ACCESS = 3  # release_date_statuses 的 Early Access
 
 GAME_FIELDS = ", ".join(  # noqa: FLY002 一欄一行比單行長字串好維護
     [
@@ -37,6 +42,8 @@ GAME_FIELDS = ", ".join(  # noqa: FLY002 一欄一行比單行長字串好維護
         "slug",
         "url",
         "first_release_date",
+        "release_dates.date",
+        "release_dates.status",
         "hypes",
         "rating",
         "rating_count",
@@ -170,19 +177,45 @@ def to_unix(date_str: str) -> int:
     return int(datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=UTC).timestamp())
 
 
-def build_condition(client: IGDBClient, args: argparse.Namespace) -> str | None:
+def starts_early_access_before(game: dict[str, Any], end: int) -> bool:
+    return any(
+        r.get("status") == EARLY_ACCESS and r.get("date", end) < end
+        for r in game.get("release_dates") or []
+    )
+
+
+def category_filters(client: IGDBClient, args: argparse.Namespace) -> list[str]:
     parts: list[str] = []
-    if args.start:
-        parts.append(f"first_release_date >= {to_unix(args.start)}")
-    if args.end:
-        parts.append(f"first_release_date < {to_unix(args.end)}")
     if args.theme:
         ids = [find_id_by_name(client, "themes", n) for n in args.theme]
         parts.append(f"themes = ({','.join(map(str, ids))})")
     if args.genre:
         ids = [find_id_by_name(client, "genres", n) for n in args.genre]
         parts.append(f"genres = ({','.join(map(str, ids))})")
-    return " & ".join(parts) or None
+    return parts
+
+
+def iter_selected(
+    client: IGDBClient, args: argparse.Namespace
+) -> Iterator[list[dict[str, Any]]]:
+    filters = category_filters(client, args)
+    dates: list[str] = []
+    if args.start:
+        dates.append(f"first_release_date >= {to_unix(args.start)}")
+    if args.end:
+        dates.append(f"first_release_date < {to_unix(args.end)}")
+    condition = " & ".join(dates + filters) or None
+    print(f"篩選條件：{condition or '無（全部遊戲）'}")
+    yield from client.iter_games(GAME_FIELDS, condition)
+
+    if not args.end:
+        return
+    end = to_unix(args.end)
+    later = f"(first_release_date = null | first_release_date >= {end})"
+    condition = " & ".join([f"release_dates.status = {EARLY_ACCESS}", later, *filters])
+    print(f"補收搶先體驗遊戲：{condition}")
+    for page in client.iter_games(GAME_FIELDS, condition):
+        yield [g for g in page if starts_early_access_before(g, end)]
 
 
 def main() -> None:
@@ -204,17 +237,16 @@ def main() -> None:
 
     client = IGDBClient()
 
-    condition = build_condition(client, args)
-    print(f"篩選條件：{condition or '無（全部遊戲）'}")
-
     count = steam = twitch = 0
     # 邊抓邊寫，全 IGDB 的量也不會吃光記憶體；中途中斷已寫入的部分仍可用
     with open(
         args.output, "w", newline="", encoding="utf-8-sig"
     ) as f:  # utf-8-sig：Excel 開啟不會亂碼
         writer: csv.DictWriter | None = None
-        for page in client.iter_games(GAME_FIELDS, condition):
+        for page in iter_selected(client, args):
             rows = [flatten(g) for g in page]
+            if not rows:
+                continue
             if writer is None:
                 writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
                 writer.writeheader()
