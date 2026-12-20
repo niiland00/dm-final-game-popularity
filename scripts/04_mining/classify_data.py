@@ -1,7 +1,6 @@
-"""分類資料：樣本、標籤、特徵清單、依發售時間的切分與 ARFF。"""
+"""分類資料：樣本、標籤、特徵清單、依發售時間的切分。"""
 
 from dataclasses import dataclass
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -128,37 +127,3 @@ def table(
         data[f"viewer_ratio_m{month}"] = rows["Avg_viewer_ratio"]
         data[f"peak_ratio_m{month}"] = rows["Peak_viewers"] / rows["Avg_viewers"]
     return data[[feature.name for feature in chosen]]
-
-
-def _nominal_values(name: str, column: pd.Series) -> list[str] | None:
-    if name == "game_type":
-        return sorted(column.unique())
-    if name.startswith(("listed_", *ATTRIBUTE_PREFIXES)):
-        return ["0", "1"]
-    return None
-
-
-def write_arff(path: Path, data: pd.DataFrame, labels: pd.Series, part: pd.Series):
-    """寫出 train、test 兩個 ARFF 到 path_train.arff、path_test.arff。"""
-    header = ["@relation top200"]
-    columns = []
-    for name in data.columns:
-        column = data[name]
-        values = _nominal_values(name, column)
-        if values is None:
-            header.append(f"@attribute {name} numeric")
-            text = column.map(lambda v: "?" if pd.isna(v) else f"{v:.6g}")
-        else:
-            quoted = ",".join(f"'{v}'" for v in values)
-            header.append(f"@attribute {name} {{{quoted}}}")
-            text = column.map(lambda v: f"'{v}'")
-        columns.append(text)
-    header.append("@attribute label {0,1}")
-    columns.append(labels.astype(str))
-    rows = pd.concat(columns, axis=1).agg(",".join, axis=1)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    for name in ("train", "test"):
-        lines = [*header, "@data", *rows[part == name]]
-        Path(f"{path}_{name}.arff").write_text(
-            "\n".join(lines) + "\n", encoding="utf-8", newline="\n"
-        )

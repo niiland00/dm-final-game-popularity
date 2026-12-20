@@ -3,17 +3,12 @@
 用法：
     uv run scripts/04_mining/classify.py
 
-讀 data/processed/，ARFF 寫到 data/mining/classification/，
-結果寫到 results/classification/。
+讀 data/processed/，結果寫到 results/classification/。
 """
-
-import re
-from pathlib import Path
 
 import classify_figures
 import pandas as pd
 import plot
-import weka_cli
 from classify_data import (
     CUTOFFS,
     HYPES_MODES,
@@ -24,12 +19,13 @@ from classify_data import (
     sample,
     split,
     table,
-    write_arff,
 )
+from classify_models import BALANCES, MODELS, Fitted, fit_predict
 from igdb_describe import GENRES, THEMES
 from samples import read
+from sklearn.metrics import average_precision_score
+from sklearn.tree import export_text
 
-ARFF = Path(__file__).parents[2] / "data" / "mining" / "classification"
 OTHER_NAMES = {
     "battle_royale": "大逃殺", "co_operative": "合作",
     "massively_multiplayer_online_mmo": "大型多人線上", "multiplayer": "多人",
@@ -38,45 +34,6 @@ OTHER_NAMES = {
     "side_view": "側視", "text": "文字", "third_person": "第三人稱",
     "virtual_reality": "虛擬實境",
 }  # fmt: skip
-MODELS = {
-    "J48": ("weka.classifiers.trees.J48", []),
-    "RandomForest": (
-        "weka.classifiers.trees.RandomForest",
-        ["-I", "500", "-S", "1", "-attribute-importance", "-num-decimal-places", "4"],
-    ),
-    "NaiveBayes": ("weka.classifiers.bayes.NaiveBayes", []),
-}
-# balanced：ClassBalancer 只在建模時調整訓練資料的權重，讓兩類總權重相等
-BALANCES = ("none", "balanced")
-PREDICTION = re.compile(r"^\d+,\d:([01]),\d:([01]),\+?,\*?(-?[\d.]+),\*?(-?[\d.]+)")
-
-
-def weka_args(model: str, balance: str, arff: Path, extra: list[str]) -> list[str]:
-    main_class, options = MODELS[model]
-    common = ["-t", f"{arff}_train.arff", "-T", f"{arff}_test.arff", *extra]
-    if balance == "none":
-        return [main_class, *common, *options]
-    wrapper = ["weka.classifiers.meta.FilteredClassifier", *common]
-    wrapper += ["-F", "weka.filters.supervised.instance.ClassBalancer"]
-    return [*wrapper, "-W", main_class, "--", *options]
-
-
-def predict(model: str, balance: str, arff: Path) -> pd.DataFrame:
-    """測試集每一列的實際值、預測值與正例機率。"""
-    option = "weka.classifiers.evaluation.output.prediction.CSV"
-    extra = ["-classifications", f"{option} -distribution -decimals 12"]
-    output = weka_cli.run(*weka_args(model, balance, arff, extra))
-    rows = [m.groups() for line in output.splitlines() if (m := PREDICTION.match(line))]
-    result = pd.DataFrame(rows, columns=["actual", "predicted", "negative", "score"])
-    return result.astype(float).drop(columns="negative")
-
-
-def average_precision(actual: pd.Series, score: pd.Series) -> float:
-    """PR 曲線下面積：各分數門檻的精確率，以召回率增量加權。同分併成一個門檻。"""
-    steps = actual.groupby(score).agg(["sum", "size"]).sort_index(ascending=False)
-    hits = steps["sum"].cumsum()
-    precision = hits / steps["size"].cumsum()
-    return float((precision * steps["sum"]).sum() / actual.sum())
 
 
 def evaluate(result: pd.DataFrame) -> dict:
@@ -94,7 +51,7 @@ def evaluate(result: pd.DataFrame) -> dict:
         # 沒有任何正例預測時，精確率沒有定義
         "precision": tp / (tp + fp) if tp + fp else None,
         "recall": tp / (tp + fn),
-        "pr_auc": average_precision(result["actual"], result["score"]),
+        "pr_auc": average_precision_score(result["actual"], result["score"]),
     }
 
 
@@ -146,25 +103,30 @@ def train_rates(data: pd.DataFrame, labels: pd.Series, chosen: list) -> pd.DataF
     return pd.DataFrame(rows).astype({"games_yes": "Int64", "games_no": "Int64"})
 
 
-def model_text(model: str, balance: str, arff: Path) -> str:
-    return weka_cli.run(*weka_args(model, balance, arff, []))
-
-
-def tree_text(output: str) -> str:
-    found = re.search(
-        r"J48 pruned tree\n-+\n(.*?Size of the tree :\s*\d+)", output, re.DOTALL
+def importance(fitted: Fitted, chosen: list) -> pd.DataFrame:
+    """RandomForest 的不純度重要度，one-hot 展開的欄位加回原特徵。"""
+    share = pd.Series(fitted.model.feature_importances_, index=fitted.columns)
+    share.index = share.index.str.replace(r"^game_type_.*", "game_type", regex=True)
+    share = share.groupby(level=0).sum()
+    result = pd.DataFrame(
+        {
+            "feature": [f.name for f in chosen],
+            "label": [f.label for f in chosen],
+            "share": [share[f.name] for f in chosen],
+        }
     )
-    return found.group(1).strip()
+    return result.sort_values(["share", "feature"], ascending=[False, True])
 
 
-def importance(output: str) -> pd.DataFrame:
-    """RandomForest 的不純度重要度。total 是每個節點的平均減少量乘節點數。"""
-    found = re.findall(r"^\s*([\d.E-]+)\s+\(\s*(\d+)\)\s+(\S+)$", output, re.MULTILINE)
-    result = pd.DataFrame(found, columns=["mean_decrease", "nodes", "feature"])
-    result = result.astype({"mean_decrease": float, "nodes": int})
-    result["total"] = result["mean_decrease"] * result["nodes"]
-    result["share"] = result["total"] / result["total"].sum()
-    return result.sort_values(["total", "feature"], ascending=[False, True])
+def tree_rules(fitted: Fitted, chosen: list) -> str:
+    labels = {f.name: f.label for f in chosen}
+    names = [
+        labels.get(c, c.replace("game_type_", "版本類型：")) for c in fitted.columns
+    ]
+    model = fitted.model
+    header = f"ccp_alpha={model.ccp_alpha:.6g}，葉節點 {model.get_n_leaves()} 個"
+    rules = export_text(model, feature_names=names, decimals=4, show_weights=True)
+    return f"{header}\n{rules.rstrip()}"
 
 
 def main() -> None:
@@ -191,28 +153,22 @@ def main() -> None:
                 used = [
                     f for f in chosen if algorithm != "NaiveBayes" or f.in_naive_bayes
                 ]
-                arff = ARFF / f"t{threshold}_{hypes}_{version}_{algorithm}"
-                write_arff(arff, data[[f.name for f in used]], labels, part)
+                columns = [f.name for f in used]
                 for balance in BALANCES:
-                    result = predict(algorithm, balance, arff)
-                    if not (
-                        result["actual"].to_numpy() == test_labels.to_numpy()
-                    ).all():
-                        raise ValueError(f"{arff.name} 的預測列和測試集對不上")
-                    result.index = test_labels.index
+                    fitted = fit_predict(
+                        algorithm, balance, data[columns], labels, part
+                    )
+                    result = fitted.result.copy()
+                    result.insert(0, "actual", test_labels)
                     results[version, algorithm, balance] = result
-                    if is_main and algorithm != "NaiveBayes":
-                        output = model_text(algorithm, balance, arff)
-                        if algorithm == "J48":
-                            title = f"=== {version} / {balance} ==="
-                            trees.append(f"{title}\n{tree_text(output)}")
-                        else:
-                            ranked = importance(output)
-                            ranked.insert(0, "balance", balance)
-                            ranked.insert(0, "version", version)
-                            names = {f.name: f.label for f in chosen}
-                            ranked.insert(3, "label", ranked["feature"].map(names))
-                            importances.append(ranked)
+                    if is_main and algorithm == "DecisionTree":
+                        title = f"=== {version} / {balance} ==="
+                        trees.append(f"{title}\n{tree_rules(fitted, used)}")
+                    if is_main and algorithm == "RandomForest":
+                        ranked = importance(fitted, used)
+                        ranked.insert(0, "balance", balance)
+                        ranked.insert(0, "version", version)
+                        importances.append(ranked)
             if is_main and version == "month3":
                 plot.save_table(
                     train_rates(data[part == "train"], labels[part == "train"], chosen),
@@ -260,7 +216,7 @@ def main() -> None:
     plot.save_table(metrics, "metrics")
     plot.save_table(predictions, "predictions")
     plot.save_table(importances, "rf_importance")
-    (plot.OUT / "j48_trees.txt").write_text(
+    (plot.OUT / "tree_rules.txt").write_text(
         "\n\n".join(trees) + "\n", encoding="utf-8", newline="\n"
     )
     classify_figures.run(metrics, predictions, importances)

@@ -6,7 +6,7 @@ from classify_data import MAIN_THRESHOLD
 from plot import AQUA, BLUE, MUTED, ORANGE, percent, save_figure
 
 VERSIONS = {"month1": "第 1 個月結束時預測", "month3": "第 3 個月結束時預測"}
-COLORS = {"J48": AQUA, "RandomForest": BLUE, "NaiveBayes": ORANGE}
+COLORS = {"DecisionTree": AQUA, "RandomForest": BLUE, "NaiveBayes": ORANGE}
 BALANCE_STYLES = {"none": ("-", "不處理"), "balanced": ("--", "類別加權")}
 TOP_FEATURES = 15
 
@@ -29,7 +29,7 @@ def pr_curves(predictions: pd.DataFrame) -> None:
             axis.step(
                 [0, *recall], [precision.iloc[0], *precision], color=color, label=model
             )
-        actual = rows[rows["model"] == "J48"]["actual"]
+        actual = rows[rows["model"] == "DecisionTree"]["actual"]
         axis.axhline(actual.mean(), color=MUTED, linewidth=1, linestyle=":",
                      label="全猜負（正例率）")  # fmt: skip
         if version == "month3":
@@ -75,7 +75,7 @@ def feature_importance(importances: pd.DataFrame) -> None:
         figure,
         "rf_importance",
         f"RandomForest 最重要的 {TOP_FEATURES} 個特徵",
-        "重要度是不純度平均減少量乘使用該特徵的節點數，取訓練資料、門檻 6、不做類別不平衡處理的模型。"
+        "重要度是各特徵帶來的不純度總減少量占比，取訓練資料、門檻 6、不做類別不平衡處理的模型。"
         "這種算法偏好取值多的數值特徵，0/1 的類型與題材會被低估；它表示模型用了什麼，不是因果。",
     )
 
