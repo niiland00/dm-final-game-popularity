@@ -25,6 +25,8 @@ LONG_GROUPS = GROUPS[3:]
 SHORT_GROUPS = GROUPS[:2]
 # 遊戲屬性在 RandomForest 的名次在這之內才算重要；連續的曲線特徵占掉大部分重要度
 TOP_ATTRIBUTES = 10
+# 名次門檻的敏感度
+TOP_ALTERNATIVES = (5, 10, 15, 20)
 # 少於這個款數的類別不比較，和描述分析的圖相同
 MIN_GAMES = 20
 
@@ -92,9 +94,8 @@ def rules_with(rules: pd.DataFrame, item: str, groups: list[str]) -> int:
     return int((items.map(lambda i: item in i) & rules["group"].isin(groups)).sum())
 
 
-def factors() -> pd.DataFrame:
+def factors(rules: pd.DataFrame) -> pd.DataFrame:
     """每個遊戲屬性在代表規則、RandomForest、訓練集正例率三處的表現。"""
-    rules = top_rules()
     importance = result("classification/rf_importance.csv")
     importance = importance[importance["balance"] == "none"]
     rates = result("classification/train_positive_rates.csv").set_index("feature")
@@ -137,6 +138,38 @@ def factors() -> pd.DataFrame:
     return table.sort_values(
         ["in_both_methods", "rf_attribute_rank_month1"], ascending=[False, True]
     )
+
+
+def sensitivity() -> pd.DataFrame:
+    """換代表規則的範圍與名次門檻時，「兩種方法都出現」的名單。"""
+    every = pd.concat(
+        result(f"rules/rules_hypes_{mode}.csv") for mode in ("zero", "missing")
+    ).drop_duplicates(["antecedent", "group"])
+    solid = (every["few"] == 0) & (every["unstable_lift"] == 0) & (every["lift"] > 1)
+    top = top_rules()
+    variants = {
+        "代表規則": top,
+        "代表規則且支持度 5%": top[top["meets_5pct"] == 1],
+        "所有筆數足夠且提升度穩定大於 1 的規則": every[solid],
+    }
+    rows = []
+    for name, rules in variants.items():
+        table = factors(rules)
+        in_rules = table["long_group_rules"] + table["short_group_rules"] > 0
+        best = table[["rf_attribute_rank_month1", "rf_attribute_rank_month3"]].min(
+            axis=1
+        )
+        for top_n in TOP_ALTERNATIVES:
+            chosen = table[in_rules & (best <= top_n)]
+            rows.append(
+                {
+                    "rules": name,
+                    "top_attributes": top_n,
+                    "count": len(chosen),
+                    "features": "、".join(chosen["label"]),
+                }
+            )
+    return pd.DataFrame(rows)
 
 
 def category_compare() -> pd.DataFrame:
@@ -208,7 +241,8 @@ def main() -> None:
     cross = group_label()
     plot.save_table(cross, "group_label")
     figure(cross)
-    plot.save_table(factors(), "factors")
+    plot.save_table(factors(top_rules()), "factors")
+    plot.save_table(sensitivity(), "factor_sensitivity")
     plot.save_table(category_compare(), "category_compare")
     print(f"輸出到 {plot.OUT}")
 
