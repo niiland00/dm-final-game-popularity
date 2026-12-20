@@ -170,7 +170,8 @@ def hype_chart(games: pd.DataFrame) -> None:
         "igdb_hypes",
         f"期待度與發售當月觀眾占比（Spearman {rho:.2f}）",
         f"有期待度的遊戲 {len(with_hype):,}/{len(games):,} 款（{len(with_hype) / len(games):.0%}）；"
-        f"其中發售當月在榜、納入計算的 {len(rows):,} 款。",
+        f"其中發售當月在榜、納入計算的 {len(rows):,} 款。\n"
+        f"IGDB 的期待度最小值是 1，空值可能代表 0；空值當 0 重算，Spearman {rho_filled:.2f}（{len(filled):,} 款）。",
     )
 
 

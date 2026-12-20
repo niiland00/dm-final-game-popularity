@@ -84,6 +84,11 @@ def average_curves(panel: pd.DataFrame) -> None:
     every_last = every.set_index("month_offset").loc[12]
     middle = balanced.groupby("month_offset")[list(SERIES)].median().loc[4:11]
     games = balanced["igdb_id"].nunique()
+    baseline = (
+        f"不加在榜條件時，第 12 個月在線人數是 {every_last['players_median']:.0%}"
+        f"（{every_last['players_games']:.0f} 款）、評論數是 {every_last['reviews_median']:.0%}"
+        f"（{every_last['reviews_games']:.0f} 款）。"
+    )
 
     def span(key: str) -> str:
         return f"{middle[key].min():.0%}–{middle[key].max():.0%}"
@@ -94,17 +99,15 @@ def average_curves(panel: pd.DataFrame) -> None:
             "steam_curves",
             f"仍在榜的遊戲，第 12 個月：Twitch {last['twitch']:.0%}、"
             f"評論 {last['reviews']:.0%}、在線 {last['players']:.0%}",
-            note + "每個月的遊戲組成不同。"
-            f"不加在榜條件時，第 12 個月在線人數是 {every_last['players_median']:.0%}"
-            f"（{every_last['players_games']:.0f} 款）、評論數是 {every_last['reviews_median']:.0%}"
-            f"（{every_last['reviews_games']:.0f} 款）。",
+            note + "每個月的遊戲組成不同。" + baseline,
         ).assign(sample="available_months"),
         overlay(
             balanced,
             "steam_curves_balanced",
             f"固定 {games} 款，第 4–11 個月：在線 {span('players')}，Twitch {span('twitch')}",
             note
-            + f"只用第 1–12 個月全部有值的 {games} 款，是長期留在 Twitch 榜上的遊戲。",
+            + f"只用第 1–12 個月全部有值的 {games} 款，是長期留在 Twitch 榜上的遊戲。"
+            + baseline,
         ).assign(sample="all_12_months"),
     ]
     save_table(pd.concat(tables), "steam_curves")
