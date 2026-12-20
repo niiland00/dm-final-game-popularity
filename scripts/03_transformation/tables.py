@@ -5,7 +5,14 @@ Steam 發售月為 0。
 """
 
 import pandas as pd
-from mapping import add_platform_share, month_key, read_steam, read_twitch
+from mapping import (
+    OVERRIDES,
+    add_platform_share,
+    month_key,
+    read_steam,
+    read_table,
+    read_twitch,
+)
 
 OFFSETS = range(-3, 13)
 CHART_MONTHS = range(1, 13)
@@ -151,6 +158,20 @@ def curve_features(panel: pd.DataFrame) -> pd.DataFrame:
     ).astype({"twitch_peak_month": "Int64"})
 
 
+def unshared(games: pd.DataFrame) -> pd.DataFrame:
+    """分類編號應該唯一的那些列。
+
+    前後兩代共用一個 Twitch 分類時（Overwatch 與 Overwatch 2），對照表會把同一個
+    編號填給兩款遊戲。
+    """
+    overrides = read_table(OVERRIDES).dropna(subset=["twitch_game_id"])
+    owners = overrides.groupby("twitch_game_id")["igdb_id"].nunique()
+    return games[
+        games["twitch_game_id"].notna()
+        & ~games["twitch_game_id"].isin(owners[owners > 1].index)
+    ]
+
+
 def build_tables(cleaned: dict) -> dict[str, pd.DataFrame]:
     igdb, steam = cleaned["igdb"], cleaned["steam"]
     games = igdb.drop(columns="steam_appid").rename(
@@ -188,7 +209,7 @@ def build_tables(cleaned: dict) -> dict[str, pd.DataFrame]:
     panel = build_panel(cleaned, games)
     games = games.join(curve_features(panel), on="igdb_id")
     for name, table, key in (
-        ("games", games.dropna(subset=["twitch_game_id"]), ["twitch_game_id"]),
+        ("games", unshared(games), ["twitch_game_id"]),
         ("games", games, ["igdb_id"]),
         ("games", games.dropna(subset=["steam_appid"]), ["steam_appid"]),
         ("panel_monthly", panel, ["igdb_id", "month_offset"]),

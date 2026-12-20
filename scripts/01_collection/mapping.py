@@ -1,7 +1,9 @@
 """Twitch 名稱 → 分類編號 → IGDB 遊戲的對應。抓取選樣與前處理共用。
 
-人工核對的 twitch_igdb_overrides.csv 優先於分類編號的對應。from_month、until_month
-（含頭尾，可留空）用在同一個名稱先後指不同遊戲的情況。
+人工核對的 twitch_igdb_overrides.csv 優先於分類編號的對應：
+- from_month、until_month（含頭尾，可留空）用在同一個名稱先後指不同遊戲的情況。
+- twitch_game_id 是這款遊戲在 Twitch 實際的分類編號，以 Helix 查證；查不到就留空。
+  IGDB 記的編號有不少是舊的或記反的，不能拿來填。
 """
 
 import io
@@ -103,7 +105,7 @@ def category_games(igdb: pd.DataFrame) -> pd.Series:
 def match_twitch() -> pd.DataFrame:
     """對得到 IGDB 遊戲的 Twitch 榜單列，加上 twitch_game_id 與 igdb_id。
 
-    igdb_id 才是一款遊戲的識別；對照表指定的遊戲可能沒有 twitch_game_id。
+    igdb_id 才是一款遊戲的識別；有些遊戲沒有 twitch_game_id，有些兩款共用一個。
     """
     igdb = read_igdb()
     categories = read_table(RAW / "twitch_categories.csv")
@@ -113,14 +115,13 @@ def match_twitch() -> pd.DataFrame:
     )
     rows["igdb_id"] = rows["twitch_game_id"].map(category_games(igdb))
 
-    own_category = igdb.set_index("igdb_id")["twitch_game_id"].str.split("|").str[0]
     month = month_key(rows)
     for override in read_table(OVERRIDES).fillna("").itertuples():
         hit = (rows["Game"] == override.Game) & month.between(
             override.from_month or "0000-00", override.until_month or "9999-99"
         )
         rows.loc[hit, "igdb_id"] = override.igdb_id
-        rows.loc[hit, "twitch_game_id"] = own_category[override.igdb_id]
+        rows.loc[hit, "twitch_game_id"] = override.twitch_game_id or None
     return rows.dropna(subset=["igdb_id"])
 
 
