@@ -99,14 +99,14 @@ flowchart LR
 
 標籤是「後期持續上榜」：發售後第 4–12 月至少 6 個月在前 200 名，不要求連續。只用 Twitch，Steam 只做驗證。
 
-### 熱度曲線分群
+### 熱度曲線分群設計
 
 - 第 0–9 月「從未上榜」和「只上榜 1 個月」的遊戲直接標成兩組，不進演算法。
 - 其餘遊戲每月取兩個值：是否在榜（0/1），以及榜內強度 `log(實測占比 / 第 200 名占比)` 的非負部分，落榜記 0。
 - scikit-learn 的 KMeans 為主、GaussianMixture（EM，期望值最大化）對照，比較不同群數與亂數種子的穩定性。
 - 第 0–12 月完整的遊戲另跑 13 個月版本對照。
 
-### 關聯規則
+### 關聯規則設計
 
 - mlxtend 的 `apriori` 與 `association_rules`，一款一列，只保留結論是群別的規則。
 - 前件只放遊戲特徵。連續欄位（期待度）等頻三分，類型、題材、模式、視角維持有／無。
@@ -143,9 +143,9 @@ uv run scripts/04_mining/describe.py
 | 圖 | 看什麼 | 主要發現 |
 |---|---|---|
 | `twitch_curve` | 在榜遊戲觀眾占比的中位數、四分位範圍與第 200 名下限，下圖是在榜比例 | 在榜比例在發售當月 76%，第 1 個月 51%，第 2 個月 25%，第 5 個月以後約 13–15%。在榜遊戲的占比中位數在第 0 個月是 0.10%，之後在 0.07–0.09% 之間；第 200 名的占比約 0.03%，掉出榜的遊戲不在中位數裡，曲線的平坦有一部分來自這個下限。發售前 3 個月只有 30–102 款在榜 |
-| `twitch_channels_curve` | 同樣的相對月份下，在榜遊戲的直播時數占比，以平均頻道數占比表示 | 在榜者中位數第 0 月 0.055%、第 2 月 0.112%、第 12 月 0.091%。榜單按觀眾量排名，頻道占比沒有對應的上榜門檻 |
+| `twitch_channels_curve` | 按相對月份比較在榜遊戲的平均頻道數占比，近似衡量直播時數占比 | 在榜者中位數第 0 月 0.055%、第 2 月 0.112%、第 12 月 0.091%。榜單按觀眾量排名，頻道占比沒有對應的上榜門檻 |
 | `twitch_examples` | 六款代表遊戲的曲線 | 見下表 |
-| `twitch_metric_correlation` | 原始指標的 Spearman 相關，樣本是在榜的 4,354 個遊戲月 | 觀眾量和供給量有 0.79 的相關。每台平均觀眾和平均觀看人數是 -0.02，和平均頻道數是 -0.59。觀看時數與平均觀看人數、實況時數與平均頻道數的 1.00 是同一個量換單位造成的。指標可歸成觀眾量、供給量、集中度三類，但三類並非互相獨立；最高觀看人數和平均觀看人數只有 0.68 |
+| `twitch_metric_correlation` | 原始指標的 Spearman 相關，樣本是在榜的 4,354 個遊戲月 | 觀眾量和供給量有 0.79 的相關。每台平均觀眾和平均觀看人數是 -0.02，和平均頻道數是 -0.59。兩對總時數與平均數的等級相關四捨五入皆為 1.00，反映按當月時數換算的關係。來源平均數的精度會影響換算。指標可歸成觀眾量、供給量、集中度三類，但三類並非互相獨立；最高觀看人數和平均觀看人數只有 0.68 |
 | `twitch_viewers_vs_channels` | 一款一點，觀眾占比對頻道數占比 | 1,287 款中 936 款（73%）每台平均觀眾高於全平台平均，351 款低於。兩個占比各取在榜月份的中位數，分界是兩者相等。前 200 名依觀眾數排名，這個比例偏高 |
 | `twitch_peak_month` | 高峰月份分布 | 榜單完整涵蓋且進過榜的 1,243 款，67% 高峰在第 0 個月，87% 在第 0 或第 1 個月 |
 | `twitch_months_listed` | 相對月份 0–12 的在榜月數 | 1,335 款中位數 1 個月，51% 不超過 1 個月，79 款 13 個月都在榜 |
@@ -417,15 +417,16 @@ uv run scripts/05_evaluation/evaluate.py
 |---|---|---|
 | 1 發售後的觀眾熱度 | 多數遊戲的熱度集中在發售當月與下個月，之後快速退出前 200 名 | 強 |
 | 1 發售前的觀眾熱度 | 發售前在榜的遊戲很少，看不出一般遊戲發售前的變化 | 弱 |
-| 1 直播時數的變化 | 月 0、2、12 的在榜者直播時數占比中位數分別為 0.055%、0.112%、0.091%，各月在榜比例為 76%、25%、13% | 中，限當月在榜 |
+| 1 直播時數的變化 | 第 0、2、12 月以平均頻道數占比近似直播時數占比，在榜者中位數分別為 0.055%、0.112%、0.091%，各月在榜比例為 76%、25%、13% | 中，限當月在榜 |
 | 2 直播數據與後續人氣 | 發售初期觀眾占比高、頻道數占比高、最高／平均觀看人數低的遊戲，較常持續上榜 | 中 |
 | 2 實況主數量、最高觀看人數各自的關係 | 兩項指標的正例百分位中位數在第 0、1 月都較高。實況主數量的 Spearman 為 0.37、0.41，最高觀看人數為 0.24、0.29 | 中 |
 | 2 Twitch 與 Steam 高峰先後 | 兩邊都只有月資料，需要日或週資料 | 回答不了 |
 | 3 類型吸引觀眾的程度 | 各類型發售當月占比大幅重疊；運動類型與寫實題材在榜月數較長 | 弱 |
 | 3 類型吸引實況主的程度 | 發售當月頻道占比中位數以射擊 0.101%、潛行 0.125% 居各類型、題材首位。全體為 0.055%，多數類別的四分位範圍重疊 | 弱 |
 | 4 初期表現與後期持續上榜的關聯 | 發售初期就上榜的遊戲裡，初期在榜與否和後期是否持續上榜高度相關 | 強 |
-| 4 與後續觀看人數的關係 | 初期觀眾占比與第 4–12 月占比呈正相關。只看在榜的 Spearman 為 0.45–0.58，落榜以第 200 名上限代入為 0.25–0.31 | 中 |
-| 5 容易受關注的特徵 | 期待度高、有多人模式的遊戲較常在榜較久；冒險、獨立較少 | 中 |
+| 4 與後續觀看人數的關係 | 兩種指定處理下，初期與第 4–12 月觀眾占比均呈正相關。只看在榜的 Spearman 為 0.45–0.58，落榜以第 200 名上限代入為 0.25–0.31 | 中，限這兩種比較 |
+| 5 與長期留在觀眾榜相關的特徵 | 期待度高與較久留在觀眾榜相關，兩種缺值處理的提升度為 1.38、1.76。訓練集多人模式的持續上榜率為 21%，其他遊戲為 4% | 中，限觀眾榜結果 |
+| 5 哪些類型與特徵較受實況主關注 | 類型、題材僅有觀眾榜內的開播供給比較，射擊與潛行的發售當月頻道占比中位數分別為 0.101%、0.125%。期待度、遊玩模式等特徵只與觀眾榜結果比較 | 弱，限類型與題材的榜內開播供給。其他特徵與開播的關係未分析 |
 | 5 玩家評價 | 初期 Steam 好評率中位數為正例 82.4%、負例 83.9%。最低評論數門檻 10–100 則下，Spearman 皆約 −0.03 | 弱 |
 | 5 遊玩時間 | 只有抓取當下的累計值，沒有發售初期資料 | 回答不了 |
 | 5 哪些類型與特徵較受 Steam 玩家喜愛 | 平台跳躍好評率中位數 92.8%，全體 84.4%。寫實題材典型在線人數中位數為 2,057 人、全體 406 人，寫實好評率中位數為 75.7% | 弱，兩個指標分布重疊，樣本及發售年份組成受限 |
@@ -445,7 +446,7 @@ uv run scripts/05_evaluation/evaluate.py
 | 關聯規則 | 期待度等頻離散化（依排名切成約等量的組別），mlxtend Apriori（逐層找頻繁項目集）與 association_rules（產生關聯規則），並以支持度、信賴度、提升度及 Wilson 比例區間呈現 | 描述型／關聯分析。資料前處理／資料轉換 | 非監督式（探索項目共現，群別作為規則後件） | [rules.py](../scripts/04_mining/rules.py) | [rules_hypes_zero.csv](../results/rules/rules_hypes_zero.csv)<br>[rules_hypes_missing.csv](../results/rules/rules_hypes_missing.csv) |
 | 分類資料轉換 | one-hot（單值類別展開成 0/1 欄位）、連續變數以訓練集三分位離散化、觀眾占比取對數 | 資料前處理／資料轉換 | 不適用 | [classify_data.py](../scripts/04_mining/classify_data.py)<br>[classify_models.py](../scripts/04_mining/classify_models.py) | [features.csv](../results/classification/features.csv) |
 | 分類 | scikit-learn CART（分類與迴歸樹）、RandomForest（隨機森林）、CategoricalNB（類別型樸素貝氏），決策樹用分層五折交叉驗證選修剪強度 | 預測型／分類 | 監督式 | [classify_models.py](../scripts/04_mining/classify_models.py)<br>[classify.py](../scripts/04_mining/classify.py) | [predictions.csv](../results/classification/predictions.csv)<br>[tree_rules.txt](../results/classification/tree_rules.txt) |
-| 評估 | 時間切分測試、混淆矩陣、PR（精確率與召回率）曲線與平均精確率、bootstrap（有放回重抽樣）區間與配對比較，跨方法方向與門檻敏感度 | 預測型／分類評估。描述型／跨方法比較 | 監督式模型的評估。跨方法比較不適用 | [classify.py](../scripts/04_mining/classify.py)<br>[classify_figures.py](../scripts/04_mining/classify_figures.py)<br>[evaluate.py](../scripts/05_evaluation/evaluate.py) | [metrics.csv](../results/classification/metrics.csv)<br>[bootstrap.csv](../results/classification/bootstrap.csv)<br>[factor_sensitivity.csv](../results/evaluation/factor_sensitivity.csv) |
+| 評估 | 時間切分測試、混淆矩陣、PR（精確率與召回率）曲線與平均精確率、bootstrap（有放回重抽樣）區間與配對比較，跨方法方向與門檻敏感度 | 預測型／分類評估。描述型／跨方法比較。統計推論／重抽樣區間 | 受評分類模型為監督式，跨方法比較與重抽樣區間不適用 | [classify.py](../scripts/04_mining/classify.py)<br>[classify_figures.py](../scripts/04_mining/classify_figures.py)<br>[evaluate.py](../scripts/05_evaluation/evaluate.py) | [metrics.csv](../results/classification/metrics.csv)<br>[bootstrap.csv](../results/classification/bootstrap.csv)<br>[factor_sensitivity.csv](../results/evaluation/factor_sensitivity.csv) |
 | 直播時數變化 | 頻道占比按相對月份取中位數及四分位，並列觀眾榜的在榜率 | 描述型／統計描述 | 不適用 | [twitch_describe.py](../scripts/04_mining/twitch_describe.py) | [twitch_channels_curve.csv](../results/describe/twitch_channels_curve.csv) |
 | 實況主數量與最高觀看人數 | 同日曆月百分位、按標籤分組的箱型圖與 Spearman 等級相關 | 描述型／統計描述 | 不適用 | [early_performance.py](../scripts/05_evaluation/early_performance.py) | [early_streamers.csv](../results/evaluation/early_streamers.csv)<br>[early_peak_viewers.csv](../results/evaluation/early_peak_viewers.csv) |
 | 類型與題材的頻道占比 | 第 0 月在榜遊戲依多值標記分組，比較中位數及四分位 | 描述型／統計描述 | 不適用 | [igdb_describe.py](../scripts/04_mining/igdb_describe.py) | [igdb_genre.csv](../results/describe/igdb_genre.csv)<br>[igdb_theme.csv](../results/describe/igdb_theme.csv) |
@@ -459,7 +460,7 @@ uv run scripts/05_evaluation/evaluate.py
 
 | 小題 | 提案問題 | 分析 | 結果檔 | 分析文件段落 | 涵蓋狀態 |
 |---|---|---|---|---|---|
-| 1.1 | 發售前後的直播時數如何變化？ | Twitch 相對月份曲線，以平均頻道數占比表示直播時數占比 | [twitch_channels_curve.csv](../results/describe/twitch_channels_curve.csv)<br>[twitch_channels_curve.png](../results/describe/twitch_channels_curve.png) | [目的 1：發售前後的熱度變化](#目的-1發售前後的熱度變化) | 已分析，限當月在榜 |
+| 1.1 | 發售前後的直播時數如何變化？ | Twitch 相對月份曲線，以平均頻道數占比近似直播時數占比 | [twitch_channels_curve.csv](../results/describe/twitch_channels_curve.csv)<br>[twitch_channels_curve.png](../results/describe/twitch_channels_curve.png) | [目的 1：發售前後的熱度變化](#目的-1發售前後的熱度變化) | 已分析，限當月在榜 |
 | 1.2 | 發售前後的觀看時數如何變化？ | Twitch 相對月份曲線，以平均觀看人數占比表示觀看時數占比 | [twitch_curve.csv](../results/describe/twitch_curve.csv)<br>[twitch_metric_correlation.csv](../results/describe/twitch_metric_correlation.csv) | [目的 1：發售前後的熱度變化](#目的-1發售前後的熱度變化) | 已分析 |
 | 1.3 | 發售前後的觀看人數及各階段熱度如何變化？ | Twitch 相對月份的在榜比例、在榜者觀眾占比及高峰月份 | [twitch_curve.csv](../results/describe/twitch_curve.csv)<br>[twitch_feature_counts.csv](../results/describe/twitch_feature_counts.csv) | [目的 1：發售前後的熱度變化](#目的-1發售前後的熱度變化) | 已分析，發售前僅能描述少數在榜個案 |
 | 2.1 | 平均觀看人數與後續人氣有何關係？ | 初期觀眾占比的正負例比較與分類特徵重要度 | [train_positive_rates.csv](../results/classification/train_positive_rates.csv)<br>[rf_importance.csv](../results/classification/rf_importance.csv) | [目的 2：直播數據與後續人氣](#目的-2直播數據與後續人氣) | 已分析 |
@@ -473,12 +474,12 @@ uv run scripts/05_evaluation/evaluate.py
 | 4.3 | 發售初期熱度能否用來預測未來人氣？ | 初期指標的分類模型在時間切分測試集與基準比較 | [metrics.csv](../results/classification/metrics.csv)<br>[bootstrap.csv](../results/classification/bootstrap.csv) | [目的 4：初期表現與後期持續上榜的關聯](#目的-4初期表現與後期持續上榜的關聯) | 已分析，限初期上過榜的遊戲 |
 | 5.1 | Steam 玩家評價與遊戲受關注程度有何關係？ | 分類樣本 Steam 發售當月及次月的合計好評率，按後期上榜標籤比較 | [early_steam_approval.csv](../results/evaluation/early_steam_approval.csv) | [目的 5：容易受關注的特徵](#目的-5容易受關注的特徵) | 已分析，限發售月對齊且評論數達門檻 |
 | 5.2 | Steam 遊玩時間與遊戲受關注程度有何關係？ | 現有 Steam 驗證比較在線人數留存，尚未使用每位玩家的遊玩時間 | [steam_retention.csv](../results/describe/steam_retention.csv) | [Steam 驗證](#steam-驗證)<br>[目的 5：容易受關注的特徵](#目的-5容易受關注的特徵) | 回答不了，只有抓取當下的累計值，沒有發售初期資料 |
-| 5.3 | 哪些遊戲類型與特徵較容易受實況主關注？ | 遊戲特徵對照 Twitch 熱度曲線分群與持續上榜率，類型別開播供給面見 3.2 | [factors.csv](../results/evaluation/factors.csv)<br>[top_rules_hypes_zero.csv](../results/rules/top_rules_hypes_zero.csv)<br>[top_rules_hypes_missing.csv](../results/rules/top_rules_hypes_missing.csv)<br>[igdb_genre.csv](../results/describe/igdb_genre.csv)<br>[igdb_theme.csv](../results/describe/igdb_theme.csv) | [目的 5：容易受關注的特徵](#目的-5容易受關注的特徵) | 已分析，類型與題材的開播供給量用頻道占比衡量 |
+| 5.3 | 哪些遊戲類型與特徵較容易受實況主關注？ | 按類型與題材比較發售當月頻道占比，限觀眾量前 200 名的遊戲 | [igdb_genre.csv](../results/describe/igdb_genre.csv)<br>[igdb_theme.csv](../results/describe/igdb_theme.csv) | [目的 3：類型的熱門程度](#目的-3類型的熱門程度)<br>[目的 5：容易受關注的特徵](#目的-5容易受關注的特徵) | 部分涵蓋，只比較類型與題材的開播供給，其他特徵缺開播指標分析 |
 | 5.4 | 哪些遊戲類型與特徵較容易受玩家喜愛？ | 依 IGDB 類型、題材及模式比較 Steam 首 12 個月好評率與前三個完整月在線人數 | [steam_player_preferences.csv](../results/describe/steam_player_preferences.csv) | [Steam 驗證](#steam-驗證)<br>[目的 5：容易受關注的特徵](#目的-5容易受關注的特徵) | 已分析，在線人數未依年份校正 |
 | 6.1 | 能否用發售初期的各項數據預測遊戲未來成為熱門？ | 決策樹、RandomForest 與 NaiveBayes 的時間切分測試 | [metrics.csv](../results/classification/metrics.csv)<br>[pr_curves.png](../results/classification/pr_curves.png) | [目的 6：預測模型](#目的-6預測模型) | 已分析，限預測初期上榜遊戲的後期持續上榜 |
 | 6.2 | 影響預測結果的重要因素有哪些？ | RandomForest 不純度重要度與決策樹切分規則 | [rf_importance.csv](../results/classification/rf_importance.csv)<br>[tree_rules.txt](../results/classification/tree_rules.txt) | [重要特徵](#重要特徵)<br>[目的 6：預測模型](#目的-6預測模型) | 已分析，重要度受算法與特徵相關性影響 |
 
-遊玩時間是唯一無法用現有資料回答的提案小題。Steam 的遊玩時間是抓取當下的累計值，缺發售初期數據。類型與特徵的玩家面分析使用好評率與在線人數。
+Steam 遊玩時間只有抓取當下的累計值，缺發售初期數據。實況主面向只涵蓋類型與題材的榜內開播供給，期待度、遊玩模式等特徵與開播指標的關係尚未分析。
 
 ### 目的 1：發售前後的熱度變化
 
@@ -490,7 +491,7 @@ uv run scripts/05_evaluation/evaluate.py
 
 - 在榜者的占比中位數之後停在 0.07–0.09%，是因為掉出榜的遊戲不在裡面，不能解讀成熱度持平。
 - 發售前 3 個月只有 30–102 款在榜，混有搶先體驗、其他平台先發售與誤配，所以發售前只能描述這些個案。
-- 直播總時數等於平均開播頻道數乘上當月時數。遊戲與平台使用同一個月份，月時數在算占比時會約掉，所以直接使用 `Avg_channels_share`。觀看時數與平均觀看人數的換算同理。
+- 理論上，以未取整的平均開播頻道數乘上當月時數可換算直播總時數。遊戲與平台使用同一月份，月時數在取占比時會約掉。本研究用 `Avg_channels_share` 近似直播時數占比。來源平均數只有整數精度，低頻道數時誤差尤其明顯。4,354 個在榜遊戲月中，有 48 筆平均頻道數記為 0，但直播時數大於 0。平台總直播時數也缺直接觀測。
 - 頻道占比中位數從第 −3 月的 0.028% 到發售當月的 0.055%，第 2 月為 0.112%，第 12 月為 0.091%。第 0、2、12 月各只計 1,045、345、177 款當月在榜遊戲。各月留在榜上的遊戲組成不同。見 [頻道曲線](../results/describe/twitch_channels_curve.png) 與 [逐月統計](../results/describe/twitch_channels_curve.csv)。
 
 ### 目的 2：直播數據與後續人氣
@@ -554,7 +555,7 @@ uv run scripts/05_evaluation/evaluate.py
 | 只用各月在榜的實測值 | 0.50（215 款） | 0.52（158 款） | 0.45–0.58 | 各月的比較限於仍在榜者，樣本組成逐月改變 |
 | 落榜月份代入該月第 200 名占比 | 0.28（1,138 款，923 款代入） | 0.25（1,138 款，980 款代入） | 0.25–0.31 | 代入值是每筆落榜占比的上限，可能高估實際值。不同月份的上限會改變排序，係數本身沒有上下界的意義 |
 
-兩種做法方向一致，係數大小依落榜處理而變。完整數字見 [early_later_viewers.csv](../results/evaluation/early_later_viewers.csv)。
+兩種指定做法的係數皆為正。第 12 月有 980 筆落榜真值未知，這兩個係數無法判定完整樣本真值的相關方向。完整數字見 [early_later_viewers.csv](../results/evaluation/early_later_viewers.csv)。
 
 ### 目的 5：容易受關注的特徵
 
@@ -581,7 +582,7 @@ uv run scripts/05_evaluation/evaluate.py
 
 名單會隨門檻改變（`results/evaluation/factor_sensitivity.csv`）。名次門檻取 5、10、15、20 時，有 4、8、11、14 個特徵；期待度、多人模式、冒險、獨立在前 5 名就出現。代表規則再限支持度 5% 時，前 10 名只剩期待度、冒險、獨立。
 
-期待度在描述分析、規則、分類三處方向一致；描述分析沒有看遊玩模式，多人模式只有規則和分類樣本的正例率支持。期待度和發售當月占比的 Spearman 是 0.45（800 款，`results/describe/igdb_hypes.csv`）；單一條件「期待度高 → 多月在榜」的提升度，空值當 0 是 1.38（`results/rules/rules_hypes_zero.csv`），當缺值是 1.76（`rules_hypes_missing.csv`）。不過遊戲屬性整體的份量很小：第 1 個月版本的 RandomForest 裡期待度只有 2.8%、多人模式 1.6%。不純度重要度會低估 0/1 欄位，所以不能據此說屬性沒有用。
+期待度在 Twitch 描述分析、規則與分類的觀眾榜結果中方向一致。Twitch 描述分析未按遊玩模式比較，多人模式與留在觀眾榜的關聯來自規則和分類樣本的正例率。上述結果以觀眾占比及在榜時間為依據，樣本依觀眾排名選出。實況主面向能比較的是發售當月在榜的類型與題材的開播供給，見[目的 3](#目的-3類型的熱門程度)。期待度、遊玩模式等特徵是否吸引更多實況主開播，仍缺直接比較。期待度和發售當月占比的 Spearman 是 0.45（800 款，`results/describe/igdb_hypes.csv`）；單一條件「期待度高 → 多月在榜」的提升度，空值當 0 是 1.38（`results/rules/rules_hypes_zero.csv`），當缺值是 1.76（`rules_hypes_missing.csv`）。不過遊戲屬性整體的份量很小：第 1 個月版本的 RandomForest 裡期待度只有 2.8%、多人模式 1.6%。不純度重要度會低估 0/1 欄位，所以不能據此說屬性沒有用。
 
 #### 初期 Steam 好評率與後期 Twitch 上榜
 
