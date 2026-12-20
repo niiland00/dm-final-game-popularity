@@ -120,6 +120,8 @@ def match_twitch() -> pd.DataFrame:
         hit = (rows["Game"] == override.Game) & month.between(
             override.from_month or "0000-00", override.until_month or "9999-99"
         )
+        if not hit.any():
+            raise ValueError(f"對照表沒有命中任何榜單資料：{override.Game}")
         rows.loc[hit, "igdb_id"] = override.igdb_id
         rows.loc[hit, "twitch_game_id"] = override.twitch_game_id or None
     return rows.dropna(subset=["igdb_id"])
