@@ -1,17 +1,17 @@
-"""熱度曲線分群：兩個人工標示組，其餘用 Weka 的 SimpleKMeans（EM 對照）。"""
+"""熱度曲線分群：兩個人工標示組，其餘用 KMeans（高斯混合模型的 EM 對照）。"""
 
-import os
-import tempfile
-from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import weka
 from plot import BLUE, MUTED, ORANGE, percent, save_figure, save_table
 from samples import WINDOW_MONTHS
+from sklearn.cluster import KMeans
+from sklearn.metrics import adjusted_rand_score
+from sklearn.mixture import GaussianMixture
+from sklearn.preprocessing import minmax_scale
 
 OUT = Path(__file__).parents[2] / "results" / "clustering"
 # 分群輸入是相對月份 0–9；對照版本用 0–12
@@ -21,10 +21,10 @@ SEEDS = range(1, 11)
 # 依穩定性比較的結果選定，理由寫在 README
 CHOSEN_K = 3
 NEVER, ONCE = "從未上榜", "只上榜 1 個月"
+# 有效款數低於這個值的月份，在曲線圖上畫成空心點
+FEW_GAMES = 10
 # 依平均在榜月數由少到多排列的各群名稱，換 CHOSEN_K 或資料後要重新看數字命名
 NAMES = ["短暫上榜", "多月在榜", "高占比常駐"]
-# 關掉自動正規化：否則每個月的強度各自除以自己的最大值，跨月份與跨遊戲的大小失真
-DISTANCE = "weka.core.EuclideanDistance -D -R first-last"
 
 
 def inputs(panel: pd.DataFrame, months: int) -> pd.DataFrame:
@@ -53,20 +53,17 @@ def months_listed(vectors: pd.DataFrame) -> pd.Series:
     return vectors.filter(like="listed_m").sum(axis=1).astype(int)
 
 
-def clusterer(method: str, k: int, seed: int, distance: str = DISTANCE) -> str:
-    if method == "kmeans":
-        return f'weka.clusterers.SimpleKMeans -N {k} -S {seed} -init 1 -A "{distance}"'
-    return f"weka.clusterers.EM -N {k} -S {seed}"
+def kmeans_fit(values: np.ndarray, k: int, seed: int) -> np.ndarray:
+    # 每個種子只初始化一次，種子間的差異才看得出穩定性
+    return KMeans(n_clusters=k, n_init=1, random_state=seed).fit_predict(values)
 
 
-def assign(arff: Path, specification: str, output: Path) -> np.ndarray:
-    weka.run(
-        "weka.filters.unsupervised.attribute.AddCluster",
-        "-W", specification, "-i", str(arff), "-o", str(output),
-    )  # fmt: skip
-    return np.array(
-        [int(row[-1].removeprefix("cluster")) for row in weka.read_data(output)]
-    )
+def em_fit(values: np.ndarray, k: int, seed: int) -> tuple[np.ndarray, float]:
+    """回傳群別與平均對數概似。各欄視為獨立（對角共變異數）。"""
+    model = GaussianMixture(
+        n_components=k, covariance_type="diag", random_state=seed
+    ).fit(values)
+    return model.predict(values), model.score(values)
 
 
 def sse(values: np.ndarray, labels: np.ndarray) -> float:
@@ -78,36 +75,16 @@ def sse(values: np.ndarray, labels: np.ndarray) -> float:
     )
 
 
-def adjusted_rand(a: np.ndarray, b: np.ndarray) -> float:
-    table = pd.crosstab(a, b).to_numpy()
+def seed_runs(values: np.ndarray, method: str, k: int) -> tuple[list, np.ndarray]:
+    """回傳各種子的群別，以及其中最好的一組。
 
-    def pairs(x):
-        return (x * (x - 1) / 2).sum()
-
-    together, rows, cols = pairs(table), pairs(table.sum(1)), pairs(table.sum(0))
-    expected = rows * cols / pairs(np.array([table.sum()]))
-    maximum = (rows + cols) / 2
-    return 1.0 if maximum == expected else (together - expected) / (maximum - expected)
-
-
-def seed_runs(vectors: pd.DataFrame, work: Path, tag: str, jobs: list) -> dict:
-    """jobs 是 (method, k, seed, distance)，回傳各自的群別陣列。"""
-    arff = work / f"{tag}.arff"
-    weka.write_arff(arff, vectors.astype(float), tag)
-    with ThreadPoolExecutor(os.cpu_count()) as pool:
-        futures = {
-            job: pool.submit(
-                assign, arff, clusterer(*job), work / f"{tag}_{index}.arff"
-            )
-            for index, job in enumerate(jobs)
-        }
-        return {job: future.result() for job, future in futures.items()}
-
-
-def best(runs: dict, values: np.ndarray, method: str, k: int) -> np.ndarray:
-    """同一組設定中群內平方和最小的種子。"""
-    candidates = [runs[method, k, seed, DISTANCE] for seed in SEEDS]
-    return min(candidates, key=lambda labels: sse(values, labels))
+    KMeans 取群內平方和最小的種子，EM 取對數概似最大的。
+    """
+    if method == "kmeans":
+        runs = [kmeans_fit(values, k, seed) for seed in SEEDS]
+        return runs, min(runs, key=lambda labels: sse(values, labels))
+    fits = [em_fit(values, k, seed) for seed in SEEDS]
+    return [labels for labels, _ in fits], max(fits, key=lambda fit: fit[1])[0]
 
 
 def ordered(labels: np.ndarray, vectors: pd.DataFrame) -> pd.Series:
@@ -128,13 +105,12 @@ def ordered(labels: np.ndarray, vectors: pd.DataFrame) -> pd.Series:
     return labels.map({old: new for new, old in enumerate(order, start=1)})
 
 
-def stability_table(runs: dict, values: np.ndarray) -> pd.DataFrame:
+def stability_table(values: np.ndarray) -> pd.DataFrame:
     rows = []
     for method in ("kmeans", "em"):
         for k in KS:
-            seeds = [runs[method, k, seed, DISTANCE] for seed in SEEDS]
-            agreement = [adjusted_rand(a, b) for a, b in combinations(seeds, 2)]
-            chosen = best(runs, values, method, k)
+            seeds, chosen = seed_runs(values, method, k)
+            agreement = [adjusted_rand_score(a, b) for a, b in combinations(seeds, 2)]
             sizes = np.unique(chosen, return_counts=True)[1]
             rows.append(
                 {
@@ -143,7 +119,7 @@ def stability_table(runs: dict, values: np.ndarray) -> pd.DataFrame:
                     "seeds": len(seeds),
                     "ari_mean": np.mean(agreement),
                     "ari_min": np.min(agreement),
-                    "sse_best": sse(values, chosen),
+                    "sse_best": sse(values, chosen) if method == "kmeans" else np.nan,
                     "clusters_found": len(sizes),
                     "smallest_cluster": sizes.min(),
                 }
@@ -154,16 +130,19 @@ def stability_table(runs: dict, values: np.ndarray) -> pd.DataFrame:
 def stability_chart(table: pd.DataFrame, games: int) -> None:
     figure, (left, right) = plt.subplots(1, 2, figsize=(10, 3.8), layout="constrained")
     for method, label, color in (
-        ("kmeans", "SimpleKMeans", BLUE),
-        ("em", "EM", ORANGE),
+        ("kmeans", "KMeans", BLUE),
+        ("em", "高斯混合（EM）", ORANGE),
     ):
         rows = table[table["method"] == method]
         left.plot(rows["k"], rows["ari_mean"], color=color, marker="o", label=label)
-        right.plot(rows["k"], rows["sse_best"], color=color, marker="o", label=label)
+        if method == "kmeans":
+            right.plot(
+                rows["k"], rows["sse_best"], color=color, marker="o", label=label
+            )
     left.set_ylim(0, 1.05)
     left.set_title("不同種子結果的一致程度", loc="left", fontsize=11)
     left.set_ylabel("兩兩 adjusted Rand index 平均")
-    right.set_title("群內平方和（最小的種子）", loc="left", fontsize=11)
+    right.set_title("KMeans 的群內平方和（最小的種子）", loc="left", fontsize=11)
     for axis in (left, right):
         axis.set_xlabel("群數")
         axis.legend()
@@ -204,10 +183,13 @@ def curve_chart(table: pd.DataFrame, sizes: pd.Series) -> None:
         top, bottom = axes[0, column], axes[1, column]
         top.bar(rows["month_offset"], rows["listed_ratio"], color=MUTED, width=0.7)
         top.set_title(f"{name}\n{sizes[name]} 款", loc="left", fontsize=10)
-        bottom.plot(
-            rows["month_offset"], rows["share_median"], color=BLUE, marker="o",
-            markersize=4,
-        )  # fmt: skip
+        bottom.plot(rows["month_offset"], rows["share_median"], color=BLUE)
+        few = rows["games_with_share"] < FEW_GAMES
+        for mask, face in ((~few, BLUE), (few, "white")):
+            bottom.plot(
+                rows["month_offset"][mask], rows["share_median"][mask], color=BLUE,
+                linestyle="none", marker="o", markersize=4, markerfacecolor=face,
+            )  # fmt: skip
         for axis in (top, bottom):
             axis.axvspan(INPUT_MONTHS - 0.5, WINDOW_MONTHS - 0.5, color=MUTED,
                          alpha=0.1, linewidth=0)  # fmt: skip
@@ -223,16 +205,19 @@ def curve_chart(table: pd.DataFrame, sizes: pd.Series) -> None:
         figure,
         "curves",
         "各群的熱度曲線",
-        f"全部 {sizes.sum()} 款，前兩欄是不進演算法的人工標示組，其餘是 SimpleKMeans "
+        f"全部 {sizes.sum()} 款，前兩欄是不進演算法的人工標示組，其餘是 KMeans "
         f"分成 {CHOSEN_K} 群。灰底的第 10–12 月不是分群輸入。"
-        "各月分母是榜單涵蓋到該月的遊戲；占比只算當月在榜的遊戲，"
-        "有效款數見 curves.csv，款數少的月份起伏大。",
+        "各月分母是榜單涵蓋到該月的遊戲；占比只算當月在榜的遊戲。"
+        f"空心點的中位數不到 {FEW_GAMES} 款算出，各月款數見 curves.csv。",
         OUT,
     )
 
 
-def run(games: pd.DataFrame, panel: pd.DataFrame) -> pd.Series:
-    """輸出分群結果，回傳以 igdb_id 為索引的群別（category，含兩個人工標示組）。"""
+def run(games: pd.DataFrame, panel: pd.DataFrame) -> pd.DataFrame:
+    """輸出分群結果，回傳 groups.csv 的內容，以 igdb_id 為索引。
+
+    group 欄是含兩個人工標示組的 category。
+    """
     names = games.set_index("igdb_id")["name"]
     vectors = inputs(panel, INPUT_MONTHS)
     listed = months_listed(vectors)
@@ -241,44 +226,25 @@ def run(games: pd.DataFrame, panel: pd.DataFrame) -> pd.Series:
     long = inputs(panel, WINDOW_MONTHS)
     long = long.loc[long.index.intersection(main.index)]
 
-    jobs = [
-        (method, k, seed, DISTANCE)
-        for method in ("kmeans", "em")
-        for k in KS
-        for seed in SEEDS
-    ]
-    normalized = "weka.core.EuclideanDistance -R first-last"
-    jobs += [("kmeans", CHOSEN_K, seed, normalized) for seed in SEEDS]
-    with tempfile.TemporaryDirectory() as directory:
-        work = Path(directory)
-        runs = seed_runs(main, work, "months9", jobs)
-        long_runs = seed_runs(
-            long, work, "months13",
-            [("kmeans", CHOSEN_K, seed, DISTANCE) for seed in SEEDS],
-        )  # fmt: skip
-
-    stability = stability_table(runs, values)
+    stability = stability_table(values)
     save_table(stability, "stability", OUT)
     stability_chart(stability, len(main))
 
-    kmeans = ordered(best(runs, values, "kmeans", CHOSEN_K), main)
-    em = ordered(best(runs, values, "em", CHOSEN_K), main)
+    def clusters(table: pd.DataFrame, method: str, source: np.ndarray) -> pd.Series:
+        return ordered(seed_runs(source, method, CHOSEN_K)[1], table)
+
+    kmeans = clusters(main, "kmeans", values)
+    em = clusters(main, "em", values)
     nine = kmeans.loc[long.index]
-    long_values = long.to_numpy(dtype=float)
-    thirteen = ordered(best(long_runs, long_values, "kmeans", CHOSEN_K), long)
-    scaled = min(
-        (runs["kmeans", CHOSEN_K, seed, normalized] for seed in SEEDS),
-        key=lambda labels: sse(values / np.where(np.ptp(values, 0) > 0,
-                                                 np.ptp(values, 0), 1), labels),
-    )  # fmt: skip
-    scaled = ordered(scaled, main)
+    thirteen = clusters(long, "kmeans", long.to_numpy(dtype=float))
+    scaled = clusters(main, "kmeans", minmax_scale(values))
     save_table(
         pd.DataFrame(
             [
-                ("EM", len(main), adjusted_rand(kmeans, em), (kmeans == em).mean()),
-                ("13 個月版本", len(long), adjusted_rand(nine, thirteen),
+                ("EM", len(main), adjusted_rand_score(kmeans, em), (kmeans == em).mean()),
+                ("13 個月版本", len(long), adjusted_rand_score(nine, thirteen),
                  (nine == thirteen).mean()),
-                ("距離自動正規化", len(main), adjusted_rand(kmeans, scaled),
+                ("各欄最小最大正規化", len(main), adjusted_rand_score(kmeans, scaled),
                  (kmeans == scaled).mean()),
             ],
             columns=["compared_with_main", "games", "ari", "same_cluster_ratio"],
@@ -313,23 +279,18 @@ def run(games: pd.DataFrame, panel: pd.DataFrame) -> pd.Series:
         "inputs",
         OUT,
     )
-    save_table(
-        pd.DataFrame(
-            {
-                "name": names.loc[vectors.index],
-                "months_listed_0_9": listed,
-                "group": groups,
-                "cluster_em": em.astype("Int64").reindex(vectors.index),
-                "cluster_13_months": thirteen.astype("Int64").reindex(vectors.index),
-                "cluster_normalized": scaled.astype("Int64").reindex(vectors.index),
-            }
-        )
-        .rename_axis("igdb_id")
-        .reset_index(),
-        "groups",
-        OUT,
-    )
+    assignments = pd.DataFrame(
+        {
+            "name": names.loc[vectors.index],
+            "months_listed_0_9": listed,
+            "group": groups,
+            "cluster_em": em.astype("Int64").reindex(vectors.index),
+            "cluster_13_months": thirteen.astype("Int64").reindex(vectors.index),
+            "cluster_normalized": scaled.astype("Int64").reindex(vectors.index),
+        }
+    ).rename_axis("igdb_id")
+    save_table(assignments.reset_index(), "groups", OUT)
     curves = curve_table(panel, groups)
     save_table(curves, "curves", OUT)
     curve_chart(curves, groups.value_counts(sort=False))
-    return groups
+    return assignments

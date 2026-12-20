@@ -13,9 +13,9 @@ from samples import read
 def main() -> None:
     games, panel = read("games"), read("panel_monthly")
     plot.setup()
-    groups = clustering.run(games, panel)
-    rules.run(games, groups)
-    print(groups.value_counts(sort=False).to_string())
+    assignments = clustering.run(games, panel)
+    rules.run(games, assignments)
+    print(assignments["group"].value_counts(sort=False).to_string())
     print(f"輸出到 {clustering.OUT.parent}")
 
 
