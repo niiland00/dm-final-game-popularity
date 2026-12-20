@@ -14,8 +14,8 @@ from matplotlib import font_manager
 from matplotlib.ticker import FuncFormatter, NullFormatter
 
 RESULTS = Path(__file__).parents[2] / "results"
-# setup() 指定的輸出資料夾
-OUT = RESULTS
+# setup() 指定的輸出資料夾；沒呼叫就存檔會直接出錯
+OUT: Path | None = None
 
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"

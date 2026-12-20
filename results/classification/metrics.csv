@@ -1,4 +1,4 @@
-﻿threshold,hypes,version,model,balance,test_games,test_positives,positive_rate,tp,fp,fn,tn,precision,recall,pr_auc
+﻿threshold,hypes,version,model,balance,test_games,test_positives,positive_rate,tp,fp,fn,tn,precision,recall,average_precision
 4,zero,month1,DecisionTree,none,388,52,0.134021,34,19,18,317,0.641509,0.653846,0.581493
 4,zero,month1,DecisionTree,balanced,388,52,0.134021,48,85,4,251,0.360902,0.923077,0.433138
 4,zero,month1,RandomForest,none,388,52,0.134021,37,15,15,321,0.711538,0.711538,0.792195

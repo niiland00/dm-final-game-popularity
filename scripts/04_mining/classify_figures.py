@@ -25,7 +25,7 @@ def pr_curves(predictions: pd.DataFrame) -> None:
             steps = steps.sort_index(ascending=False).cumsum()
             recall = steps["sum"] / one["actual"].sum()
             precision = steps["sum"] / steps["size"]
-            # 階梯面積就是 metrics.csv 的 pr_auc
+            # 階梯面積就是 metrics.csv 的 average_precision
             axis.step(
                 [0, *recall], [precision.iloc[0], *precision], color=color, label=model
             )
@@ -93,14 +93,14 @@ def threshold_sensitivity(metrics: pd.DataFrame) -> None:
                     & (rows["model"] == model)
                     & (rows["balance"] == balance)
                 ]
-                axis.plot(one["threshold"], one["pr_auc"], color=color, marker="o",
+                axis.plot(one["threshold"], one["average_precision"], color=color, marker="o",
                           linestyle=style, label=f"{model}（{name}）")  # fmt: skip
         base = rows[rows["model"] == "all_negative"]
-        axis.plot(base["threshold"], base["pr_auc"], color=MUTED, linestyle=":",
+        axis.plot(base["threshold"], base["average_precision"], color=MUTED, linestyle=":",
                   marker="o", label="全猜負（正例率）")  # fmt: skip
         if version == "month3":
             rule = rows[rows["model"] == "listed_month3"]
-            axis.plot(rule["threshold"], rule["pr_auc"], color="#191919", marker="D",
+            axis.plot(rule["threshold"], rule["average_precision"], color="#191919", marker="D",
                       label="第 3 個月在榜")  # fmt: skip
         axis.axvline(MAIN_THRESHOLD, color=MUTED, linewidth=0.8, alpha=0.5)
         axis.set_title(title, loc="left", fontsize=11)

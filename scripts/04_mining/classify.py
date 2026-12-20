@@ -54,7 +54,7 @@ def evaluate(result: pd.DataFrame) -> dict:
         # 沒有任何正例預測時，精確率沒有定義
         "precision": tp / (tp + fp) if tp + fp else None,
         "recall": tp / (tp + fn),
-        "pr_auc": average_precision_score(result["actual"], result["score"]),
+        "average_precision": average_precision_score(result["actual"], result["score"]),
     }
 
 
