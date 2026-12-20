@@ -1,7 +1,7 @@
 """把清理後的資料合併成 games（一款一列）與 panel_monthly（一款一個月一列）。
 
-相對月份 0 是發售當月。Twitch 以 IGDB 首次發售月為 0，SteamCharts 與評論以
-Steam 發售月為 0。
+相對月份 0 是發售當月。Twitch 以 twitch_release_date（IGDB 首次發售日，對照表可
+修正）的月份為 0，SteamCharts 與評論以 Steam 發售月為 0。
 """
 
 import pandas as pd
@@ -85,10 +85,10 @@ def chart_months(steamcharts: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_panel(cleaned: dict, games: pd.DataFrame) -> pd.DataFrame:
-    base = games[[*ID_COLUMNS, "igdb_release_date", "steam_release_date"]]
+    base = games[[*ID_COLUMNS, "twitch_release_date", "steam_release_date"]]
     panel = base.merge(pd.DataFrame({"month_offset": OFFSETS}), how="cross")
     offset = panel["month_offset"]
-    panel["month"] = month_of(panel.pop("igdb_release_date"), offset)
+    panel["month"] = month_of(panel.pop("twitch_release_date"), offset)
     panel["steam_month"] = month_of(panel.pop("steam_release_date"), offset)
 
     twitch = cleaned["twitch"].rename(columns={"Month": "month"})
@@ -196,12 +196,12 @@ def build_tables(cleaned: dict) -> dict[str, pd.DataFrame]:
     flags += ["steam_windows", "steam_mac", "steam_linux"]
     games[flags] = games[flags].astype("Int64")
 
-    release = pd.to_datetime(games["igdb_release_date"])
+    release = pd.to_datetime(games["twitch_release_date"])
     steam_release = pd.to_datetime(games["steam_release_date"])
     gap = (steam_release.dt.year - release.dt.year) * 12
     gap += steam_release.dt.month - release.dt.month
     games.insert(
-        games.columns.get_loc("igdb_release_date") + 1,
+        games.columns.get_loc("twitch_release_date") + 1,
         "steam_release_date",
         games.pop("steam_release_date"),
     )

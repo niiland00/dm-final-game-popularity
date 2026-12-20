@@ -79,7 +79,7 @@ def clean_igdb(games: pd.DataFrame) -> pd.DataFrame:
     """一款遊戲一列。"""
     columns = [
         games[["twitch_game_id", "igdb_id", "name", "game_type"]],
-        games[["first_release_date", "steam_appid"]],
+        games[["first_release_date", "twitch_release_date", "steam_appid"]],
         games[IGDB_NUMBERS].apply(pd.to_numeric).convert_dtypes(),
         games["franchises"].notna().astype(int).rename("is_series"),
     ]

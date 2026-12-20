@@ -102,7 +102,7 @@ IGDB 每次都抓最新內容，筆數可能與表中不同。要讓全組的結
 - Twitch 遊戲榜混用編碼：多數列是 UTF-8，少數列是 cp1252，另有名稱把字元寫成 `<U+00E9>` 這樣的文字。用 `scripts/01_collection/mapping.py` 的 `read_twitch()` 讀；前處理後的 `twitch_clean.csv` 已經轉好。
 - Twitch 遊戲榜只有名稱，對應方式是：用 Twitch Helix API 把名稱換成分類編號，再對 IGDB 的 `twitch_game_id`，最後用 IGDB 的 `steam_appid` 接到 Steam。IGDB 的兩個欄位有多個值時以 `|` 分隔。
 - Helix 比對名稱不分大小寫與重音符號，標點與空格要相同。有些分類改名後用榜上的舊名查不到，有些查到的是同名的另一個分類，例如原版而不是重製版。
-- `scripts/01_collection/twitch_igdb_overrides.csv` 是人工核對的對照表，直接指定 Twitch 名稱對到哪一筆 IGDB，優先於分類編號。`evidence` 是 IGDB 頁面，`from_month`、`until_month` 用在同一個名稱先後指不同遊戲的情況。只核對了觀看時數較高的遊戲，其他對不到的遊戲不在分析範圍內。發現漏掉或對錯的遊戲就加一列，再重跑抓取與前處理。
+- `scripts/01_collection/twitch_igdb_overrides.csv` 是人工核對的對照表，直接指定 Twitch 名稱對到哪一筆 IGDB，優先於分類編號。`evidence` 是 IGDB 頁面，`from_month`、`until_month` 用在同一個名稱先後指不同遊戲的情況。`twitch_game_id` 是經 Helix 查證的分類編號，查不到就留空；`release_date` 與 `release_date_source` 是修正的發售日與來源。只核對了觀看時數較高的遊戲，其他對不到的遊戲不在分析範圍內。發現漏掉或對錯的遊戲就加一列，再重跑抓取與前處理。
 - Steam 的 `tags`、`user_score`、`score_rank` 在來源版本裡幾乎沒有值。
 - Steam 的評論數、擁有者數、`peak_ccu` 與遊玩時間是抓取當下的數字，不是發售初期的。
 - SteamCharts 與 Steam 評論數只抓 2016–2023 年在 Steam 發售、且能對應到 Twitch 前 200 名的遊戲。檔案裡可能有目前選樣以外的遊戲，前處理時排除。
@@ -140,7 +140,7 @@ flowchart LR
 
 ### 月份怎麼對齊
 
-相對月份 0 是發售當月。Twitch 用 IGDB 的首次發售日，SteamCharts 與評論用 Steam 的發售日，所以 `panel_monthly.csv` 同一列的 Twitch 與 Steam 數字可能來自不同的日曆月（`month` 與 `steam_month`）。
+相對月份 0 是發售當月。Twitch 用 `twitch_release_date`：IGDB 的首次發售日，有搶先體驗或 IGDB 日期失真的遊戲由對照表的 `release_date` 修正。修正範圍是觀看時數前 200 名裡有搶先體驗的遊戲。SteamCharts 與評論用 Steam 的發售日，所以 `panel_monthly.csv` 同一列的 Twitch 與 Steam 數字可能來自不同的日曆月（`month` 與 `steam_month`）。
 
 SteamCharts 的 `Month1` 是 Steam 發售後第一個完整日曆月：
 
@@ -157,8 +157,8 @@ SteamCharts 只有 12 個月，相對月份 -3 到 -1 一律空白。
 |---|---|
 | `twitch_game_id`、`igdb_id`、`steam_appid` | 三個編號，一款遊戲以 `igdb_id` 識別；對照表指定的遊戲可能沒有 `twitch_game_id`。沒有 Steam 版時 `steam_appid` 與所有 `steam_` 欄位空白。有多個 appid 時取 Steam 資料集裡評論數最多的 |
 | `name`、`game_type` | IGDB 的名稱與類型 |
-| `igdb_release_date`、`steam_release_date` | 兩個發售日 |
-| `release_gap_months` | Steam 發售月減 IGDB 首次發售月 |
+| `igdb_release_date`、`twitch_release_date`、`steam_release_date` | IGDB 首次發售日、Twitch 對齊用的發售日、Steam 發售日 |
+| `release_gap_months` | Steam 發售月減 `twitch_release_date` 的月份 |
 | `hypes` | IGDB 的發售前期待度 |
 | `rating`、`aggregated_rating`、`total_rating` 與各自的 `_count` | 玩家、媒體、綜合評分與評分數，是抓取當下的值 |
 | `is_series` | 1 代表 IGDB 有登記系列作 |

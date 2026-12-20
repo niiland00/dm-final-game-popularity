@@ -4,6 +4,8 @@
 - from_month、until_month（含頭尾，可留空）用在同一個名稱先後指不同遊戲的情況。
 - twitch_game_id 是這款遊戲在 Twitch 實際的分類編號，以 Helix 查證；查不到就留空。
   IGDB 記的編號有不少是舊的或記反的，不能拿來填。
+- release_date 是修正過的發售日（有搶先體驗的遊戲填開始搶先體驗那天），只用於
+  Twitch 的月份對齊；release_date_source 是查證來源。一款遊戲只填在一列。
 """
 
 import io
@@ -128,7 +130,17 @@ def match_twitch() -> pd.DataFrame:
 
 
 def matched_games(rows: pd.DataFrame) -> pd.DataFrame:
-    """match_twitch() 用到的 IGDB 遊戲，一款一列；twitch_game_id 是這款的分類編號。"""
+    """match_twitch() 用到的 IGDB 遊戲，一款一列。
+
+    twitch_game_id 是這款的分類編號；twitch_release_date 是 Twitch 對齊用的發售日。
+    """
     ids = rows.groupby("igdb_id")["twitch_game_id"].first()
     games = read_igdb().drop(columns="twitch_game_id")
-    return games.merge(ids.reset_index(), on="igdb_id", validate="one_to_one")
+    games = games.merge(ids.reset_index(), on="igdb_id", validate="one_to_one")
+
+    fixed = read_table(OVERRIDES).dropna(subset=["release_date"])
+    fixed = fixed.set_index("igdb_id", verify_integrity=True)["release_date"]
+    games["twitch_release_date"] = (
+        games["igdb_id"].map(fixed).fillna(games["first_release_date"])
+    )
+    return games
