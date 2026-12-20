@@ -1,0 +1,3 @@
+﻿hypes_missing_as,hypes_ranges,games,rules_2pct,rules_5pct,rules_few,rules_unstable_lift,rules_solid_lift_above_1
+缺值當 0,低 (-inf-0.5]、中 (0.5-4.5]、高 (4.5-inf),1381,2560,414,318,1819,487
+缺值當缺值,低 (-inf-2.5]、中 (2.5-9.5]、高 (9.5-inf),1381,2212,359,278,1604,391

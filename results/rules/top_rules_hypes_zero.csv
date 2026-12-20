@@ -1,0 +1,20 @@
+﻿antecedent,items,group,count,antecedent_count,support,confidence,base_rate,lift,lift_low,lift_high,meets_5pct,few,unstable_lift
+hypes=低,1,從未上榜,78,435,0.0564808,0.17931,0.0796524,2.25116,1.83443,2.73838,1,0,0
+genre_adventure & genre_puzzle & hypes=中 & mode_single_player,4,只上榜 1 個月,30,41,0.0217234,0.731707,0.44895,1.62982,1.29338,1.87783,0,0,0
+genre_indie & genre_puzzle & hypes=中 & mode_single_player,4,只上榜 1 個月,30,41,0.0217234,0.731707,0.44895,1.62982,1.29338,1.87783,0,0,0
+genre_adventure & genre_indie & hypes=低,3,只上榜 1 個月,75,109,0.0543085,0.688073,0.44895,1.53263,1.32744,1.7093,1,0,0
+genre_adventure & genre_indie & genre_puzzle & mode_single_player & perspective_first_person,5,只上榜 1 個月,31,46,0.0224475,0.673913,0.44895,1.50109,1.17981,1.76265,0,0,0
+genre_adventure & genre_indie & genre_strategy & theme_action,4,只上榜 1 個月,33,49,0.0238957,0.673469,0.44895,1.5001,1.18898,1.75504,0,0,0
+mode_multiplayer & mode_single_player & perspective_third_person & theme_survival,4,短暫上榜,30,51,0.0217234,0.588235,0.337437,1.74325,1.33848,2.11138,0,0,0
+genre_adventure & hypes=高 & mode_single_player & theme_survival,4,短暫上榜,33,59,0.0238957,0.559322,0.337437,1.65756,1.28289,2.01074,0,0,0
+genre_role_playing_rpg & hypes=中 & mode_multiplayer & theme_action,4,短暫上榜,35,63,0.025344,0.555556,0.337437,1.6464,1.28379,1.99009,0,0,0
+genre_adventure & genre_shooter & hypes=高 & perspective_third_person,4,短暫上榜,31,56,0.0224475,0.553571,0.337437,1.64052,1.25692,2.00373,0,0,0
+genre_adventure & mode_single_player & perspective_third_person & theme_survival,4,短暫上榜,35,64,0.025344,0.546875,0.337437,1.62067,1.26168,1.96394,0,0,0
+perspective_bird_view_isometric & theme_fantasy,2,多月在榜,30,139,0.0217234,0.215827,0.103548,2.08432,1.50242,2.81382,0,0,0
+mode_multiplayer & theme_fantasy,2,多月在榜,45,212,0.0325851,0.212264,0.103548,2.04991,1.57022,2.6285,0,0,0
+mode_multiplayer & perspective_bird_view_isometric,2,多月在榜,40,205,0.0289645,0.195122,0.103548,1.88436,1.41664,2.46039,0,0,0
+hypes=高 & mode_single_player & theme_fantasy,3,多月在榜,32,167,0.0231716,0.191617,0.103548,1.85051,1.34361,2.49134,0,0,0
+genre_simulator & mode_multiplayer & mode_single_player,3,多月在榜,37,200,0.0267922,0.185,0.103548,1.78661,1.32597,2.3619,0,0,0
+mode_co_operative & mode_multiplayer,2,高占比常駐,31,538,0.0224475,0.0576208,0.0304127,1.89463,1.34441,2.65109,0,0,0
+mode_multiplayer & mode_single_player,2,高占比常駐,37,647,0.0267922,0.057187,0.0304127,1.88036,1.37347,2.55913,0,0,0
+mode_multiplayer & theme_action,2,高占比常駐,31,586,0.0224475,0.052901,0.0304127,1.73944,1.23356,2.4368,0,0,0

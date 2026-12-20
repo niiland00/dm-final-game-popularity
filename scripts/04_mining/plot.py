@@ -52,7 +52,6 @@ def setup() -> None:
             "figure.dpi": 150,
         }
     )
-    OUT.mkdir(parents=True, exist_ok=True)
 
 
 def share_ticks(axis, ticks: list[float]) -> None:
@@ -62,7 +61,7 @@ def share_ticks(axis, ticks: list[float]) -> None:
     axis.set_minor_formatter(NullFormatter())
 
 
-def save_figure(figure, name: str, title: str, note: str) -> None:
+def save_figure(figure, name: str, title: str, note: str, out: Path = OUT) -> None:
     """加上標題與圖說後存成 PNG。圖說一個全形字算一格，依圖寬換行。"""
     width = int(figure.get_figwidth() * 72 / 9.5)
     lines = [
@@ -74,13 +73,15 @@ def save_figure(figure, name: str, title: str, note: str) -> None:
     figure.text(
         0.01, -extra, "\n".join(lines), fontsize=9, color=MUTED, va="bottom", ha="left"
     )
-    figure.savefig(OUT / f"{name}.png", bbox_inches="tight", facecolor="white")
+    out.mkdir(parents=True, exist_ok=True)
+    figure.savefig(out / f"{name}.png", bbox_inches="tight", facecolor="white")
     plt.close(figure)
 
 
-def save_table(table: pd.DataFrame, name: str) -> None:
+def save_table(table: pd.DataFrame, name: str, out: Path = OUT) -> None:
+    out.mkdir(parents=True, exist_ok=True)
     table.to_csv(
-        OUT / f"{name}.csv",
+        out / f"{name}.csv",
         index=False,
         encoding="utf-8-sig",
         float_format="%.6g",

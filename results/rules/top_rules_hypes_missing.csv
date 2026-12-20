@@ -1,0 +1,19 @@
+﻿antecedent,items,group,count,antecedent_count,support,confidence,base_rate,lift,lift_low,lift_high,meets_5pct,few,unstable_lift
+genre_puzzle & hypes=中 & mode_single_player,3,只上榜 1 個月,32,46,0.0231716,0.695652,0.44895,1.54951,1.22941,1.80243,0,0,0
+genre_adventure & genre_indie & genre_puzzle & mode_single_player & perspective_first_person,5,只上榜 1 個月,31,46,0.0224475,0.673913,0.44895,1.50109,1.17981,1.76265,0,0,0
+genre_adventure & genre_indie & genre_strategy & theme_action,4,只上榜 1 個月,33,49,0.0238957,0.673469,0.44895,1.5001,1.18898,1.75504,0,0,0
+genre_adventure & genre_indie & theme_science_fiction,3,只上榜 1 個月,33,49,0.0238957,0.673469,0.44895,1.5001,1.18898,1.75504,0,0,0
+genre_adventure & genre_indie & mode_single_player & perspective_first_person & theme_action & theme_horror,6,只上榜 1 個月,30,45,0.0217234,0.666667,0.44895,1.48495,1.15983,1.75167,0,0,0
+mode_multiplayer & mode_single_player & perspective_third_person & theme_survival,4,短暫上榜,30,51,0.0217234,0.588235,0.337437,1.74325,1.33848,2.11138,0,0,0
+genre_simulator & hypes=高,2,短暫上榜,30,52,0.0217234,0.576923,0.337437,1.70972,1.30971,2.07837,0,0,0
+hypes=低 & mode_multiplayer & perspective_third_person & theme_action,4,短暫上榜,40,70,0.0289645,0.571429,0.337437,1.69344,1.34774,2.01711,0,0,0
+genre_adventure & genre_shooter & hypes=高 & theme_action,4,短暫上榜,45,82,0.0325851,0.54878,0.337437,1.62632,1.30782,1.93188,0,0,0
+genre_adventure & mode_single_player & perspective_third_person & theme_survival,4,短暫上榜,35,64,0.025344,0.546875,0.337437,1.62067,1.26168,1.96394,0,0,0
+hypes=高 & mode_multiplayer & mode_single_player,3,多月在榜,35,157,0.025344,0.22293,0.103548,2.15291,1.59235,2.84128,0,0,0
+perspective_bird_view_isometric & theme_fantasy,2,多月在榜,30,139,0.0217234,0.215827,0.103548,2.08432,1.50242,2.81382,0,0,0
+mode_multiplayer & theme_fantasy,2,多月在榜,45,212,0.0325851,0.212264,0.103548,2.04991,1.57022,2.6285,0,0,0
+hypes=高 & perspective_third_person & theme_action,3,多月在榜,33,167,0.0238957,0.197605,0.103548,1.90834,1.39364,2.55437,0,0,0
+mode_multiplayer & perspective_bird_view_isometric,2,多月在榜,40,205,0.0289645,0.195122,0.103548,1.88436,1.41664,2.46039,0,0,0
+mode_co_operative & mode_multiplayer,2,高占比常駐,31,538,0.0224475,0.0576208,0.0304127,1.89463,1.34441,2.65109,0,0,0
+mode_multiplayer & mode_single_player,2,高占比常駐,37,647,0.0267922,0.057187,0.0304127,1.88036,1.37347,2.55913,0,0,0
+mode_multiplayer & theme_action,2,高占比常駐,31,586,0.0224475,0.052901,0.0304127,1.73944,1.23356,2.4368,0,0,0
