@@ -1,7 +1,7 @@
 """逐款向網站抓 Steam 遊戲資料的共用部分：選樣、限速、續抓與失敗處理。
 
 對象是 2016–2023 年在 Steam 發售，且曾進入 Twitch 每月前 200 名的遊戲：
-Twitch 與 IGDB 以正規化後的遊戲名稱對應，再用 IGDB 的 steam_appid 接到 Steam。
+Twitch 與 IGDB 的對應見 mapping.py，再用 IGDB 的 steam_appid 接到 Steam。
 
 可中斷後重跑，已寫入的遊戲會跳過。抓取失敗的遊戲不寫入，結束時列出，重跑時會再試。
 """
@@ -11,15 +11,14 @@ import csv
 import io
 import sys
 import time
-import unicodedata
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 import requests
+from mapping import RAW, game_categories
 
-RAW = Path(__file__).parents[2] / "data" / "raw"
 INTERVAL = 1.0  # 每秒最多一個請求，避免造成對方負擔
 MAX_FAILURES_IN_A_ROW = 10  # 連續失敗這麼多款就檢查網站是否故障
 HEALTH_CHECK_APPID = "730"  # Counter-Strike 2，一定有資料
@@ -29,29 +28,14 @@ class FetchError(Exception):
     pass
 
 
-def title_key(title: str) -> str:
-    text = unicodedata.normalize("NFKD", title).casefold()
-    return "".join(c for c in text if c.isalnum())
-
-
 def select_games() -> pd.DataFrame:
-    twitch = pd.read_csv(RAW / "twitch_top_games_monthly.csv", encoding="cp1252")
-    igdb = pd.read_csv(
-        RAW / "igdb_games_2016_2023.csv",
-        encoding="utf-8-sig",
-        usecols=["name", "steam_appid"],
-        dtype=str,
-    ).dropna()
+    appids = set(game_categories()["steam_appid"].dropna().str.split("|").explode())
     steam = pd.read_csv(
         RAW / "steam_games.csv",
         encoding="utf-8-sig",
         usecols=["appID", "name", "release_date"],
         dtype=str,
     )
-    keys = set(twitch["Game"].dropna().map(title_key)) - {""}
-    matched = igdb[igdb["name"].map(title_key).isin(keys)]
-    appids = set(matched["steam_appid"].str.split("|").explode())
-
     games = steam[steam["appID"].isin(appids)].copy()
     games["release_date"] = pd.to_datetime(games["release_date"], format="mixed")
     return games[games["release_date"].dt.year.between(2016, 2023)]

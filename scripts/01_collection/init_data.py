@@ -65,6 +65,11 @@ def fetch_igdb(output: Path) -> None:
     )
 
 
+def fetch_categories(output: Path) -> None:
+    require_keys()
+    run_script("twitch_categories_to_csv.py", output)
+
+
 def fetch_steamcharts(output: Path) -> None:
     print("第一次約需 30 分鐘", flush=True)
     run_script("steamcharts_to_csv.py", output)
@@ -86,6 +91,7 @@ def main() -> None:
         ),
         ("steam_games.csv", fetch_steam),
         ("igdb_games_2016_2023.csv", fetch_igdb),
+        ("twitch_categories.csv", fetch_categories),
         ("steamcharts_first_12_months.csv", fetch_steamcharts),
         ("steam_reviews_monthly.csv", fetch_reviews),
     ):
