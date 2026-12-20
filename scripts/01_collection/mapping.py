@@ -6,6 +6,7 @@
   IGDB 記的編號有不少是舊的或記反的，不能拿來填。
 - release_date 是修正過的發售日（有搶先體驗的遊戲填開始搶先體驗那天），只用於
   Twitch 的月份對齊；release_date_source 是查證來源。一款遊戲只填在一列。
+- exclude_reason 有值代表這款遊戲整個排除。
 """
 
 import io
@@ -118,7 +119,8 @@ def match_twitch() -> pd.DataFrame:
     rows["igdb_id"] = rows["twitch_game_id"].map(category_games(igdb))
 
     month = month_key(rows)
-    for override in read_table(OVERRIDES).fillna("").itertuples():
+    overrides = read_table(OVERRIDES).fillna("")
+    for override in overrides.itertuples():
         hit = (rows["Game"] == override.Game) & month.between(
             override.from_month or "0000-00", override.until_month or "9999-99"
         )
@@ -126,7 +128,8 @@ def match_twitch() -> pd.DataFrame:
             raise ValueError(f"對照表沒有命中任何榜單資料：{override.Game}")
         rows.loc[hit, "igdb_id"] = override.igdb_id
         rows.loc[hit, "twitch_game_id"] = override.twitch_game_id or None
-    return rows.dropna(subset=["igdb_id"])
+    excluded = overrides.loc[overrides["exclude_reason"] != "", "igdb_id"]
+    return rows[rows["igdb_id"].notna() & ~rows["igdb_id"].isin(excluded)]
 
 
 def matched_games(rows: pd.DataFrame) -> pd.DataFrame:
