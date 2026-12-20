@@ -1,4 +1,4 @@
-"""描述分析共用的圖表樣式與輸出。"""
+"""各分析共用的圖表樣式與輸出。"""
 
 import textwrap
 import warnings
@@ -13,7 +13,9 @@ import pandas as pd
 from matplotlib import font_manager
 from matplotlib.ticker import FuncFormatter, NullFormatter
 
-OUT = Path(__file__).parents[2] / "results" / "describe"
+RESULTS = Path(__file__).parents[2] / "results"
+# setup() 指定的輸出資料夾
+OUT = RESULTS
 
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
@@ -23,7 +25,10 @@ percent = FuncFormatter(lambda value, _: f"{value * 100:g}%")
 plain = FuncFormatter(lambda value, _: f"{value:g}")
 
 
-def setup() -> None:
+def setup(name: str) -> None:
+    """套用樣式，之後的圖表寫到 results/<name>/。"""
+    global OUT
+    OUT = RESULTS / name
     installed = {font.name for font in font_manager.fontManager.ttflist}
     family = next((name for name in FONTS if name in installed), None)
     if family is None:
