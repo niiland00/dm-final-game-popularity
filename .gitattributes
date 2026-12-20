@@ -1,3 +1,5 @@
 * text=auto
+# 程式寫出的結果是 LF，checkout 也用 LF
+results/** eol=lf
 # 資料檔保持原始位元組，不轉換行尾
 *.csv -text
