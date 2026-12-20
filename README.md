@@ -112,7 +112,7 @@ IGDB 每次都抓最新內容，筆數可能與表中不同。要讓全組的結
 - Twitch 遊戲榜混用編碼：多數列是 UTF-8，少數列是 cp1252，另有名稱把字元寫成 `<U+00E9>` 這樣的文字。用 `scripts/01_collection/mapping.py` 的 `read_twitch()` 讀；前處理後的 `twitch_clean.csv` 已經轉好。
 - Twitch 遊戲榜只有名稱，對應方式是：用 Twitch Helix API 把名稱換成分類編號，再對 IGDB 的 `twitch_game_id`，最後用 IGDB 的 `steam_appid` 接到 Steam。IGDB 的兩個欄位有多個值時以 `|` 分隔。
 - Helix 比對名稱不分大小寫與重音符號，標點與空格要相同。有些分類改名後用榜上的舊名查不到，有些查到的是同名的另一個分類，例如原版而不是重製版。
-- `scripts/01_collection/twitch_igdb_overrides.csv` 是人工核對的對照表，直接指定 Twitch 名稱對到哪一筆 IGDB，優先於分類編號。`evidence` 是 IGDB 頁面，`from_month`、`until_month` 用在同一個名稱先後指不同遊戲的情況。`twitch_game_id` 是經 Helix 查證的分類編號，查不到就留空；`release_date` 與 `release_date_source` 是修正的發售日與來源；`exclude_reason` 有值的遊戲整個排除，目前有延續舊作的 Counter-Strike 2 與 2016 年的 Minecraft 移植版，以及搶先體驗早於 2016-01-01 開始的遊戲。只核對了觀看時數較高的遊戲，其他對不到的遊戲不在分析範圍內。發現漏掉或對錯的遊戲就加一列，再重跑抓取與前處理。
+- `scripts/01_collection/twitch_igdb_overrides.csv` 是人工核對的對照表，直接指定 Twitch 名稱對到哪一筆 IGDB，優先於分類編號。`evidence` 是 IGDB 頁面，`from_month`、`until_month` 用在同一個名稱先後指不同遊戲的情況。`twitch_game_id` 是經 Helix 查證的分類編號，查不到就留空；`release_date` 與 `release_date_source` 是修正的發售日與來源，早於 2016-01-01 的遊戲自動排除；`steam_appid` 與 `steam_release_date` 是 Steam 上開始搶先體驗的日期；`exclude_reason` 有值的遊戲整個排除，目前有延續舊作的 Counter-Strike 2 與 2016 年的 Minecraft 移植版。只核對了觀看時數較高的遊戲，其他對不到的遊戲不在分析範圍內。發現漏掉或對錯的遊戲就加一列，再重跑抓取與前處理。
 - Steam 的 `tags`、`user_score`、`score_rank` 在來源版本裡幾乎沒有值。
 - Steam 的評論數、擁有者數、`peak_ccu` 與遊玩時間是抓取當下的數字，不是發售初期的。
 - SteamCharts 與 Steam 評論數只抓 2016–2023 年在 Steam 發售、且能對應到 Twitch 前 200 名的遊戲。檔案裡可能有目前選樣以外的遊戲，前處理時排除。
@@ -150,7 +150,7 @@ flowchart LR
 
 ### 月份怎麼對齊
 
-相對月份 0 是發售當月。Twitch 用 `twitch_release_date`：IGDB 的首次發售日，有搶先體驗或 IGDB 日期失真的遊戲由對照表的 `release_date` 修正。修正範圍是觀看時數前 200 名裡有搶先體驗的遊戲。搶先體驗早於 2016-01-01 開始的遊戲（例如 Rust、DayZ）和延續舊作一樣排除：它們不是研究期間的新遊戲，Twitch 資料也涵蓋不到發售初期。SteamCharts 與評論用 Steam 的發售日，搶先體驗在 Steam 上進行的遊戲用開始搶先體驗的日期（對照表的 `steam_appid`、`steam_release_date`），所以 `panel_monthly.csv` 同一列的 Twitch 與 Steam 數字可能來自不同的日曆月（`month` 與 `steam_month`）。
+相對月份 0 是發售當月。Twitch 用 `twitch_release_date`：IGDB 的首次發售日，有搶先體驗或 IGDB 日期失真的遊戲由對照表的 `release_date` 修正。逐款查證的範圍是發售日前 4 個月以上就進過前 200 名的遊戲，以及 Steam 評論早於 Steam 發售月的遊戲，結論與來源在 `scripts/01_collection/early_access_review.csv`；公開測試、封測、外服先發與預購提前遊玩不算搶先體驗，標為查無依據的遊戲不改日期。搶先體驗早於 2016-01-01 開始的遊戲（例如 Rust、DayZ）和延續舊作一樣排除：它們不是研究期間的新遊戲，Twitch 資料也涵蓋不到發售初期。SteamCharts 與評論用 Steam 的發售日，搶先體驗在 Steam 上進行的遊戲用開始搶先體驗的日期（對照表的 `steam_appid`、`steam_release_date`），所以 `panel_monthly.csv` 同一列的 Twitch 與 Steam 數字可能來自不同的日曆月（`month` 與 `steam_month`）。
 
 SteamCharts 的 `Month1` 是 Steam 發售後第一個完整日曆月：
 
