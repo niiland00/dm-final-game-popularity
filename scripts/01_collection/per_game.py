@@ -74,6 +74,13 @@ def get(session: requests.Session, url: str) -> requests.Response | None:
     raise FetchError(url)
 
 
+def drop_partial_line(path: Path) -> None:
+    """寫入途中程序被強制結束會留下半行；不清掉會被當成已完成，下一列也會接在後面。"""
+    if path.exists():
+        with path.open("rb+") as f:
+            f.truncate(f.read().rfind(b"\n") + 1)
+
+
 def collect(
     description: str,
     fields: list[str],
@@ -93,6 +100,7 @@ def collect(
     sys.stdout.reconfigure(errors="replace")
 
     games = select_games().head(args.limit)
+    drop_partial_line(args.output)
     started = args.output.exists() and args.output.stat().st_size > 0
     done = set()
     if started:
