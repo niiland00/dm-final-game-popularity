@@ -26,12 +26,26 @@ ID_COLUMNS = ["twitch_game_id", "igdb_id", "steam_appid", "name"]
 
 
 def pick_steam(igdb: pd.DataFrame, steam: pd.DataFrame) -> pd.Series:
-    """每款遊戲代表的 Steam appid：有多個時取最早發售，同日取編號小的。"""
+    """每款遊戲代表的 Steam appid：有多個時取評論數最多的，同數取編號小的。
+
+    評論數是抓取當下的累計值，只用來選編號，不放進輸出。
+    """
+    reviews = pd.read_csv(
+        RAW / "steam_games.csv",
+        encoding="utf-8-sig",
+        usecols=["appID", "positive", "negative"],
+        dtype={"appID": str},
+    )
+    reviews["total"] = reviews["positive"] + reviews["negative"]
     appids = igdb.set_index("igdb_id")["steam_appid"].str.split("|")
     appids = appids.explode().rename("appID").reset_index()
-    matched = appids.merge(steam[["appID", "release_date"]], on="appID")
+    matched = appids[appids["appID"].isin(steam["appID"])].merge(
+        reviews[["appID", "total"]], on="appID"
+    )
     matched["order"] = matched["appID"].astype(int)
-    first = matched.sort_values(["release_date", "order"]).drop_duplicates("igdb_id")
+    first = matched.sort_values(
+        ["total", "order"], ascending=[False, True]
+    ).drop_duplicates("igdb_id")
     return first.set_index("igdb_id")["appID"]
 
 

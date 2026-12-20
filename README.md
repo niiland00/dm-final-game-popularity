@@ -153,7 +153,7 @@ SteamCharts 只有 12 個月，相對月份 -3 到 -1 一律空白。
 
 | 欄位 | 說明 |
 |---|---|
-| `twitch_game_id`、`igdb_id`、`steam_appid` | 三個編號；沒有 Steam 版時 `steam_appid` 與所有 `steam_` 欄位空白。有多個 appid 時取最早發售的，同日取編號小的 |
+| `twitch_game_id`、`igdb_id`、`steam_appid` | 三個編號；沒有 Steam 版時 `steam_appid` 與所有 `steam_` 欄位空白。有多個 appid 時取 Steam 資料集裡評論數最多的 |
 | `name`、`game_type` | IGDB 的名稱與類型 |
 | `igdb_release_date`、`steam_release_date` | 兩個發售日 |
 | `release_gap_months` | Steam 發售月減 IGDB 首次發售月 |
