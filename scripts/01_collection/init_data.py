@@ -1,4 +1,4 @@
-"""把分析要用的四份原始資料抓到 data/raw/。
+"""把分析要用的原始資料抓到 data/raw/。
 
 已經有的檔案會跳過，中斷後重跑就會接著抓。
 
@@ -11,6 +11,7 @@ import os
 import subprocess
 import sys
 import zipfile
+from functools import cache, partial
 from pathlib import Path
 
 import requests
@@ -33,11 +34,16 @@ def run_script(name: str, output: Path, *args: str) -> None:
         sys.exit(result.returncode)
 
 
-def fetch_twitch(output: Path) -> None:
+@cache
+def twitch_archive() -> bytes:
     resp = requests.get(TWITCH_URL, timeout=120)
     resp.raise_for_status()
-    with zipfile.ZipFile(io.BytesIO(resp.content)) as archive:
-        output.write_bytes(archive.read("Twitch_game_data.csv"))
+    return resp.content
+
+
+def fetch_twitch(member: str, output: Path) -> None:
+    with zipfile.ZipFile(io.BytesIO(twitch_archive())) as archive:
+        output.write_bytes(archive.read(member))
 
 
 def fetch_steam(output: Path) -> None:
@@ -56,18 +62,28 @@ def fetch_igdb(output: Path) -> None:
 
 
 def fetch_steamcharts(output: Path) -> None:
-    print("第一次約需 60 分鐘", flush=True)
+    print("第一次約需 30 分鐘", flush=True)
     run_script("steamcharts_to_csv.py", output)
+
+
+def fetch_reviews(output: Path) -> None:
+    print("第一次約需 20 分鐘", flush=True)
+    run_script("steam_reviews_to_csv.py", output)
 
 
 def main() -> None:
     load_dotenv(ROOT / ".env")
     RAW.mkdir(parents=True, exist_ok=True)
     for name, fetch in (
-        ("twitch_top_games_monthly.csv", fetch_twitch),
+        ("twitch_top_games_monthly.csv", partial(fetch_twitch, "Twitch_game_data.csv")),
+        (
+            "twitch_global_monthly.csv",
+            partial(fetch_twitch, "Twitch_global_data.csv"),
+        ),
         ("steam_games.csv", fetch_steam),
         ("igdb_games_2016_2023.csv", fetch_igdb),
-        ("steamcharts_first_3_months.csv", fetch_steamcharts),
+        ("steamcharts_first_12_months.csv", fetch_steamcharts),
+        ("steam_reviews_monthly.csv", fetch_reviews),
     ):
         target = RAW / name
         if target.exists():
@@ -75,9 +91,9 @@ def main() -> None:
             continue
         print(f"抓取 {name}", flush=True)
         # 抓完才改成正式檔名，中斷時不會把半份檔案當成已完成
-        partial = target.with_suffix(".part")
-        fetch(partial)
-        partial.replace(target)
+        part = target.with_suffix(".part")
+        fetch(part)
+        part.replace(target)
 
 
 if __name__ == "__main__":
