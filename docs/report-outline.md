@@ -1,6 +1,6 @@
 # 書面報告素材
 
-圖表在 `results/` 下，數字的完整出處與限制見 README 的「評估與結論」。引用句可以直接用，改寫時保留「相關」「上過前 200 名的遊戲」這類範圍限定。
+圖表在 `results/` 下，數字的完整出處與限制見 [評估與結論](analysis.md#評估與結論)。引用句可以直接用，改寫時保留「相關」「上過前 200 名的遊戲」這類範圍限定。
 
 ## 1 研究動機與目的
 
@@ -9,7 +9,7 @@
 
 ## 2 資料與前處理
 
-- 內容：資料來源（README「資料」）、名稱對應、相對月份對齊、搶先體驗判定、非遊戲分類排除。
+- 內容：資料來源（[資料](../README.md#資料)）、名稱對應、相對月份對齊、搶先體驗判定、非遊戲分類排除。
 - 重點數字：研究範圍 1,381 款遊戲（`clustering/groups.csv`）；Steam 驗證用的對齊樣本 854 款（`describe/steam_peak_timing_summary.csv`）。
 - 匹配情形（`data/processed/`）：`games.csv` 有 1,016 款配到 Steam，其中 964 款的 AppID 在 `steamcharts_clean.csv`，`panel_monthly.csv` 有在線人數的是 957 款。
 - 來源筆數：`steam_clean.csv` 有 1,027 個 AppID、`steamcharts_clean.csv` 有 971 個；一款遊戲可有多個 AppID，這兩個數字不是遊戲款數。
@@ -64,7 +64,7 @@
 ## 6 熱度曲線與遊戲特徵（目的 5）
 
 - 圖：`clustering/curves.png`、`evaluation/group_label.png`
-- 表：`evaluation/factors.csv`、`evaluation/factor_sensitivity.csv`、README「關聯規則」的規則表
+- 表：`evaluation/factors.csv`、`evaluation/factor_sensitivity.csv`、[關聯規則](analysis.md#關聯規則)的規則表
 - 重點數字：期待度與發售當月占比 Spearman 0.45；期待度高 → 多月在榜提升度 1.38（空值當 0，`rules/rules_hypes_zero.csv`）與 1.76（空值當缺值，`rules/rules_hypes_missing.csv`）；多人模式正例率 21%、其他 4%；獨立 3%、其他 20%。
 - 引用句：「期待度高與有多人模式的遊戲較常在榜較久，冒險與獨立類型較少。」
 - 引用句：「分群是連續分布上的切法，穩固的是由短到長的順序，而不是群的界線。」
@@ -75,7 +75,7 @@
 ## 7 初期表現與預測模型（目的 2、4、6）
 
 - 圖：`classification/pr_curves.png`、`classification/rf_importance.png`、`classification/threshold_sensitivity.png`、`evaluation/early_streamers.png`、`evaluation/early_peak_viewers.png`
-- 表：README「分類模型」的結果表、`classification/metrics.csv`、`classification/bootstrap.csv`、`classification/train_positive_rates.csv`
+- 表：[分類模型結果表](analysis.md#結果)、`classification/metrics.csv`、`classification/bootstrap.csv`、`classification/train_positive_rates.csv`
 - 重點數字：第 1 月在榜者正例率 22%、不在榜者 0.4%；RandomForest 第 1 個月版本 PR 下面積 0.771、精確率 70%、召回率 62%；全猜負 0.108。
 - 引用句：「以發售當月及次月的 Twitch 指標搭配 IGDB 屬性，模型分辨持續上榜遊戲的能力明顯優於全猜負。」
 - 引用句：「模型只適用於發售初期就進入前 200 名的遊戲。」
@@ -91,5 +91,5 @@
 
 ## 9 結論、限制與後續方向
 
-- 表：README「評估與結論」的總表、限制表、後續方向與提案對照表，另有 `evaluation/proposal_coverage.csv`。
+- 表：[總表](analysis.md#總表)、[限制表](analysis.md#限制與效度威脅)、[後續方向](analysis.md#後續方向)與[提案對照表](analysis.md#提案對照表)，另有 `evaluation/proposal_coverage.csv`。
 - 引用句：「本研究的結果是相關性，不能推論直播造成銷量或人氣。」

@@ -1,19 +1,19 @@
-﻿question_id,question,analysis,related_results,readme_sections,coverage
-1.1,發售前後的直播時數如何變化？,Twitch 相對月份曲線，以平均頻道數占比表示直播時數占比,results/describe/twitch_channels_curve.csv;results/describe/twitch_channels_curve.png,目的 1：發售前後的熱度變化,已分析，限當月在榜
-1.2,發售前後的觀看時數如何變化？,Twitch 相對月份曲線，以平均觀看人數占比表示觀看時數占比,results/describe/twitch_curve.csv;results/describe/twitch_metric_correlation.csv,目的 1：發售前後的熱度變化,已分析
-1.3,發售前後的觀看人數及各階段熱度如何變化？,Twitch 相對月份的在榜比例、在榜者觀眾占比及高峰月份,results/describe/twitch_curve.csv;results/describe/twitch_feature_counts.csv,目的 1：發售前後的熱度變化,已分析，發售前僅能描述少數在榜個案
-2.1,平均觀看人數與後續人氣有何關係？,初期觀眾占比的正負例比較與分類特徵重要度,results/classification/train_positive_rates.csv;results/classification/rf_importance.csv,目的 2：直播數據與後續人氣,已分析
-2.2,最高觀看人數與後續人氣有何關係？,分類樣本第 0–1 月最高觀看人數的同日曆月百分位，按後期上榜標籤比較,results/evaluation/early_peak_viewers.csv;results/evaluation/early_peak_viewers.png,目的 2：直播數據與後續人氣,已分析
-2.3,實況主數量與後續人氣有何關係？,分類樣本第 0–1 月實況主數量的同日曆月百分位，按後期上榜標籤比較,results/evaluation/early_streamers.csv;results/evaluation/early_streamers.png,目的 2：直播數據與後續人氣,已分析
-2.4,直播頻道數量與後續人氣有何關係？,初期平均頻道數占比的正負例比較與分類特徵重要度,results/classification/train_positive_rates.csv;results/classification/rf_importance.csv,目的 2：直播數據與後續人氣,已分析
-3.1,哪些遊戲類型較能吸引觀眾？,比較 IGDB 類型與題材的發售當月觀眾占比及在榜月數,results/describe/igdb_genre.csv;results/describe/igdb_theme.csv;results/evaluation/category_compare.csv,目的 3：類型的熱門程度,已分析
-3.2,哪些遊戲類型較能吸引實況主？,按 IGDB 類型與題材比較發售當月平均頻道數占比,results/describe/igdb_genre.csv;results/describe/igdb_theme.csv;results/describe/igdb_genre_channels_share.png;results/describe/igdb_theme_channels_share.png,目的 3：類型的熱門程度,已分析，以頻道占比衡量開播供給量
-4.1,發售初期的直播表現與後續觀看人數有何關係？,初期觀眾占比與第 4–12 月逐月做相關，並列在榜實測及落榜上限代入,results/evaluation/early_later_viewers.csv,目的 4：初期表現與後期持續上榜的關聯,已分析，落榜真值未知
-4.2,發售初期的直播表現與後續熱門程度有何關係？,按初期在榜狀態比較後期持續上榜率,results/classification/train_positive_rates.csv,目的 4：初期表現與後期持續上榜的關聯,已分析
-4.3,發售初期熱度能否用來預測未來人氣？,初期指標的分類模型在時間切分測試集與基準比較,results/classification/metrics.csv;results/classification/bootstrap.csv,目的 4：初期表現與後期持續上榜的關聯,已分析，限初期上過榜的遊戲
-5.1,Steam 玩家評價與遊戲受關注程度有何關係？,分類樣本 Steam 發售當月及次月的合計好評率，按後期上榜標籤比較,results/evaluation/early_steam_approval.csv,目的 5：容易受關注的特徵,已分析，限發售月對齊且評論數達門檻
-5.2,Steam 遊玩時間與遊戲受關注程度有何關係？,現有 Steam 驗證比較在線人數留存，尚未使用每位玩家的遊玩時間,results/describe/steam_retention.csv,Steam 驗證、目的 5：容易受關注的特徵,回答不了，只有抓取當下的累計值，沒有發售初期資料
-5.3,哪些遊戲類型與特徵較容易受實況主關注？,遊戲特徵對照 Twitch 熱度曲線分群與持續上榜率，類型別開播供給面見 3.2,results/evaluation/factors.csv;results/rules/top_rules_hypes_zero.csv;results/rules/top_rules_hypes_missing.csv;results/describe/igdb_genre.csv;results/describe/igdb_theme.csv,目的 5：容易受關注的特徵,已分析，類型與題材的開播供給量用頻道占比衡量
-5.4,哪些遊戲類型與特徵較容易受玩家喜愛？,依 IGDB 類型、題材及模式比較 Steam 首 12 個月好評率與前三個完整月在線人數,results/describe/steam_player_preferences.csv,Steam 驗證、目的 5：容易受關注的特徵,已分析，在線人數未依年份校正
-6.1,能否用發售初期的各項數據預測遊戲未來成為熱門？,決策樹、RandomForest 與 NaiveBayes 的時間切分測試,results/classification/metrics.csv;results/classification/pr_curves.png,目的 6：預測模型,已分析，限預測初期上榜遊戲的後期持續上榜
-6.2,影響預測結果的重要因素有哪些？,RandomForest 不純度重要度與決策樹切分規則,results/classification/rf_importance.csv;results/classification/tree_rules.txt,重要特徵、目的 6：預測模型,已分析，重要度受算法與特徵相關性影響
+﻿question_id,question,analysis,related_results,analysis_sections,analysis_links,coverage
+1.1,發售前後的直播時數如何變化？,Twitch 相對月份曲線，以平均頻道數占比表示直播時數占比,results/describe/twitch_channels_curve.csv;results/describe/twitch_channels_curve.png,目的 1：發售前後的熱度變化,docs/analysis.md#目的-1發售前後的熱度變化,已分析，限當月在榜
+1.2,發售前後的觀看時數如何變化？,Twitch 相對月份曲線，以平均觀看人數占比表示觀看時數占比,results/describe/twitch_curve.csv;results/describe/twitch_metric_correlation.csv,目的 1：發售前後的熱度變化,docs/analysis.md#目的-1發售前後的熱度變化,已分析
+1.3,發售前後的觀看人數及各階段熱度如何變化？,Twitch 相對月份的在榜比例、在榜者觀眾占比及高峰月份,results/describe/twitch_curve.csv;results/describe/twitch_feature_counts.csv,目的 1：發售前後的熱度變化,docs/analysis.md#目的-1發售前後的熱度變化,已分析，發售前僅能描述少數在榜個案
+2.1,平均觀看人數與後續人氣有何關係？,初期觀眾占比的正負例比較與分類特徵重要度,results/classification/train_positive_rates.csv;results/classification/rf_importance.csv,目的 2：直播數據與後續人氣,docs/analysis.md#目的-2直播數據與後續人氣,已分析
+2.2,最高觀看人數與後續人氣有何關係？,分類樣本第 0–1 月最高觀看人數的同日曆月百分位，按後期上榜標籤比較,results/evaluation/early_peak_viewers.csv;results/evaluation/early_peak_viewers.png,目的 2：直播數據與後續人氣,docs/analysis.md#目的-2直播數據與後續人氣,已分析
+2.3,實況主數量與後續人氣有何關係？,分類樣本第 0–1 月實況主數量的同日曆月百分位，按後期上榜標籤比較,results/evaluation/early_streamers.csv;results/evaluation/early_streamers.png,目的 2：直播數據與後續人氣,docs/analysis.md#目的-2直播數據與後續人氣,已分析
+2.4,直播頻道數量與後續人氣有何關係？,初期平均頻道數占比的正負例比較與分類特徵重要度,results/classification/train_positive_rates.csv;results/classification/rf_importance.csv,目的 2：直播數據與後續人氣,docs/analysis.md#目的-2直播數據與後續人氣,已分析
+3.1,哪些遊戲類型較能吸引觀眾？,比較 IGDB 類型與題材的發售當月觀眾占比及在榜月數,results/describe/igdb_genre.csv;results/describe/igdb_theme.csv;results/evaluation/category_compare.csv,目的 3：類型的熱門程度,docs/analysis.md#目的-3類型的熱門程度,已分析
+3.2,哪些遊戲類型較能吸引實況主？,按 IGDB 類型與題材比較發售當月平均頻道數占比,results/describe/igdb_genre.csv;results/describe/igdb_theme.csv;results/describe/igdb_genre_channels_share.png;results/describe/igdb_theme_channels_share.png,目的 3：類型的熱門程度,docs/analysis.md#目的-3類型的熱門程度,已分析，以頻道占比衡量開播供給量
+4.1,發售初期的直播表現與後續觀看人數有何關係？,初期觀眾占比與第 4–12 月逐月做相關，並列在榜實測及落榜上限代入,results/evaluation/early_later_viewers.csv,目的 4：初期表現與後期持續上榜的關聯,docs/analysis.md#目的-4初期表現與後期持續上榜的關聯,已分析，落榜真值未知
+4.2,發售初期的直播表現與後續熱門程度有何關係？,按初期在榜狀態比較後期持續上榜率,results/classification/train_positive_rates.csv,目的 4：初期表現與後期持續上榜的關聯,docs/analysis.md#目的-4初期表現與後期持續上榜的關聯,已分析
+4.3,發售初期熱度能否用來預測未來人氣？,初期指標的分類模型在時間切分測試集與基準比較,results/classification/metrics.csv;results/classification/bootstrap.csv,目的 4：初期表現與後期持續上榜的關聯,docs/analysis.md#目的-4初期表現與後期持續上榜的關聯,已分析，限初期上過榜的遊戲
+5.1,Steam 玩家評價與遊戲受關注程度有何關係？,分類樣本 Steam 發售當月及次月的合計好評率，按後期上榜標籤比較,results/evaluation/early_steam_approval.csv,目的 5：容易受關注的特徵,docs/analysis.md#目的-5容易受關注的特徵,已分析，限發售月對齊且評論數達門檻
+5.2,Steam 遊玩時間與遊戲受關注程度有何關係？,現有 Steam 驗證比較在線人數留存，尚未使用每位玩家的遊玩時間,results/describe/steam_retention.csv,Steam 驗證、目的 5：容易受關注的特徵,docs/analysis.md#steam-驗證;docs/analysis.md#目的-5容易受關注的特徵,回答不了，只有抓取當下的累計值，沒有發售初期資料
+5.3,哪些遊戲類型與特徵較容易受實況主關注？,遊戲特徵對照 Twitch 熱度曲線分群與持續上榜率，類型別開播供給面見 3.2,results/evaluation/factors.csv;results/rules/top_rules_hypes_zero.csv;results/rules/top_rules_hypes_missing.csv;results/describe/igdb_genre.csv;results/describe/igdb_theme.csv,目的 5：容易受關注的特徵,docs/analysis.md#目的-5容易受關注的特徵,已分析，類型與題材的開播供給量用頻道占比衡量
+5.4,哪些遊戲類型與特徵較容易受玩家喜愛？,依 IGDB 類型、題材及模式比較 Steam 首 12 個月好評率與前三個完整月在線人數,results/describe/steam_player_preferences.csv,Steam 驗證、目的 5：容易受關注的特徵,docs/analysis.md#steam-驗證;docs/analysis.md#目的-5容易受關注的特徵,已分析，在線人數未依年份校正
+6.1,能否用發售初期的各項數據預測遊戲未來成為熱門？,決策樹、RandomForest 與 NaiveBayes 的時間切分測試,results/classification/metrics.csv;results/classification/pr_curves.png,目的 6：預測模型,docs/analysis.md#目的-6預測模型,已分析，限預測初期上榜遊戲的後期持續上榜
+6.2,影響預測結果的重要因素有哪些？,RandomForest 不純度重要度與決策樹切分規則,results/classification/rf_importance.csv;results/classification/tree_rules.txt,重要特徵、目的 6：預測模型,docs/analysis.md#重要特徵;docs/analysis.md#目的-6預測模型,已分析，重要度受算法與特徵相關性影響
