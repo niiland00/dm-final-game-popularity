@@ -1,6 +1,7 @@
 """分類資料：樣本、標籤、特徵清單、依發售時間的切分。"""
 
 from dataclasses import dataclass
+from typing import Literal
 
 import numpy as np
 import pandas as pd
@@ -32,6 +33,8 @@ class Feature:
     # None 代表發售時就知道，否則是取值的相對月份
     month: int | None
     reason: str
+    # binary 是 0/1；category 的值沒有大小意義；numeric 是連續量
+    kind: Literal["binary", "category", "numeric"] = "numeric"
     in_naive_bayes: bool = True
 
 
@@ -59,7 +62,7 @@ def split(games: pd.DataFrame) -> pd.Series:
 def monthly_features(month: int) -> list[Feature]:
     known = f"第 {month} 個月結束時，該月榜單已經公布"
     return [
-        Feature(f"listed_m{month}", f"第 {month} 月在榜", month, known),
+        Feature(f"listed_m{month}", f"第 {month} 月在榜", month, known, "binary"),
         Feature(f"log_viewers_share_m{month}", f"第 {month} 月觀眾占比", month, known),
         # 和觀眾占比相關 0.79，NaiveBayes 假設特徵獨立，只留一個
         Feature(
@@ -80,8 +83,14 @@ def features(
     games: pd.DataFrame, cutoff: int, translations: dict[str, str]
 ) -> list[Feature]:
     chosen = [
-        Feature("release_month", "發售月份（1–12）", None, "發售日本身"),
-        Feature("game_type", "遊戲版本類型", None, "本體、重製等，發售時已經決定"),
+        Feature("release_month", "發售月份（1–12）", None, "發售日本身", "category"),
+        Feature(
+            "game_type",
+            "遊戲版本類型",
+            None,
+            "本體、重製等，發售時已經決定",
+            "category",
+        ),
         Feature("hypes", "發售前期待度", None, "IGDB 定義為發售前的追蹤人數"),
     ]
     for column in games.columns:
@@ -94,6 +103,7 @@ def features(
                         f"{kind}：{translations.get(key, key)}",
                         None,
                         "遊戲內容的屬性，發售時可知（IGDB 標記是抓取當下的版本）",
+                        "binary",
                     )
                 )
     for month in range(cutoff + 1):

@@ -1,5 +1,5 @@
 ﻿feature,label,median_positive,median_negative,games_yes,positive_rate_yes,games_no,positive_rate_no
-release_month,發售月份（1–12）,8,7,,,,
+release_month,發售月份（1–12）,,,,,,
 game_type,遊戲版本類型,,,,,,
 hypes,發售前期待度,9,3,,,,
 genre_adventure,類型：冒險,,,349,0.0744986,271,0.217712

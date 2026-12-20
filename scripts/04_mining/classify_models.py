@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
+from classify_data import Feature
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.naive_bayes import CategoricalNB
@@ -18,13 +19,6 @@ MODELS = ("DecisionTree", "RandomForest", "NaiveBayes")
 # balanced：兩類在訓練時的總權重相等，測試資料不受影響
 BALANCES = ("none", "balanced")
 SEED = 1
-CONTINUOUS = (
-    "hypes",
-    "log_viewers_share_",
-    "channels_share_",
-    "viewer_ratio_",
-    "peak_ratio_",
-)
 
 
 @dataclass(frozen=True)
@@ -41,10 +35,13 @@ def _tree_matrix(data: pd.DataFrame) -> pd.DataFrame:
     return pd.get_dummies(data, columns=["game_type"], dtype=int)
 
 
-def _nb_matrix(data: pd.DataFrame, train: pd.Series) -> tuple[pd.DataFrame, list[int]]:
+def _nb_matrix(
+    data: pd.DataFrame, chosen: list[Feature], train: pd.Series
+) -> tuple[pd.DataFrame, list[int]]:
     codes, sizes = {}, []
-    for name, column in data.items():
-        if name.startswith(CONTINUOUS):
+    for feature in chosen:
+        name, column = feature.name, data[feature.name]
+        if feature.kind == "numeric":
             edges = np.unique(np.nanquantile(column[train], [1 / 3, 2 / 3]))
             code = np.searchsorted(edges, column)
             code[column.isna()] = len(edges) + 1
@@ -76,13 +73,15 @@ def fit_predict(
     algorithm: str,
     balance: str,
     data: pd.DataFrame,
+    chosen: list[Feature],
     labels: pd.Series,
     part: pd.Series,
 ) -> Fitted:
+    data = data[[feature.name for feature in chosen]]
     train, test = part == "train", part == "test"
     class_weight = "balanced" if balance == "balanced" else None
     if algorithm == "NaiveBayes":
-        x, sizes = _nb_matrix(data, train)
+        x, sizes = _nb_matrix(data, chosen, train)
         # CategoricalNB 沒有 class_weight 參數，用等效的樣本權重
         weight = compute_sample_weight(class_weight, labels[train])
         model = CategoricalNB(min_categories=sizes)

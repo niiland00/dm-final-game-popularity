@@ -83,11 +83,11 @@ def save_figure(figure, name: str, title: str, note: str) -> None:
     plt.close(figure)
 
 
-def save_table(table: pd.DataFrame, name: str) -> None:
+def save_table(table: pd.DataFrame, name: str, float_format: str = "%.6g") -> None:
     table.to_csv(
         OUT / f"{name}.csv",
         index=False,
         encoding="utf-8-sig",
-        float_format="%.6g",
+        float_format=float_format,
         lineterminator="\n",
     )

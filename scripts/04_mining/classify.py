@@ -6,7 +6,10 @@
 讀 data/processed/，結果寫到 results/classification/。
 """
 
+import itertools
+
 import classify_figures
+import numpy as np
 import pandas as pd
 import plot
 from classify_data import (
@@ -55,6 +58,54 @@ def evaluate(result: pd.DataFrame) -> dict:
     }
 
 
+def bootstrap(predictions: pd.DataFrame) -> pd.DataFrame:
+    """重抽測試集得到的 95% 區間。所有模型用同一批重抽樣本，模型間的差才能配對。
+
+    只反映測試集抽到哪些遊戲，不含訓練資料換一批的變動。
+    """
+    runs = {
+        key: result[["actual", "predicted", "score"]].to_numpy(dtype=float).T
+        for key, result in predictions.groupby(["version", "model", "balance"])
+    }
+    size = next(iter(runs.values())).shape[1]
+    draws = np.random.default_rng(0).integers(size, size=(2000, size))
+    rows, areas = [], {}
+
+    def add(metric, run, other, estimate, sampled):
+        low, high = np.nanquantile(sampled, [0.025, 0.975])
+        row = dict(zip(("version", "model", "balance"), run, strict=True))
+        row["other_model"] = other
+        row |= {"metric": metric, "estimate": estimate, "low": low, "high": high}
+        rows.append(row)
+
+    def measure(actual, predicted, score):
+        hits = (actual * predicted).sum()
+        # 沒有正例預測時精確率沒有定義
+        precision = hits / predicted.sum() if predicted.sum() else np.nan
+        return (
+            average_precision_score(actual, score),
+            precision,
+            hits / actual.sum(),
+        )
+
+    for run, values in runs.items():
+        sampled = np.array([measure(*values[:, draw]) for draw in draws]).T
+        areas[run] = sampled[0]
+        names = ("average_precision", "precision", "recall")
+        for name, estimate, column in zip(
+            names, measure(*values), sampled, strict=True
+        ):
+            if not np.isnan(estimate):
+                add(name, run, "", estimate, column)
+    for first, second in itertools.combinations(runs, 2):
+        # 同一版本、都不做類別加權的模型兩兩相減
+        if first[0] == second[0] and first[2] == second[2] == "none":
+            estimate = measure(*runs[first])[0] - measure(*runs[second])[0]
+            sampled = areas[first] - areas[second]
+            add("average_precision_gap", first, second[1], estimate, sampled)
+    return pd.DataFrame(rows)
+
+
 def baselines(labels: pd.Series, listed_m3: pd.Series) -> dict[str, pd.DataFrame]:
     zero = pd.Series(0, index=labels.index)
     return {
@@ -91,12 +142,12 @@ def train_rates(data: pd.DataFrame, labels: pd.Series, chosen: list) -> pd.DataF
     for feature in chosen:
         column = data[feature.name]
         row = {"feature": feature.name, "label": feature.label}
-        if feature.name.startswith(("listed_", "genre_", "theme_", "mode_", "persp")):
+        if feature.kind == "binary":
             for value, key in ((1, "yes"), (0, "no")):
                 members = labels[column == value]
                 row[f"games_{key}"] = len(members)
                 row[f"positive_rate_{key}"] = members.mean()
-        elif feature.name != "game_type":
+        elif feature.kind == "numeric":
             row["median_positive"] = column[labels == 1].median()
             row["median_negative"] = column[labels == 0].median()
         rows.append(row)
@@ -153,11 +204,8 @@ def main() -> None:
                 used = [
                     f for f in chosen if algorithm != "NaiveBayes" or f.in_naive_bayes
                 ]
-                columns = [f.name for f in used]
                 for balance in BALANCES:
-                    fitted = fit_predict(
-                        algorithm, balance, data[columns], labels, part
-                    )
+                    fitted = fit_predict(algorithm, balance, data, used, labels, part)
                     result = fitted.result.copy()
                     result.insert(0, "actual", test_labels)
                     results[version, algorithm, balance] = result
@@ -214,7 +262,9 @@ def main() -> None:
     predictions = pd.concat(predictions)
     importances = pd.concat(importances)
     plot.save_table(metrics, "metrics")
-    plot.save_table(predictions, "predictions")
+    # 指標要能從這個檔重算，分數不能四捨五入成同分
+    plot.save_table(predictions, "predictions", float_format="%.17g")
+    plot.save_table(bootstrap(predictions), "bootstrap")
     plot.save_table(importances, "rf_importance")
     (plot.OUT / "tree_rules.txt").write_text(
         "\n\n".join(trees) + "\n", encoding="utf-8", newline="\n"
