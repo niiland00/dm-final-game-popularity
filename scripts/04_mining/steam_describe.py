@@ -1,0 +1,195 @@
+"""用 SteamCharts 在線人數與 Steam 評論數驗證 Twitch 熱度，只用 steam_aligned 的遊戲。"""
+
+import matplotlib.pyplot as plt
+import pandas as pd
+from plot import AQUA, BLUE, MUTED, ORANGE, percent, save_figure, save_table
+
+SERIES = {
+    "twitch": ("Twitch 觀眾占比", BLUE),
+    "players": ("Steam 平均在線人數", ORANGE),
+    "reviews": ("Steam 每月評論數", AQUA),
+}
+MONTHS = range(1, 13)
+
+
+def monthly_values(panel: pd.DataFrame) -> pd.DataFrame:
+    """第 1–12 個月三個指標都有值的遊戲月，且該遊戲第 1 個月三者皆大於 0。"""
+    rows = panel[panel["month_offset"].isin(MONTHS)]
+    rows = rows.assign(
+        twitch=rows["Avg_viewers_share"],
+        players=rows["steam_avg_players"],
+        reviews=rows["reviews_up"] + rows["reviews_down"],
+    )
+    rows = rows[["igdb_id", "month_offset", *SERIES]].dropna()
+    base = rows[rows["month_offset"] == 1].set_index("igdb_id")[list(SERIES)]
+    base = base[(base > 0).all(axis=1)]
+    rows = rows[rows["igdb_id"].isin(base.index)].copy()
+    for key in SERIES:
+        rows[key] = rows[key] / rows["igdb_id"].map(base[key])
+    return rows
+
+
+def overlay(rows: pd.DataFrame, name: str, title: str, note: str) -> pd.DataFrame:
+    grouped = rows.groupby("month_offset")[list(SERIES)]
+    medians = grouped.median()
+    table = medians.add_suffix("_median")
+    table.insert(0, "games", grouped.size())
+    table = table.reset_index()
+
+    figure, axis = plt.subplots(figsize=(8.8, 5), layout="constrained")
+    for key, (label, color) in SERIES.items():
+        axis.plot(medians.index, medians[key], color=color, marker="o", label=label)
+    axis.yaxis.set_major_formatter(percent)
+    axis.set_ylim(0)
+    axis.set_xticks(
+        table["month_offset"],
+        [f"{r.month_offset}\n{r.games}" for r in table.itertuples()],
+    )
+    axis.set_xlabel("相對發售月的月數（下排是該月款數）")
+    axis.set_ylabel("相對第 1 個月的比例（中位數）")
+    axis.legend()
+    save_figure(figure, name, title, note)
+    return table
+
+
+def average_curves(panel: pd.DataFrame) -> None:
+    rows = monthly_values(panel)
+    complete = rows.groupby("igdb_id").size() == len(MONTHS)
+    balanced = rows[rows["igdb_id"].isin(complete[complete].index)]
+    note = (
+        "每款遊戲各指標先除以自己第 1 個月的值，再逐月取中位數。SteamCharts 多數遊戲沒有第 0 個月，"
+        "所以基準用第 1 個月。只算三個指標都有值的遊戲月（Twitch 不在榜的月份不算）。"
+    )
+    tables = [
+        overlay(rows, "steam_curves", "Steam 在線人數退得比 Twitch 熱度和評論數慢",
+                note + "每個月的遊戲組成不同。").assign(sample="available_months"),
+        overlay(balanced, "steam_curves_balanced", "固定同一批遊戲，在線人數仍退得最少",
+                note + f"只用第 1–12 個月全部有值的 {balanced['igdb_id'].nunique()} 款，"
+                "是長期留在 Twitch 榜上的遊戲。").assign(sample="all_12_months"),
+    ]  # fmt: skip
+    save_table(pd.concat(tables), "steam_curves")
+
+
+def peak_timing(panel: pd.DataFrame) -> None:
+    """在兩邊都觀察得到的日曆月內比高峰月份。"""
+    rows, first, single = [], [], []
+    for _, game in panel.groupby("igdb_id"):
+        players = game.dropna(subset=["steam_avg_players"])
+        players = players.set_index("steam_month")["steam_avg_players"]
+        covered = game.dropna(subset=["in_top200"]).set_index("month")
+        window = players.index.intersection(covered.index)
+        share = covered.loc[window, "Avg_viewers_share"].dropna()
+        # 少於 11 個月代表 SteamCharts 有缺月，高峰可能落在缺的月份
+        if len(window) < 11 or share.empty:
+            continue
+        # 同值取較早的月份
+        twitch = pd.Period(share.sort_index().idxmax(), "M")
+        steam = pd.Period(players[window].sort_index().idxmax(), "M")
+        rows.append((twitch - steam).n)
+        start = pd.Period(min(window), "M")
+        first.append(twitch == start and steam == start)
+        single.append(len(share) == 1)
+    diff = pd.Series(rows)
+    counts = diff.value_counts().reindex(range(-12, 13), fill_value=0)
+    counts = counts.loc[diff.min() : diff.max()]
+    save_table(
+        counts.rename_axis("twitch_minus_steam_months").rename("games").reset_index(),
+        "steam_peak_timing",
+    )
+    shares = {
+        "earlier": (diff < 0).mean(),
+        "same": (diff == 0).mean(),
+        "later": (diff > 0).mean(),
+    }
+    save_table(
+        pd.DataFrame(
+            [
+                {
+                    "games": len(diff),
+                    "median": diff.median(),
+                    **shares,
+                    "both_peak_first_month": pd.Series(first).mean(),
+                    "twitch_listed_once": pd.Series(single).mean(),
+                }
+            ]
+        ),
+        "steam_peak_timing_summary",
+    )
+    figure, axis = plt.subplots(figsize=(8.8, 4.6), layout="constrained")
+    bars = axis.bar(counts.index, counts, color=BLUE, width=0.75)
+    axis.bar_label(
+        bars, labels=[str(v) if v else "" for v in counts], fontsize=8, color=MUTED
+    )
+    axis.set_xticks(counts.index)
+    axis.set_xlabel("Twitch 高峰月減 Steam 在線人數高峰月（負值：Twitch 較早）")
+    axis.set_ylabel("遊戲數")
+    axis.grid(axis="x", visible=False)
+    save_figure(
+        figure,
+        "steam_peak_timing",
+        f"高峰同月 {shares['same']:.0%}，Twitch 較早 {shares['earlier']:.0%}，較晚 {shares['later']:.0%}",
+        f"樣本 {len(diff)} 款。只在兩邊都有資料的日曆月內找高峰（至少 11 個月，"
+        "多為發售後第 1–12 個月，不含發售當月）。月資料分不出同一個月內的先後。"
+        f"{pd.Series(first).mean():.0%} 的遊戲兩邊高峰都在可比期間的第一個月；"
+        f"{pd.Series(single).mean():.0%} 的 Twitch 在期間內只上榜一個月，高峰沒有其他選擇。",
+    )
+
+
+def retention(games: pd.DataFrame, panel: pd.DataFrame) -> None:
+    players = panel.pivot(
+        index="igdb_id", columns="month_offset", values="steam_avg_players"
+    )
+    ratio = (players[12] / players[1].where(players[1] > 0)).rename("retention")
+    rows = games[games["twitch_months_observed"] == 13].join(ratio, on="igdb_id")
+    rows = rows.dropna(subset=["retention"])
+    months = rows["twitch_months_in_top200"]
+    rho = rows[["twitch_months_in_top200", "retention"]].rank().corr().iloc[0, 1]
+
+    bins = [-1, 0, 1, 2, 3, 6, 12, 13]
+    labels = ["0", "1", "2", "3", "4–6", "7–12", "13"]
+    grouped = rows.groupby(pd.cut(months, bins, labels=labels), observed=False)[
+        "retention"
+    ]
+    table = pd.DataFrame(
+        {"games": grouped.size(), "p25": grouped.quantile(0.25),
+         "median": grouped.median(), "p75": grouped.quantile(0.75)}
+    ).rename_axis("months_in_top200").reset_index()  # fmt: skip
+    save_table(table, "steam_retention_by_months")
+    save_table(pd.DataFrame([{"games": len(rows), "spearman": rho}]), "steam_retention")
+
+    figure, axis = plt.subplots(figsize=(8.8, 5), layout="constrained")
+    x = range(len(table))
+    axis.vlines(
+        x,
+        table["p25"],
+        table["p75"],
+        color=BLUE,
+        alpha=0.3,
+        linewidth=7,
+        label="四分位範圍",
+    )
+    axis.scatter(x, table["median"], color=BLUE, s=55, zorder=3, label="中位數")
+    axis.set_xticks(
+        x, [f"{r.months_in_top200}\n{r.games} 款" for r in table.itertuples()]
+    )
+    axis.yaxis.set_major_formatter(percent)
+    axis.set_ylim(0)
+    axis.set_xlabel("Twitch 在榜月數（相對月份 0–12）")
+    axis.set_ylabel("Steam 第 12 個月 ÷ 第 1 個月在線人數")
+    axis.legend()
+    axis.grid(axis="x", visible=False)
+    save_figure(
+        figure,
+        "steam_retention",
+        f"Twitch 在榜月數和 Steam 玩家留存沒有單調關係（Spearman {rho:.2f}）",
+        f"樣本 {len(rows)} 款：第 1、12 個月都有在線人數，且 Twitch 榜單完整涵蓋 0–12 個月。"
+        "相關係數用未分組的月數計算。這是相關，不代表直播造成留存。",
+    )
+
+
+def run(games: pd.DataFrame, panel: pd.DataFrame) -> None:
+    games = games[games["steam_aligned"] == 1]
+    panel = panel[panel["igdb_id"].isin(games["igdb_id"])]
+    average_curves(panel)
+    peak_timing(panel)
+    retention(games, panel)
