@@ -53,7 +53,11 @@ flowchart TD
   |---|---|
   | `rating`、`aggregated_rating`、`total_rating` 與各自的 `_count`、`steam_metacritic_score` | 發售後才有的評價 |
   | `steam_price`、`steam_is_free`、`steam_dlc_count`、`steam_achievements`、`steam_supported_languages`、`is_series` | 抓取當下的值；有些遊戲後來才轉免費 |
-  | `twitch_peak_month`、`twitch_months_in_top200`、`twitch_months_observed`、`twitch_share_month3_to_month1` | 由發售後 12 個月的熱度算出，是預測時點之後才知道的結果；分類的「後期持續上榜」標籤另由第 4–12 月的在榜紀錄計算 |
+  | `twitch_peak_month`、`twitch_months_in_top200` | 取相對月份 0–12 的全期結果，預測時點還不知道 |
+  | `twitch_months_observed` | 榜單涵蓋月數，由發售月和榜單截止月算出；只用來篩選完整樣本 |
+  | `twitch_share_month3_to_month1` | 第 1 個月結束時還不知道；第 3 個月的對照版本也沒採用 |
+
+  分類的「後期持續上榜」標籤另外定義：相對月份 4–12 至少 6 個月在榜。
 
   `is_series` 會偷看到未來：Among Us 在 2018 年發售時不是系列作，後來才出衍生作，欄位卻是 1。
 - 做 Steam 驗證，也就是比較 Twitch 和 SteamCharts 或評論時，只用 `games.csv` 的 `steam_aligned` 為 1 的遊戲。`panel_monthly.csv` 同一列的 Twitch 是首發後第 N 個月，Steam 是 Steam 上架後第 N 個月，兩個發售日差距大的遊戲，這兩者不是同一段時間。只做 Twitch 分析時全部遊戲照用。

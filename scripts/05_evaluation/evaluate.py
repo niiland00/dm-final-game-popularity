@@ -144,13 +144,16 @@ def sensitivity() -> pd.DataFrame:
     """換代表規則的範圍與名次門檻時，「兩種方法都出現」的名單。"""
     every = pd.concat(
         result(f"rules/rules_hypes_{mode}.csv") for mode in ("zero", "missing")
-    ).drop_duplicates(["antecedent", "group"])
-    solid = (every["few"] == 0) & (every["unstable_lift"] == 0) & (every["lift"] > 1)
+    )
+    # 兩版的同名規則區間不同，先篩再去重，才不會漏掉只在一版穩定的規則
+    solid = every[
+        (every["few"] == 0) & (every["unstable_lift"] == 0) & (every["lift"] > 1)
+    ].drop_duplicates(["antecedent", "group"])
     top = top_rules()
     variants = {
         "代表規則": top,
         "代表規則且支持度 5%": top[top["meets_5pct"] == 1],
-        "所有筆數足夠且提升度穩定大於 1 的規則": every[solid],
+        "所有筆數足夠且提升度穩定大於 1 的規則": solid,
     }
     rows = []
     for name, rules in variants.items():
