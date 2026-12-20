@@ -47,6 +47,15 @@ flowchart TD
 - 預測模型的特徵只能用發售初期的資料，標籤來自之後的月份，兩段時間不能重疊。Steam 的評論總數、擁有者數這類抓取當下的累計值不能當特徵。
 - 研究對象是進過 Twitch 每月前 200 名的遊戲，也就是至少熱門過一次的遊戲。能預測的是已上榜遊戲之後的熱度走向，不能預測沒上過榜的遊戲會不會紅。
 - 描述、關聯規則、分群用全部樣本。分類預測只用發售當月或下個月就在前 200 名的遊戲，也就是 `games.csv` 的 `early_top200` 為 1 的列；發售後才上榜的慢熱型遊戲，能進樣本是因為已知它後來熱門了，放進預測模型等於偷看答案。
+- `games.csv` 有些欄位不能當預測特徵，在 Weka 或 R 裡要先拿掉：
+
+  | 欄位 | 原因 |
+  |---|---|
+  | `rating`、`aggregated_rating`、`total_rating` 與各自的 `_count`、`steam_metacritic_score` | 發售後才有的評價 |
+  | `steam_price`、`steam_dlc_count`、`steam_achievements`、`steam_supported_languages`、`is_series` | 抓取當下的值 |
+  | `twitch_peak_month`、`twitch_months_in_top200`、`twitch_months_observed`、`twitch_share_month3_to_month1` | 由發售後 12 個月的熱度算出，是標籤 |
+
+  `is_series` 會偷看到未來：Among Us 在 2018 年發售時不是系列作，後來才出衍生作，欄位卻是 1。
 - 結論是相關，不能說成直播造成銷量或人氣。
 - 遊戲掉出前 200 名的月份沒有數字，記成「低於當月第 200 名」，不要當成 0。
 - 發售前就進前 200 名的遊戲不多，而且混有搶先體驗、其他平台先發售與同名誤配，「發售前」的分析要先清理。
