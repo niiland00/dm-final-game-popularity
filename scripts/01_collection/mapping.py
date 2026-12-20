@@ -1,4 +1,8 @@
-"""Twitch 名稱 → 分類編號 → IGDB 遊戲的對應。抓取選樣與前處理共用。"""
+"""Twitch 名稱 → 分類編號 → IGDB 遊戲的對應。抓取選樣與前處理共用。
+
+人工核對的 twitch_igdb_overrides.csv 優先於分類編號的對應。from_month、until_month
+（含頭尾，可留空）用在同一個名稱先後指不同遊戲的情況。
+"""
 
 import io
 import re
@@ -8,6 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 RAW = Path(__file__).parents[2] / "data" / "raw"
+OVERRIDES = Path(__file__).parent / "twitch_igdb_overrides.csv"
 
 
 def read_twitch(path: Path = RAW / "twitch_top_games_monthly.csv") -> pd.DataFrame:
@@ -34,15 +39,22 @@ def name_key(name: str) -> str:
     return "".join(c for c in text if not unicodedata.combining(c)).casefold()
 
 
-def game_categories() -> pd.DataFrame:
-    """對得到 IGDB 遊戲的 Twitch 名稱，一個名稱一列，附該分類代表的 IGDB 資料。
+def read_table(path: Path) -> pd.DataFrame:
+    """讀本專案寫出的對照表。遊戲名稱可能是 NA、None，只有空欄位才算缺值。"""
+    return pd.read_csv(
+        path, encoding="utf-8-sig", dtype=str, keep_default_na=False, na_values=[""]
+    )
 
-    多個名稱可能屬於同一個分類。一個分類對到多筆 IGDB 時取 Main Game，其次最早發售。
-    """
-    igdb = pd.read_csv(
+
+def read_igdb() -> pd.DataFrame:
+    return pd.read_csv(
         RAW / "igdb_games_2016_2023.csv", encoding="utf-8-sig", dtype=str
     )
-    igdb = (
+
+
+def category_games(igdb: pd.DataFrame) -> pd.Series:
+    """分類編號 → igdb_id。一個分類對到多筆時取 Main Game，其次最早發售。"""
+    ranked = (
         igdb.assign(
             twitch_game_id=igdb["twitch_game_id"].str.split("|"),
             not_main=igdb["game_type"] != "Main Game",
@@ -52,13 +64,36 @@ def game_categories() -> pd.DataFrame:
         .dropna(subset=["twitch_game_id"])
         .sort_values(["not_main", "first_release_date", "order"])
         .drop_duplicates("twitch_game_id")
-        .drop(columns=["not_main", "order"])
     )
-    categories = pd.read_csv(
-        RAW / "twitch_categories.csv",
-        encoding="utf-8-sig",
-        dtype=str,
-        keep_default_na=False,
-        na_values=[""],
+    return ranked.set_index("twitch_game_id")["igdb_id"]
+
+
+def match_twitch() -> pd.DataFrame:
+    """對得到 IGDB 遊戲的 Twitch 榜單列，加上 twitch_game_id 與 igdb_id。
+
+    igdb_id 才是一款遊戲的識別；對照表指定的遊戲可能沒有 twitch_game_id。
+    """
+    igdb = read_igdb()
+    categories = read_table(RAW / "twitch_categories.csv")
+    rows = read_twitch().dropna(subset=["Game"])
+    rows["twitch_game_id"] = rows["Game"].map(
+        categories.set_index("Game")["twitch_game_id"]
     )
-    return categories.merge(igdb, on="twitch_game_id")
+    rows["igdb_id"] = rows["twitch_game_id"].map(category_games(igdb))
+
+    own_category = igdb.set_index("igdb_id")["twitch_game_id"].str.split("|").str[0]
+    month = rows["Year"].astype(str) + "-" + rows["Month"].astype(str).str.zfill(2)
+    for override in read_table(OVERRIDES).fillna("").itertuples():
+        hit = (rows["Game"] == override.Game) & month.between(
+            override.from_month or "0000-00", override.until_month or "9999-99"
+        )
+        rows.loc[hit, "igdb_id"] = override.igdb_id
+        rows.loc[hit, "twitch_game_id"] = own_category[override.igdb_id]
+    return rows.dropna(subset=["igdb_id"])
+
+
+def matched_games(rows: pd.DataFrame) -> pd.DataFrame:
+    """match_twitch() 用到的 IGDB 遊戲，一款一列；twitch_game_id 是這款的分類編號。"""
+    ids = rows.groupby("igdb_id")["twitch_game_id"].first()
+    games = read_igdb().drop(columns="twitch_game_id")
+    return games.merge(ids.reset_index(), on="igdb_id", validate="one_to_one")

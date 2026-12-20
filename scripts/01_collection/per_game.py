@@ -17,7 +17,7 @@ from typing import Any
 
 import pandas as pd
 import requests
-from mapping import RAW, game_categories
+from mapping import RAW, match_twitch, matched_games
 
 INTERVAL = 1.0  # 每秒最多一個請求，避免造成對方負擔
 MAX_FAILURES_IN_A_ROW = 10  # 連續失敗這麼多款就檢查網站是否故障
@@ -29,7 +29,8 @@ class FetchError(Exception):
 
 
 def select_games() -> pd.DataFrame:
-    appids = set(game_categories()["steam_appid"].dropna().str.split("|").explode())
+    games = matched_games(match_twitch())
+    appids = set(games["steam_appid"].dropna().str.split("|").explode())
     steam = pd.read_csv(
         RAW / "steam_games.csv",
         encoding="utf-8-sig",

@@ -27,14 +27,12 @@ ID_COLUMNS = ["twitch_game_id", "igdb_id", "steam_appid", "name"]
 
 def pick_steam(igdb: pd.DataFrame, steam: pd.DataFrame) -> pd.Series:
     """每款遊戲代表的 Steam appid：有多個時取最早發售，同日取編號小的。"""
-    appids = igdb.set_index("twitch_game_id")["steam_appid"].str.split("|")
+    appids = igdb.set_index("igdb_id")["steam_appid"].str.split("|")
     appids = appids.explode().rename("appID").reset_index()
     matched = appids.merge(steam[["appID", "release_date"]], on="appID")
     matched["order"] = matched["appID"].astype(int)
-    first = matched.sort_values(["release_date", "order"]).drop_duplicates(
-        "twitch_game_id"
-    )
-    return first.set_index("twitch_game_id")["appID"]
+    first = matched.sort_values(["release_date", "order"]).drop_duplicates("igdb_id")
+    return first.set_index("igdb_id")["appID"]
 
 
 def rank200() -> pd.DataFrame:
@@ -81,8 +79,8 @@ def build_panel(cleaned: dict, games: pd.DataFrame) -> pd.DataFrame:
 
     twitch = cleaned["twitch"].rename(columns={"Month": "month"})
     panel = panel.merge(
-        twitch[["twitch_game_id", "month", *TWITCH_VALUES]],
-        on=["twitch_game_id", "month"],
+        twitch[["igdb_id", "month", *TWITCH_VALUES]],
+        on=["igdb_id", "month"],
         how="left",
         validate="many_to_one",
     )
@@ -131,14 +129,14 @@ def curve_features(panel: pd.DataFrame) -> pd.DataFrame:
     # 占比相同時取較早的月份
     peak = listed.sort_values(
         ["Avg_viewers_share", "month_offset"], ascending=[False, True]
-    ).drop_duplicates("twitch_game_id")
+    ).drop_duplicates("igdb_id")
     share = window.pivot(
-        index="twitch_game_id", columns="month_offset", values="Avg_viewers_share"
+        index="igdb_id", columns="month_offset", values="Avg_viewers_share"
     )
-    grouped = window.groupby("twitch_game_id")
+    grouped = window.groupby("igdb_id")
     return pd.DataFrame(
         {
-            "twitch_peak_month": peak.set_index("twitch_game_id")["month_offset"],
+            "twitch_peak_month": peak.set_index("igdb_id")["month_offset"],
             "twitch_months_in_top200": grouped["in_top200"].sum(),
             "twitch_months_observed": grouped["in_top200"].count(),
             "twitch_share_month3_to_month1": share[3] / share[1],
@@ -151,7 +149,7 @@ def build_tables(cleaned: dict) -> dict[str, pd.DataFrame]:
     games = igdb.drop(columns="steam_appid").rename(
         columns={"first_release_date": "igdb_release_date"}
     )
-    appids = games["twitch_game_id"].map(pick_steam(igdb, steam))
+    appids = games["igdb_id"].map(pick_steam(igdb, steam))
     games.insert(2, "steam_appid", appids)
     features = steam.rename(columns={"name": "name_on_steam"}).add_prefix("steam_")
     games = games.merge(
@@ -181,12 +179,12 @@ def build_tables(cleaned: dict) -> dict[str, pd.DataFrame]:
     )
 
     panel = build_panel(cleaned, games)
-    games = games.join(curve_features(panel), on="twitch_game_id")
+    games = games.join(curve_features(panel), on="igdb_id")
     for name, table, key in (
-        ("games", games, ["twitch_game_id"]),
+        ("games", games.dropna(subset=["twitch_game_id"]), ["twitch_game_id"]),
         ("games", games, ["igdb_id"]),
         ("games", games.dropna(subset=["steam_appid"]), ["steam_appid"]),
-        ("panel_monthly", panel, ["twitch_game_id", "month_offset"]),
+        ("panel_monthly", panel, ["igdb_id", "month_offset"]),
     ):
         if table.duplicated(key).any():
             raise ValueError(f"{name} 的 {key} 重複")

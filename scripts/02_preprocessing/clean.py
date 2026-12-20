@@ -3,7 +3,7 @@
 import re
 
 import pandas as pd
-from mapping import RAW, game_categories, read_twitch
+from mapping import RAW, match_twitch, matched_games, read_twitch
 from per_game import select_games
 
 # 一個 IGDB 欄位拆成多個 0/1 欄位時的前綴
@@ -44,24 +44,17 @@ def report(step: str, before: int, after: int) -> None:
     print(f"{step}：{before} → {after}")
 
 
-def clean_twitch(categories: pd.DataFrame) -> pd.DataFrame:
+def clean_twitch(games: pd.DataFrame) -> pd.DataFrame:
+    """games 是 match_twitch() 的結果。"""
     raw = read_twitch()
-    ids = categories.set_index("Game")["twitch_game_id"]
-    games = raw.assign(twitch_game_id=raw["Game"].map(ids)).dropna(
-        subset=["twitch_game_id"]
-    )
     report("Twitch 只留對得到 IGDB 的分類（列）", len(raw), len(games))
-    report(
-        "Twitch 分類名稱數",
-        raw["Game"].nunique(),
-        games["Game"].nunique(),
-    )
+    report("Twitch 分類名稱數", raw["Game"].nunique(), games["Game"].nunique())
 
-    # 同一分類同一個月有兩列時（改名、重製版同名）留名次高的一列
+    # 同一款同一個月有兩列時（改名、同名的兩個分類）留名次高的一列
     unique = games.sort_values(["Year", "Month", "Rank"]).drop_duplicates(
-        ["twitch_game_id", "Year", "Month"]
+        ["igdb_id", "Year", "Month"]
     )
-    report("Twitch 同分類同月份只留一列", len(games), len(unique))
+    report("Twitch 同款同月份只留一列", len(games), len(unique))
 
     total = pd.read_csv(RAW / "twitch_global_monthly.csv").rename(
         columns={"year": "Year"}
@@ -77,7 +70,7 @@ def clean_twitch(categories: pd.DataFrame) -> pd.DataFrame:
         merged[f"{column}_share"] = merged[column] / merged.pop(f"{column}_total")
     month = merged.pop("Year").astype(str) + "-"
     merged["Month"] = month + merged["Month"].astype(str).str.zfill(2)
-    first = ["twitch_game_id", "Game", "Month", "Rank"]
+    first = ["igdb_id", "twitch_game_id", "Game", "Month", "Rank"]
     return merged[first + [c for c in merged.columns if c not in first]]
 
 
@@ -85,14 +78,8 @@ def column_name(prefix: str, value: str) -> str:
     return f"{prefix}_" + re.sub(r"[^a-z0-9]+", "_", value.lower()).strip("_")
 
 
-def clean_igdb(categories: pd.DataFrame, twitch: pd.DataFrame) -> pd.DataFrame:
-    """一個 Twitch 分類一列。"""
-    games = categories[categories["twitch_game_id"].isin(twitch["twitch_game_id"])]
-    games = games.drop_duplicates("twitch_game_id")
-    report("IGDB 一個分類代表一款（名稱 → 遊戲）", len(categories), len(games))
-    if games["igdb_id"].duplicated().any():
-        raise ValueError("同一款 IGDB 遊戲對到多個 Twitch 分類")
-
+def clean_igdb(games: pd.DataFrame) -> pd.DataFrame:
+    """一款遊戲一列。"""
     columns = [
         games[["twitch_game_id", "igdb_id", "name", "game_type"]],
         games[["first_release_date", "steam_appid"]],
@@ -152,12 +139,14 @@ def clean_reviews(steam: pd.DataFrame) -> pd.DataFrame:
 
 
 def clean_all() -> dict[str, pd.DataFrame]:
-    categories = game_categories()
-    twitch = clean_twitch(categories)
+    matched = match_twitch()
+    twitch = clean_twitch(matched)
+    games = matched_games(matched)
+    report("IGDB 對到的遊戲（名稱 → 款）", matched["Game"].nunique(), len(games))
     steam = clean_steam()
     return {
         "twitch": twitch,
-        "igdb": clean_igdb(categories, twitch),
+        "igdb": clean_igdb(games),
         "steam": steam,
         "steamcharts": clean_steamcharts(steam),
         "steam_reviews": clean_reviews(steam),
