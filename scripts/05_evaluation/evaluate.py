@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "04_mining"))
 import pandas as pd
 import plot
 from classify_data import ATTRIBUTE_PREFIXES, MAIN_THRESHOLD, label, sample, split
+from igdb_describe import MIN_GAMES
 from matplotlib import pyplot as plt
 from rules import MIN_COUNT
 from samples import read
@@ -27,23 +28,16 @@ SHORT_GROUPS = GROUPS[:2]
 TOP_ATTRIBUTES = 10
 # 名次門檻的敏感度
 TOP_ALTERNATIVES = (5, 10, 15, 20)
-# 少於這個款數的類別不比較，和描述分析的圖相同
-MIN_GAMES = 20
 
 
 def result(path: str) -> pd.DataFrame:
     return pd.read_csv(plot.RESULTS / path, encoding="utf-8-sig")
 
 
-def group_label() -> pd.DataFrame:
-    games, panel = read("games"), read("panel_monthly")
-    chosen = sample(games)
-    part = split(chosen)
-    labels = label(panel, chosen.index, MAIN_THRESHOLD)
-    check_labels(part, labels)
+def group_label(part: pd.Series, labels: pd.Series) -> pd.DataFrame:
     groups = result("clustering/groups.csv").set_index("igdb_id")["group"]
     data = pd.DataFrame(
-        {"group": groups.loc[chosen.index], "set": part, "positive": labels}
+        {"group": groups.loc[labels.index], "set": part, "positive": labels}
     )
     rows = []
     for name in GROUPS:
@@ -240,8 +234,13 @@ def figure(table: pd.DataFrame) -> None:
 
 
 def main() -> None:
+    games, panel = read("games"), read("panel_monthly")
+    chosen = sample(games)
+    part = split(chosen)
+    labels = label(panel, chosen.index, MAIN_THRESHOLD)
+    check_labels(part, labels)
     plot.setup("evaluation")
-    cross = group_label()
+    cross = group_label(part, labels)
     plot.save_table(cross, "group_label")
     figure(cross)
     plot.save_table(factors(top_rules()), "factors")
