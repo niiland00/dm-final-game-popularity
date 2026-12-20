@@ -37,9 +37,12 @@ METRICS = {
 }
 
 
-def average_curve(panel: pd.DataFrame) -> None:
+def average_curve(panel: pd.DataFrame, *, channels: bool = False) -> None:
+    stem = "twitch_channels_curve" if channels else "twitch_curve"
+    label = "頻道占比" if channels else "觀眾占比"
+    metric = "Avg_channels_share" if channels else "Avg_viewers_share"
     by_month = panel.groupby("month_offset")
-    share = by_month["Avg_viewers_share"]
+    share = by_month[metric]
     table = pd.DataFrame(
         {
             "games_listed": share.count(),
@@ -48,10 +51,13 @@ def average_curve(panel: pd.DataFrame) -> None:
             "share_p25": share.quantile(0.25),
             "share_median": share.median(),
             "share_p75": share.quantile(0.75),
-            "rank200_share_median": by_month["rank200_viewers_share"].median(),
         }
     ).reset_index()
-    save_table(table, "twitch_curve")
+    if not channels:
+        table["rank200_share_median"] = (
+            by_month["rank200_viewers_share"].median().values
+        )
+    save_table(table, stem)
 
     figure, (top, bottom) = plt.subplots(
         2, 1, figsize=(9, 6.6), sharex=True, height_ratios=[2.3, 1],
@@ -61,12 +67,13 @@ def average_curve(panel: pd.DataFrame) -> None:
     top.fill_between(x, table["share_p25"], table["share_p75"], color=BLUE, alpha=0.18,
                      linewidth=0, label="四分位範圍")  # fmt: skip
     top.plot(x, table["share_median"], color=BLUE, marker="o", label="中位數")
-    top.plot(x, table["rank200_share_median"], color=MUTED, linewidth=1.2,
-             linestyle="--", label="第 200 名的占比（在榜下限）")  # fmt: skip
+    if not channels:
+        top.plot(x, table["rank200_share_median"], color=MUTED, linewidth=1.2,
+                 linestyle="--", label="第 200 名的占比（在榜下限）")  # fmt: skip
     top.set_yscale("log")
     share_ticks(top.yaxis, [0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01])
-    top.set_ylabel("觀眾占比（對數尺度）")
-    top.set_title("在榜遊戲的觀眾占比", loc="left", fontsize=11)
+    top.set_ylabel(f"{label}（對數尺度）")
+    top.set_title(f"在榜遊戲的{label}", loc="left", fontsize=11)
     top.legend()
     bottom.bar(x, table["listed_ratio"], color=MUTED, width=0.6)
     bottom.yaxis.set_major_formatter(percent)
@@ -76,14 +83,21 @@ def average_curve(panel: pd.DataFrame) -> None:
     bottom.set_xticks(x)
     bottom.set_xlabel("相對發售月的月數（0 為發售當月）")
     listed = table.set_index("month_offset")["listed_ratio"]
-    save_figure(
-        figure,
-        "twitch_curve",
-        f"在榜比例：發售當月 {listed[0]:.0%}，第 2 個月 {listed[2]:.0%}",
-        "占比＝平均觀看人數 ÷ Twitch 全平台同月平均觀看人數。中位數與四分位只算該月在前 200 名的遊戲，"
+    note = (
+        "頻道占比＝遊戲平均開播頻道數 ÷ Twitch 全平台同月平均開播頻道數。兩者同乘當月時數即為直播時數占比。\n"
+        "占比分布只用觀眾量前 200 名的遊戲，落榜月份的直播時數未知。"
+        "在榜比例的分母是榜單涵蓋該月的遊戲。"
+        if channels
+        else "占比＝平均觀看人數 ÷ Twitch 全平台同月平均觀看人數。中位數與四分位只算該月在前 200 名的遊戲，"
         "不在榜的月份沒有數字、不當成 0；因此第 2 個月以後的曲線描述的是留在榜上的少數遊戲。\n"
         "虛線是當月第 200 名占比的中位數，在榜遊戲的數字不會低於當月的這個下限。"
-        "在榜比例的分母是榜單涵蓋該月的遊戲。",
+        "在榜比例的分母是榜單涵蓋該月的遊戲。"
+    )
+    save_figure(
+        figure,
+        stem,
+        f"在榜比例：發售當月 {listed[0]:.0%}，第 2 個月 {listed[2]:.0%}",
+        note,
     )
 
 
@@ -273,6 +287,7 @@ def curve_features(games: pd.DataFrame) -> None:
 
 def run(games: pd.DataFrame, panel: pd.DataFrame) -> None:
     average_curve(panel)
+    average_curve(panel, channels=True)
     example_curves(games, panel)
     correlation(panel)
     popularity_scatter(panel)

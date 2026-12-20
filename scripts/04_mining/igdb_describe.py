@@ -10,7 +10,7 @@ from plot import (
     save_table,
     share_ticks,
 )
-from samples import fully_observed
+from samples import fully_observed, quartiles
 
 # 實際用來算統計的款數少於這個數，該類別不畫進那張圖；CSV 仍保留
 MIN_GAMES = 20
@@ -33,6 +33,14 @@ THEMES = {
     "science_fiction": "科幻", "stealth": "潛行", "survival": "生存",
     "thriller": "驚悚", "warfare": "戰爭",
 }  # fmt: skip
+MODES = {
+    "battle_royale": "大逃殺",
+    "co_operative": "合作",
+    "massively_multiplayer_online_mmo": "大型多人線上",
+    "multiplayer": "多人",
+    "single_player": "單人",
+    "split_screen": "分割畫面",
+}
 
 
 def category_table(games: pd.DataFrame, prefix: str, labels: dict) -> pd.DataFrame:
@@ -45,6 +53,7 @@ def category_table(games: pd.DataFrame, prefix: str, labels: dict) -> pd.DataFra
     for key, label in labels.items():
         members = games[games[f"{prefix}{key}"] == 1]
         share = members["release_share"].dropna()
+        channels = members["release_channels_share"].dropna()
         months = fully_observed(members)["twitch_months_in_top200"]
         rows.append(
             {
@@ -56,6 +65,11 @@ def category_table(games: pd.DataFrame, prefix: str, labels: dict) -> pd.DataFra
                 "release_share_p25": share.quantile(0.25),
                 "release_share_median": share.median(),
                 "release_share_p75": share.quantile(0.75),
+                "release_channels_games": len(channels),
+                **{
+                    f"release_channels_{stat}": value
+                    for stat, value in quartiles(channels).items()
+                },
                 "months_games": len(months),
                 "months_median": months.median(),
                 "months_mean": months.mean(),
@@ -71,39 +85,42 @@ def omitted(table: pd.DataFrame, column: str) -> str:
     return f"用來計算的款數少於 {MIN_GAMES} 不畫：{names}。一款遊戲可屬於多個類別。"
 
 
-def share_chart(table: pd.DataFrame, name: str, kind: str, overall: float) -> None:
-    rows = table[table["release_listed_games"] >= MIN_GAMES].sort_values(
-        "release_share_median"
-    )
+def share_chart(
+    table: pd.DataFrame, name: str, kind: str, overall: float, *, channels: bool = False
+) -> None:
+    metric = "release_channels" if channels else "release_share"
+    count = "release_channels_games" if channels else "release_listed_games"
+    label = "頻道占比" if channels else "觀眾占比"
+    rows = table[table[count] >= MIN_GAMES].sort_values(f"{metric}_median")
     figure, axis = plt.subplots(
         figsize=(8.4, 1.8 + 0.3 * len(rows)), layout="constrained"
     )
     y = range(len(rows))
-    axis.hlines(y, rows["release_share_p25"], rows["release_share_p75"], color=BLUE,
+    axis.hlines(y, rows[f"{metric}_p25"], rows[f"{metric}_p75"], color=BLUE,
                 alpha=0.3, linewidth=5, label="四分位範圍")  # fmt: skip
     axis.scatter(
-        rows["release_share_median"], y, color=BLUE, s=45, zorder=3, label="中位數"
+        rows[f"{metric}_median"], y, color=BLUE, s=45, zorder=3, label="中位數"
     )
     axis.axvline(overall, color=MUTED, linewidth=1, linestyle="--", label="全體中位數")
     axis.set_yticks(
         y,
         [
-            f"{r.label}（{r.release_listed_games}/{r.games}，{r.release_listed_ratio:.0%}）"
+            f"{r.label}（{getattr(r, count)}/{r.games}，{getattr(r, count) / r.games:.0%}）"
             for r in rows.itertuples()
         ],
     )
     axis.set_xscale("log")
     share_ticks(axis.xaxis, [0.0005, 0.001, 0.002, 0.005, 0.01])
-    axis.set_xlabel("發售當月觀眾占比（對數尺度）")
+    axis.set_xlabel(f"發售當月{label}（對數尺度）")
     axis.grid(axis="y", visible=False)
     figure.legend(loc="outside upper right", ncols=3, fontsize=9)
     top = rows.iloc[-1]
     save_figure(
         figure,
         name,
-        f"各{kind}發售當月熱度：{top['label']}的中位數最高",
+        f"各{kind}發售當月{label if channels else '熱度'}：{top['label']}的中位數最高",
         "括號是「發售當月在榜款數／總款數，在榜比例」，占比只用在榜的遊戲計算。"
-        + omitted(table, "release_listed_games"),
+        + omitted(table, count),
     )
 
 
@@ -176,11 +193,13 @@ def hype_chart(games: pd.DataFrame) -> None:
 
 
 def run(games: pd.DataFrame, panel: pd.DataFrame) -> None:
-    release = panel[panel["month_offset"] == 0].set_index("igdb_id")[
-        "Avg_viewers_share"
-    ]
-    games = games.assign(release_share=games["igdb_id"].map(release))
+    release = panel[panel["month_offset"] == 0].set_index("igdb_id")
+    games = games.assign(
+        release_share=games["igdb_id"].map(release["Avg_viewers_share"]),
+        release_channels_share=games["igdb_id"].map(release["Avg_channels_share"]),
+    )
     overall_share = games["release_share"].median()
+    overall_channels = games["release_channels_share"].median()
     overall_months = fully_observed(games)["twitch_months_in_top200"].median()
     for prefix, labels, stem, kind in (
         ("genre_", GENRES, "igdb_genre", "類型"),
@@ -189,5 +208,8 @@ def run(games: pd.DataFrame, panel: pd.DataFrame) -> None:
         table = category_table(games, prefix, labels)
         save_table(table, stem)
         share_chart(table, f"{stem}_share", kind, overall_share)
+        share_chart(
+            table, f"{stem}_channels_share", kind, overall_channels, channels=True
+        )
         months_chart(table, f"{stem}_months", kind, overall_months)
     hype_chart(games)

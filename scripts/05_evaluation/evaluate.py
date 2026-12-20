@@ -12,6 +12,7 @@ from pathlib import Path
 # 樣本、標籤、切分與圖表樣式沿用探勘階段的定義
 sys.path.insert(0, str(Path(__file__).parents[1] / "04_mining"))
 
+import early_performance
 import pandas as pd
 import plot
 from classify_data import ATTRIBUTE_PREFIXES, MAIN_THRESHOLD, label, sample, split
@@ -246,6 +247,9 @@ def main() -> None:
     plot.save_table(factors(top_rules()), "factors")
     plot.save_table(sensitivity(), "factor_sensitivity")
     plot.save_table(category_compare(), "category_compare")
+    early_performance.twitch_distributions(panel, labels)
+    early_performance.later_viewers(panel, labels)
+    early_performance.steam_reviews(panel, chosen, labels)
     print(f"輸出到 {plot.OUT}")
 
 

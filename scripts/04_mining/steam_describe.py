@@ -2,8 +2,9 @@
 
 import matplotlib.pyplot as plt
 import pandas as pd
+from igdb_describe import GENRES, MIN_GAMES, MODES, THEMES
 from plot import AQUA, BLUE, ORANGE, percent, save_figure, save_table
-from samples import fully_observed
+from samples import MIN_STEAM_REVIEWS, fully_observed, quartiles, read, review_approval
 
 SERIES = {
     "twitch": ("Twitch 觀眾占比", BLUE),
@@ -215,9 +216,44 @@ def retention(games: pd.DataFrame, panel: pd.DataFrame) -> None:
     )
 
 
+def player_preferences(games: pd.DataFrame, panel: pd.DataFrame) -> None:
+    games = games.set_index("igdb_id")
+    approval = review_approval(panel, games.index, range(12))
+    approval = approval["approval"].where(approval["reviews"] >= MIN_STEAM_REVIEWS)
+    steamcharts = read("steamcharts_clean").set_index("AppID")
+    first_months = steamcharts[["Month1_Avg", "Month2_Avg", "Month3_Avg"]].dropna()
+    players = games["steam_appid"].map(first_months.median(axis=1))
+    measures = {"review_approval": approval, "avg_players": players}
+    categories = [("all", "all", "全體", games.index)]
+    for kind, labels in (("genre", GENRES), ("theme", THEMES), ("mode", MODES)):
+        for key, name in labels.items():
+            ids = games.index[games[f"{kind}_{key}"] == 1]
+            categories.append((kind, key, name, ids))
+    rows = []
+    for metric, values in measures.items():
+        overall = values.median()
+        for kind, key, name, ids in categories:
+            group = values.reindex(ids).dropna()
+            rows.append(
+                {
+                    "metric": metric,
+                    "kind": kind,
+                    "category": key,
+                    "label": name,
+                    "aligned_games": len(ids),
+                    "games": len(group),
+                    "meets_min_games": int(len(group) >= MIN_GAMES),
+                    "overall_median": overall,
+                    **quartiles(group),
+                }
+            )
+    save_table(pd.DataFrame(rows), "steam_player_preferences")
+
+
 def run(games: pd.DataFrame, panel: pd.DataFrame) -> None:
     games = games[games["steam_aligned"] == 1]
     panel = panel[panel["igdb_id"].isin(games["igdb_id"])]
     average_curves(panel)
     peak_timing(games, panel)
     retention(games, panel)
+    player_preferences(games, panel)
