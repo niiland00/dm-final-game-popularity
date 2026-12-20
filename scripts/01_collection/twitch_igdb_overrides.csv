@@ -18,7 +18,7 @@ Atlas,2018-12,,113116,510825,Atlas,https://www.igdb.com/games/atlas,Helix 查到
 Guilty Gear: Strive,,,125764,517159,Guilty Gear: Strive,https://www.igdb.com/games/guilty-gear-strive,Helix 用這個名稱查不到分類,,,,,
 Demon's Souls,2020-11,,134606,988100999,Demon's Souls,https://www.igdb.com/games/demons-souls,2020 重製版；發售前的同名熱度屬於 2009 原版,,,,,
 Age of Empires II: Definitive Edition,,,55056,13389,Age of Empires II: Definitive Edition,https://www.igdb.com/games/age-of-empires-ii-definitive-edition,Helix 查到的分類編號和 IGDB 記的不同,,,,,
-Grounded,,,125624,516086,Grounded,https://www.igdb.com/games/grounded,Helix 查到的分類編號和 IGDB 記的不同,2020-07-28,https://www.igdb.com/games/grounded,,,
+Grounded,,,125624,516086,Grounded,https://www.igdb.com/games/grounded,Helix 查到的分類編號和 IGDB 記的不同,2020-07-28,https://www.igdb.com/games/grounded,,962130,2020-07-28
 Assassin's Creed: Odyssey,,,103054,506274,Assassin's Creed Odyssey,https://www.igdb.com/games/assassins-creed-odyssey,Helix 用這個名稱查不到分類,,,,,
 Star Wars Jedi: Fallen Order,,,74701,503446,Star Wars Jedi: Fallen Order,https://www.igdb.com/games/star-wars-jedi-fallen-order,Helix 用這個名稱查不到分類,,,,,
 Twitch Sings,,,117421,,Twitch Sings,https://www.igdb.com/games/twitch-sings,Helix 用這個名稱查不到分類；Helix 用名稱和 IGDB 編號都查不到分類，twitch_game_id 留空,,,,,
@@ -33,162 +33,186 @@ Mass Effect Legendary Edition,,,140839,1568081763,Mass Effect Legendary Edition,
 Evil Dead: The Game,,,141544,1022719138,Evil Dead: The Game,https://www.igdb.com/games/evil-dead-the-game--1,IGDB 這筆沒有分類編號,,,,,
 Overwatch 2,,,125174,515025,Overwatch,https://www.igdb.com/games/overwatch--1,和 2016 年的 Overwatch 共用 Twitch 分類,2022-10-04,https://www.igdb.com/games/overwatch--1,,,
 Fortnite,,,1905,33214,Fortnite,https://www.igdb.com/games/fortnite,只修正發售日,2017-07-25,https://www.igdb.com/games/fortnite,,,
-PUBG: BATTLEGROUNDS,,,27789,493057,PUBG: Battlegrounds,https://www.igdb.com/games/pubg-battlegrounds,只修正發售日,2017-03-23,https://www.igdb.com/games/pubg-battlegrounds,,,
+PUBG: BATTLEGROUNDS,,,27789,493057,PUBG: Battlegrounds,https://www.igdb.com/games/pubg-battlegrounds,只修正發售日,2017-03-23,https://www.igdb.com/games/pubg-battlegrounds,,578080,2017-03-23
 DayZ,,,2117,65632,DayZ,https://www.igdb.com/games/dayz,只修正發售日,2013-12-16,https://www.igdb.com/games/dayz,,,
 ARK: Survival Evolved,,,10239,489635,Ark: Survival Evolved,https://www.igdb.com/games/ark-survival-evolved,只修正發售日,2015-06-02,https://www.igdb.com/games/ark-survival-evolved,,,
-Eternal Return,,,135842,512864,Eternal Return,https://www.igdb.com/games/eternal-return--1,只修正發售日,2020-10-14,https://www.igdb.com/games/eternal-return--1,,,
-Baldur's Gate 3,,,119171,512923,Baldur's Gate III,https://www.igdb.com/games/baldurs-gate-iii,只修正發售日,2020-10-06,https://www.igdb.com/games/baldurs-gate-iii,,,
-Raft,,,27082,494925,Raft,https://www.igdb.com/games/raft,只修正發售日,2018-05-23,https://www.igdb.com/games/raft,,,
+Eternal Return,,,135842,512864,Eternal Return,https://www.igdb.com/games/eternal-return--1,只修正發售日,2020-10-14,https://www.igdb.com/games/eternal-return--1,,1049590,2020-10-14
+Baldur's Gate 3,,,119171,512923,Baldur's Gate III,https://www.igdb.com/games/baldurs-gate-iii,只修正發售日,2020-10-06,https://www.igdb.com/games/baldurs-gate-iii,,1086940,2020-10-06
+Raft,,,27082,494925,Raft,https://www.igdb.com/games/raft,只修正發售日,2018-05-23,https://www.igdb.com/games/raft,,648800,2018-05-23
 Darkest Dungeon,,,8965,458353,Darkest Dungeon,https://www.igdb.com/games/darkest-dungeon,只修正發售日,2015-02-03,https://www.igdb.com/games/darkest-dungeon,,,
-They Are Billions,,,36616,499132,They Are Billions,https://www.igdb.com/games/they-are-billions,只修正發售日,2017-12-13,https://www.igdb.com/games/they-are-billions,,,
+They Are Billions,,,36616,499132,They Are Billions,https://www.igdb.com/games/they-are-billions,只修正發售日,2017-12-13,https://www.igdb.com/games/they-are-billions,,644930,2017-12-12
 Subnautica,,,9254,460090,Subnautica,https://www.igdb.com/games/subnautica,只修正發售日,2014-12-16,https://www.igdb.com/games/subnautica,,,
-Hades,,,113112,510590,Hades,https://www.igdb.com/games/hades--1,只修正發售日,2018-12-07,https://www.igdb.com/games/hades--1,,,
-Vampire Survivors,,,186725,1833694612,Vampire Survivors,https://www.igdb.com/games/vampire-survivors,只修正發售日,2021-12-17,https://www.igdb.com/games/vampire-survivors,,,
+Hades,,,113112,510590,Hades,https://www.igdb.com/games/hades--1,只修正發售日,2018-12-07,https://www.igdb.com/games/hades--1,,1145360,2019-12-10
+Vampire Survivors,,,186725,1833694612,Vampire Survivors,https://www.igdb.com/games/vampire-survivors,只修正發售日,2021-12-17,https://www.igdb.com/games/vampire-survivors,,1794680,2021-12-17
 Rust,,,3277,263490,Rust,https://www.igdb.com/games/rust,只修正發售日,2013-12-11,https://en.wikipedia.org/wiki/Rust_(video_game),,,
 Z1: Battle Royale,,,18094,417892,Z1: Battle Royale,https://www.igdb.com/games/z1-battle-royale,只修正發售日,2015-01-15,https://en.wikipedia.org/wiki/Z1_Battle_Royale,,,
 RimWorld,,,9789,394568,RimWorld,https://www.igdb.com/games/rimworld,只修正發售日,2013-11-01,https://en.wikipedia.org/wiki/RimWorld,,,
-Slay the Spire,,,40477,496902,Slay the Spire,https://www.igdb.com/games/slay-the-spire,只修正發售日,2017-11-14,https://en.wikipedia.org/wiki/Slay_the_Spire,,,
-Hunt: Showdown,,,7291,500188,Hunt: Showdown 1896,https://www.igdb.com/games/hunt-showdown-1896,只修正發售日,2018-02-22,https://en.wikipedia.org/wiki/Hunt:_Showdown,,,
-Conan Exiles,,,16999,493551,Conan Exiles,https://www.igdb.com/games/conan-exiles,只修正發售日,2017-01-31,https://en.wikipedia.org/wiki/Conan_Exiles,,,
+Slay the Spire,,,40477,496902,Slay the Spire,https://www.igdb.com/games/slay-the-spire,只修正發售日,2017-11-14,https://en.wikipedia.org/wiki/Slay_the_Spire,,646570,2017-11-15
+Hunt: Showdown,,,7291,500188,Hunt: Showdown 1896,https://www.igdb.com/games/hunt-showdown-1896,只修正發售日,2018-02-22,https://en.wikipedia.org/wiki/Hunt:_Showdown,,594650,2018-02-22
+Conan Exiles,,,16999,493551,Conan Exiles,https://www.igdb.com/games/conan-exiles,只修正發售日,2017-01-31,https://en.wikipedia.org/wiki/Conan_Exiles,,440900,2017-01-31
 Don't Starve Together,,,17832,488634,Don't Starve Together,https://www.igdb.com/games/dont-starve-together,只修正發售日,2014-12-15,https://en.wikipedia.org/wiki/Don%27t_Starve,,,
 Minecraft,,,135400,27471,Minecraft,https://www.igdb.com/games/minecraft--1,,,,IGDB 這筆是 2016 年的移植版，原版 2011 年發售，不在研究範圍,,
 Counter-Strike,,,242408,32399,Counter-Strike 2,https://www.igdb.com/games/counter-strike-2,,,,延續舊作 CS:GO 的熱度，不算新遊戲,,
 Counter-Strike 2,,,242408,,Counter-Strike 2,https://www.igdb.com/games/counter-strike-2,,,,延續舊作 CS:GO 的熱度，不算新遊戲,,
-Grim Dawn,,,1907,26881,Grim Dawn,https://www.igdb.com/games/grim-dawn,搶先體驗日期,2013-11-05,https://en.wikipedia.org/wiki/Grim_Dawn,,,
-Starbound,,,3019,33945,Starbound,https://www.igdb.com/games/starbound,搶先體驗日期,2013-11-26,https://en.wikipedia.org/wiki/Starbound,,,
-Space Engineers,,,3239,391475,Space Engineers,https://www.igdb.com/games/space-engineers,搶先體驗日期,2013-10-23,https://en.wikipedia.org/wiki/Space_Engineers,,,
-Wreckfest,,,3772,370472,Wreckfest,https://www.igdb.com/games/wreckfest,搶先體驗日期,2014-01-15,https://www.igdb.com/games/wreckfest,,,
-Black Mesa,,,6739,68016,Black Mesa,https://www.igdb.com/games/black-mesa,搶先體驗日期,2015-05-05,https://www.igdb.com/games/black-mesa,,,
-Killing Floor 2,,,6748,460508,Killing Floor 2,https://www.igdb.com/games/killing-floor-2,搶先體驗日期,2015-04-21,https://www.igdb.com/games/killing-floor-2,,,
-Factorio,,,7046,130942,Factorio,https://www.igdb.com/games/factorio,搶先體驗日期,2016-02-25,https://www.igdb.com/games/factorio,,,
-RollerCoaster Tycoon World,,,7627,459864,RollerCoaster Tycoon World,https://www.igdb.com/games/rollercoaster-tycoon-world,搶先體驗日期,2016-03-30,https://en.wikipedia.org/wiki/RollerCoaster_Tycoon_World,,,
-Ghost of a Tale,,,7684,369141,Ghost of a Tale,https://www.igdb.com/games/ghost-of-a-tale,搶先體驗日期,2016-07-25,https://en.wikipedia.org/wiki/Ghost_of_a_Tale,,,
-The Long Dark,,,8347,418016,The Long Dark,https://www.igdb.com/games/the-long-dark,搶先體驗日期,2014-09-22,https://en.wikipedia.org/wiki/The_Long_Dark,,,
-We Happy Few,,,9182,489069,We Happy Few,https://www.igdb.com/games/we-happy-few,搶先體驗日期,2016-07-26,https://www.igdb.com/games/we-happy-few,,,
-Squad,,,9495,488479,Squad,https://www.igdb.com/games/squad,搶先體驗日期,2015-12-15,https://www.igdb.com/games/squad,,,
-SpeedRunners,,,9527,370345,SpeedRunners,https://www.igdb.com/games/speedrunners,搶先體驗日期,2013-08-27,https://en.wikipedia.org/wiki/SpeedRunners,,,
-LEGO Worlds,,,10910,489766,LEGO Worlds,https://www.igdb.com/games/lego-worlds,搶先體驗日期,2015-06-01,https://en.wikipedia.org/wiki/Lego_Worlds,,,
-Gang Beasts,,,11177,459527,Gang Beasts,https://www.igdb.com/games/gang-beasts,搶先體驗日期,2014-08-29,https://en.wikipedia.org/wiki/Gang_Beasts,,,
-The Solus Project,,,11221,490391,The Solus Project,https://www.igdb.com/games/the-solus-project,搶先體驗日期,2016-02-18,https://en.wikipedia.org/wiki/The_Solus_Project,,,
-Poly Bridge,,,11597,490402,Poly Bridge,https://www.igdb.com/games/poly-bridge,搶先體驗日期,2015-06-30,https://store.steampowered.com/app/367450,,,
-Divinity: Original Sin II,,,11800,490644,Divinity: Original Sin II,https://www.igdb.com/games/divinity-original-sin-ii,搶先體驗日期,2016-09-15,https://en.wikipedia.org/wiki/Divinity:_Original_Sin_II,,,
-Layers of Fear,,,12482,490537,Layers of Fear,https://www.igdb.com/games/layers-of-fear,搶先體驗日期,2015-08-27,https://store.steampowered.com/app/391720,,,
-Faeria,,,12523,491638,Faeria,https://www.igdb.com/games/faeria,搶先體驗日期,2016-03-01,https://en.wikipedia.org/wiki/Faeria,,,
-ASTRONEER,,,13205,491870,Astroneer,https://www.igdb.com/games/astroneer,搶先體驗日期,2016-12-16,https://www.igdb.com/games/astroneer,,,
-Everspace,,,14172,491751,Everspace,https://www.igdb.com/games/everspace,搶先體驗日期,2016-09-14,https://en.wikipedia.org/wiki/Everspace,,,
-Battle Brothers,,,14394,490771,Battle Brothers,https://www.igdb.com/games/battle-brothers,搶先體驗日期,2015-04-27,https://en.wikipedia.org/wiki/Battle_Brothers,,,
-Kona,,,14404,491788,Kona,https://www.igdb.com/games/kona,搶先體驗日期,2016-03-10,https://en.wikipedia.org/wiki/Kona_(video_game),,,
-Forced Showdown,,,14578,491193,Forced Showdown,https://www.igdb.com/games/forced-showdown,搶先體驗日期,2014-08-17,https://store.steampowered.com/app/265000,,,
-Hurtworld,,,15443,489472,Hurtworld,https://www.igdb.com/games/hurtworld,搶先體驗日期,2015-12-04,https://store.steampowered.com/app/393420,,,
-Slime Rancher,,,16287,491177,Slime Rancher,https://www.igdb.com/games/slime-rancher,搶先體驗日期,2016-01-14,https://www.igdb.com/games/slime-rancher,,,
-Naval Action,,,16969,488831,Naval Action,https://www.igdb.com/games/naval-action,搶先體驗日期,2016-01-21,https://store.steampowered.com/app/311310,,,
-Move or Die,,,17012,489045,Move or Die,https://www.igdb.com/games/move-or-die,搶先體驗日期,2015-01-16,https://store.steampowered.com/app/323850,,,
-Darkwood,,,17032,313146,Darkwood,https://www.igdb.com/games/darkwood,搶先體驗日期,2014-07-24,https://en.wikipedia.org/wiki/Darkwood,,,
-Crea,,,17105,271227,Crea,https://www.igdb.com/games/crea,搶先體驗日期,2014-05-29,https://store.steampowered.com/app/280520,,,
-The Culling,,,17252,491587,The Culling,https://www.igdb.com/games/the-culling,搶先體驗日期,2016-03-04,https://en.wikipedia.org/wiki/The_Culling_(video_game),,,
-Miscreated,,,17379,383341,Miscreated,https://www.igdb.com/games/miscreated,搶先體驗日期,2014-10-30,https://store.steampowered.com/app/299740,,,
-Battalion 1944,,,17446,491704,Battalion Legacy,https://www.igdb.com/games/battalion-legacy,搶先體驗日期,2018-02-01,https://store.steampowered.com/app/489940,,,
-Visage,,,18020,494082,Visage,https://www.igdb.com/games/visage,搶先體驗日期,2018-10-02,https://store.steampowered.com/app/594330,,,
-Wolcen: Lords of Mayhem,,,18148,491925,Wolcen: Lords of Mayhem,https://www.igdb.com/games/wolcen-lords-of-mayhem,搶先體驗日期,2016-03-24,https://store.steampowered.com/app/424370,,,
-Shoppe Keep,,,18338,490907,Shoppe Keep,https://www.igdb.com/games/shoppe-keep,搶先體驗日期,2015-08-20,https://store.steampowered.com/app/381120,,,
-Halcyon 6: Starbase Commander,,,18858,492099,Halcyon 6: Starbase Commander,https://www.igdb.com/games/halcyon-6-starbase-commander,搶先體驗日期,2016-04-21,https://store.steampowered.com/app/371200,,,
-Parkitect,,,18871,490719,Parkitect,https://www.igdb.com/games/parkitect,搶先體驗日期,2016-05-05,https://en.wikipedia.org/wiki/Parkitect,,,
-Northgard,,,18918,495856,Northgard,https://www.igdb.com/games/northgard,搶先體驗日期,2017-02-22,https://www.igdb.com/games/northgard,,,
-Quake Champions,,,19530,496253,Quake Champions,https://www.igdb.com/games/quake-champions,搶先體驗日期,2017-08-22,https://www.igdb.com/games/quake-champions,,,
-Oxygen Not Included,,,19542,493815,Oxygen Not Included,https://www.igdb.com/games/oxygen-not-included,搶先體驗日期,2017-05-18,https://www.igdb.com/games/oxygen-not-included,,,
-For The King,,,20331,494903,For the King,https://www.igdb.com/games/for-the-king,搶先體驗日期,2017-02-28,https://en.wikipedia.org/wiki/For_the_King,,,
-Totally Accurate Battle Simulator,,,21642,493069,Totally Accurate Battle Simulator,https://www.igdb.com/games/totally-accurate-battle-simulator,搶先體驗日期,2019-04-01,https://www.igdb.com/games/totally-accurate-battle-simulator,,,
-Book of Demons,,,22747,492568,Book of Demons,https://www.igdb.com/games/book-of-demons,搶先體驗日期,2016-07-28,https://en.wikipedia.org/wiki/Book_of_Demons,,,
-Battlerite,,,23193,493277,Battlerite,https://www.igdb.com/games/battlerite,搶先體驗日期,2016-09-20,https://en.wikipedia.org/wiki/Battlerite,,,
-Prominence Poker,,,23214,492287,Prominence Poker,https://www.igdb.com/games/prominence-poker,搶先體驗日期,2016-05-19,https://store.steampowered.com/app/384180,,,
+Grim Dawn,,,1907,26881,Grim Dawn,https://www.igdb.com/games/grim-dawn,搶先體驗日期,2013-11-05,https://en.wikipedia.org/wiki/Grim_Dawn,,219990,2013-11-05
+Starbound,,,3019,33945,Starbound,https://www.igdb.com/games/starbound,搶先體驗日期,2013-11-26,https://en.wikipedia.org/wiki/Starbound,,211820,2013-11-26
+Space Engineers,,,3239,391475,Space Engineers,https://www.igdb.com/games/space-engineers,搶先體驗日期,2013-10-23,https://en.wikipedia.org/wiki/Space_Engineers,,244850,2013-10-23
+Wreckfest,,,3772,370472,Wreckfest,https://www.igdb.com/games/wreckfest,搶先體驗日期,2014-01-15,https://www.igdb.com/games/wreckfest,,228380,2014-01-15
+Black Mesa,,,6739,68016,Black Mesa,https://www.igdb.com/games/black-mesa,搶先體驗日期,2015-05-05,https://www.igdb.com/games/black-mesa,,362890,2015-05-05
+Killing Floor 2,,,6748,460508,Killing Floor 2,https://www.igdb.com/games/killing-floor-2,搶先體驗日期,2015-04-21,https://www.igdb.com/games/killing-floor-2,,232090,2015-04-21
+Factorio,,,7046,130942,Factorio,https://www.igdb.com/games/factorio,搶先體驗日期,2016-02-25,https://www.igdb.com/games/factorio,,427520,2016-02-25
+RollerCoaster Tycoon World,,,7627,459864,RollerCoaster Tycoon World,https://www.igdb.com/games/rollercoaster-tycoon-world,搶先體驗日期,2016-03-30,https://en.wikipedia.org/wiki/RollerCoaster_Tycoon_World,,282560,2016-03-30
+Ghost of a Tale,,,7684,369141,Ghost of a Tale,https://www.igdb.com/games/ghost-of-a-tale,搶先體驗日期,2016-07-25,https://en.wikipedia.org/wiki/Ghost_of_a_Tale,,417290,2016-07-25
+The Long Dark,,,8347,418016,The Long Dark,https://www.igdb.com/games/the-long-dark,搶先體驗日期,2014-09-22,https://en.wikipedia.org/wiki/The_Long_Dark,,305620,2014-09-22
+We Happy Few,,,9182,489069,We Happy Few,https://www.igdb.com/games/we-happy-few,搶先體驗日期,2016-07-26,https://www.igdb.com/games/we-happy-few,,320240,2016-07-26
+Squad,,,9495,488479,Squad,https://www.igdb.com/games/squad,搶先體驗日期,2015-12-15,https://www.igdb.com/games/squad,,393380,2015-12-15
+SpeedRunners,,,9527,370345,SpeedRunners,https://www.igdb.com/games/speedrunners,搶先體驗日期,2013-08-27,https://en.wikipedia.org/wiki/SpeedRunners,,207140,2013-08-27
+Mount & Blade II: Bannerlord,,,9608,68351,Mount & Blade II: Bannerlord,https://www.igdb.com/games/mount-and-blade-ii-bannerlord,搶先體驗日期,,,,261550,2020-03-30
+LEGO Worlds,,,10910,489766,LEGO Worlds,https://www.igdb.com/games/lego-worlds,搶先體驗日期,2015-06-01,https://en.wikipedia.org/wiki/Lego_Worlds,,332310,2015-06-01
+Gang Beasts,,,11177,459527,Gang Beasts,https://www.igdb.com/games/gang-beasts,搶先體驗日期,2014-08-29,https://en.wikipedia.org/wiki/Gang_Beasts,,285900,2014-08-29
+The Solus Project,,,11221,490391,The Solus Project,https://www.igdb.com/games/the-solus-project,搶先體驗日期,2016-02-18,https://en.wikipedia.org/wiki/The_Solus_Project,,313630,2016-02-18
+Poly Bridge,,,11597,490402,Poly Bridge,https://www.igdb.com/games/poly-bridge,搶先體驗日期,2015-06-30,https://store.steampowered.com/app/367450,,367450,2015-06-30
+Divinity: Original Sin II,,,11800,490644,Divinity: Original Sin II,https://www.igdb.com/games/divinity-original-sin-ii,搶先體驗日期,2016-09-15,https://en.wikipedia.org/wiki/Divinity:_Original_Sin_II,,435150,2016-09-15
+Layers of Fear,,,12482,490537,Layers of Fear,https://www.igdb.com/games/layers-of-fear,搶先體驗日期,2015-08-27,https://store.steampowered.com/app/391720,,391720,2015-08-27
+Faeria,,,12523,491638,Faeria,https://www.igdb.com/games/faeria,搶先體驗日期,2016-03-01,https://en.wikipedia.org/wiki/Faeria,,397060,2016-03-01
+ASTRONEER,,,13205,491870,Astroneer,https://www.igdb.com/games/astroneer,搶先體驗日期,2016-12-16,https://www.igdb.com/games/astroneer,,361420,2016-12-16
+Everspace,,,14172,491751,Everspace,https://www.igdb.com/games/everspace,搶先體驗日期,2016-09-14,https://en.wikipedia.org/wiki/Everspace,,396750,2016-09-14
+Blackwake,,,14206,490426,Blackwake,https://www.igdb.com/games/blackwake,搶先體驗日期,,,,420290,2017-02-24
+Battle Brothers,,,14394,490771,Battle Brothers,https://www.igdb.com/games/battle-brothers,搶先體驗日期,2015-04-27,https://en.wikipedia.org/wiki/Battle_Brothers,,365360,2015-04-27
+Kona,,,14404,491788,Kona,https://www.igdb.com/games/kona,搶先體驗日期,2016-03-10,https://en.wikipedia.org/wiki/Kona_(video_game),,365160,2016-03-10
+Forced Showdown,,,14578,491193,Forced Showdown,https://www.igdb.com/games/forced-showdown,搶先體驗日期,2014-08-17,https://store.steampowered.com/app/265000,,265000,2014-08-17
+Hurtworld,,,15443,489472,Hurtworld,https://www.igdb.com/games/hurtworld,搶先體驗日期,2015-12-04,https://store.steampowered.com/app/393420,,393420,2015-12-04
+Slime Rancher,,,16287,491177,Slime Rancher,https://www.igdb.com/games/slime-rancher,搶先體驗日期,2016-01-14,https://www.igdb.com/games/slime-rancher,,433340,2016-01-14
+Naval Action,,,16969,488831,Naval Action,https://www.igdb.com/games/naval-action,搶先體驗日期,2016-01-21,https://store.steampowered.com/app/311310,,311310,2016-01-21
+Move or Die,,,17012,489045,Move or Die,https://www.igdb.com/games/move-or-die,搶先體驗日期,2015-01-16,https://store.steampowered.com/app/323850,,323850,2015-01-16
+Darkwood,,,17032,313146,Darkwood,https://www.igdb.com/games/darkwood,搶先體驗日期,2014-07-24,https://en.wikipedia.org/wiki/Darkwood,,274520,2014-07-24
+Crea,,,17105,271227,Crea,https://www.igdb.com/games/crea,搶先體驗日期,2014-05-29,https://store.steampowered.com/app/280520,,280520,2014-05-29
+The Culling,,,17252,491587,The Culling,https://www.igdb.com/games/the-culling,搶先體驗日期,2016-03-04,https://en.wikipedia.org/wiki/The_Culling_(video_game),,437220,2016-03-04
+Miscreated,,,17379,383341,Miscreated,https://www.igdb.com/games/miscreated,搶先體驗日期,2014-10-30,https://store.steampowered.com/app/299740,,299740,2014-10-30
+Battalion 1944,,,17446,491704,Battalion Legacy,https://www.igdb.com/games/battalion-legacy,搶先體驗日期,2018-02-01,https://store.steampowered.com/app/489940,,489940,2018-02-01
+Visage,,,18020,494082,Visage,https://www.igdb.com/games/visage,搶先體驗日期,2018-10-02,https://store.steampowered.com/app/594330,,594330,2018-10-02
+Wolcen: Lords of Mayhem,,,18148,491925,Wolcen: Lords of Mayhem,https://www.igdb.com/games/wolcen-lords-of-mayhem,搶先體驗日期,2016-03-24,https://store.steampowered.com/app/424370,,424370,2016-03-24
+Shoppe Keep,,,18338,490907,Shoppe Keep,https://www.igdb.com/games/shoppe-keep,搶先體驗日期,2015-08-20,https://store.steampowered.com/app/381120,,381120,2015-08-20
+Halcyon 6: Starbase Commander,,,18858,492099,Halcyon 6: Starbase Commander,https://www.igdb.com/games/halcyon-6-starbase-commander,搶先體驗日期,2016-04-21,https://store.steampowered.com/app/371200,,371200,2016-04-21
+Parkitect,,,18871,490719,Parkitect,https://www.igdb.com/games/parkitect,搶先體驗日期,2016-05-05,https://en.wikipedia.org/wiki/Parkitect,,453090,2016-05-05
+Northgard,,,18918,495856,Northgard,https://www.igdb.com/games/northgard,搶先體驗日期,2017-02-22,https://www.igdb.com/games/northgard,,466560,2017-02-22
+Savage: Resurrection,,,19277,492798,Savage: Resurrection,https://www.igdb.com/games/savage-resurrection,搶先體驗日期,,,,366440,2016-05-21
+Youtubers Life,,,19331,492795,Youtubers Life,https://www.igdb.com/games/youtubers-life,搶先體驗日期,,,,428690,2016-05-18
+Quake Champions,,,19530,496253,Quake Champions,https://www.igdb.com/games/quake-champions,搶先體驗日期,2017-08-22,https://www.igdb.com/games/quake-champions,,611500,2017-08-22
+Oxygen Not Included,,,19542,493815,Oxygen Not Included,https://www.igdb.com/games/oxygen-not-included,搶先體驗日期,2017-05-18,https://www.igdb.com/games/oxygen-not-included,,457140,2017-05-18
+For The King,,,20331,494903,For the King,https://www.igdb.com/games/for-the-king,搶先體驗日期,2017-02-28,https://en.wikipedia.org/wiki/For_the_King,,527230,2017-02-28
+Totally Accurate Battle Simulator,,,21642,493069,Totally Accurate Battle Simulator,https://www.igdb.com/games/totally-accurate-battle-simulator,搶先體驗日期,2019-04-01,https://www.igdb.com/games/totally-accurate-battle-simulator,,508440,2019-04-01
+Book of Demons,,,22747,492568,Book of Demons,https://www.igdb.com/games/book-of-demons,搶先體驗日期,2016-07-28,https://en.wikipedia.org/wiki/Book_of_Demons,,449960,2016-07-28
+Battlerite,,,23193,493277,Battlerite,https://www.igdb.com/games/battlerite,搶先體驗日期,2016-09-20,https://en.wikipedia.org/wiki/Battlerite,,504370,2016-09-20
+Prominence Poker,,,23214,492287,Prominence Poker,https://www.igdb.com/games/prominence-poker,搶先體驗日期,2016-05-19,https://store.steampowered.com/app/384180,,384180,2016-05-19
 Osiris: New Dawn,,,23732,493525,Osiris: New Dawn,https://www.igdb.com/games/osiris-new-dawn,搶先體驗日期,2016-09-28,https://www.igdb.com/games/osiris-new-dawn,,,
-Sunless Skies,,,24427,498709,Sunless Skies,https://www.igdb.com/games/sunless-skies,搶先體驗日期,2017-08-30,https://en.wikipedia.org/wiki/Sunless_Skies,,,
-The Political Machine 2016,,,24713,491402,The Political Machine 2016,https://www.igdb.com/games/the-political-machine-2016,搶先體驗日期,2015-11-18,https://en.wikipedia.org/wiki/The_Political_Machine_2016,,,
-Golf With Your Friends,,,24985,491381,Golf With Your Friends,https://www.igdb.com/games/golf-with-your-friends,搶先體驗日期,2016-01-29,https://www.igdb.com/games/golf-with-your-friends,,,
-Dead Cells,,,26855,495961,Dead Cells,https://www.igdb.com/games/dead-cells,搶先體驗日期,2017-05-10,https://www.igdb.com/games/dead-cells,,,
-Bless Online,,,26899,1678948531,Bless Global,https://www.igdb.com/games/bless-global--1,搶先體驗日期,2018-05-29,https://store.steampowered.com/app/681660,,,
-Foxhole,,,27091,493388,Foxhole,https://www.igdb.com/games/foxhole,搶先體驗日期,2017-07-27,https://www.igdb.com/games/foxhole,,,
-Deep Rock Galactic,,,27134,494839,Deep Rock Galactic,https://www.igdb.com/games/deep-rock-galactic,搶先體驗日期,2018-02-28,https://www.igdb.com/games/deep-rock-galactic,,,
-Minion Masters,,,27150,494327,Minion Masters,https://www.igdb.com/games/minion-masters,搶先體驗日期,2016-12-02,https://en.wikipedia.org/wiki/BetaDwarf,,,
-Earthfall,,,27186,493599,Earthfall,https://www.igdb.com/games/earthfall,搶先體驗日期,2017-04-26,https://store.steampowered.com/app/415590,,,
-Barotrauma,,,27344,496735,Barotrauma,https://www.igdb.com/games/barotrauma,搶先體驗日期,2019-06-05,https://www.igdb.com/games/barotrauma,,,
-Darwin Project,,,27741,497416,Darwin Project,https://www.igdb.com/games/darwin-project,搶先體驗日期,2018-03-09,https://www.igdb.com/games/darwin-project,,,
+ARK: Survival Of The Fittest,,,24412,491873,Ark: Survival of the Fittest,https://www.igdb.com/games/ark-survival-of-the-fittest,搶先體驗日期,,,,407530,2016-03-16
+Sunless Skies,,,24427,498709,Sunless Skies,https://www.igdb.com/games/sunless-skies,搶先體驗日期,2017-08-30,https://en.wikipedia.org/wiki/Sunless_Skies,,596970,2017-08-30
+The Political Machine 2016,,,24713,491402,The Political Machine 2016,https://www.igdb.com/games/the-political-machine-2016,搶先體驗日期,2015-11-18,https://en.wikipedia.org/wiki/The_Political_Machine_2016,,404620,2015-11-18
+Golf With Your Friends,,,24985,491381,Golf With Your Friends,https://www.igdb.com/games/golf-with-your-friends,搶先體驗日期,2016-01-29,https://www.igdb.com/games/golf-with-your-friends,,431240,2016-01-30
+Dead Cells,,,26855,495961,Dead Cells,https://www.igdb.com/games/dead-cells,搶先體驗日期,2017-05-10,https://www.igdb.com/games/dead-cells,,588650,2017-05-10
+Bless Online,,,26899,1678948531,Bless Global,https://www.igdb.com/games/bless-global--1,搶先體驗日期,2018-05-29,https://store.steampowered.com/app/681660,,681660,2018-05-29
+Foxhole,,,27091,493388,Foxhole,https://www.igdb.com/games/foxhole,搶先體驗日期,2017-07-27,https://www.igdb.com/games/foxhole,,505460,2017-07-27
+Deep Rock Galactic,,,27134,494839,Deep Rock Galactic,https://www.igdb.com/games/deep-rock-galactic,搶先體驗日期,2018-02-28,https://www.igdb.com/games/deep-rock-galactic,,548430,2018-02-28
+Minion Masters,,,27150,494327,Minion Masters,https://www.igdb.com/games/minion-masters,搶先體驗日期,2016-12-02,https://en.wikipedia.org/wiki/BetaDwarf,,489520,2016-12-02
+Earthfall,,,27186,493599,Earthfall,https://www.igdb.com/games/earthfall,搶先體驗日期,2017-04-26,https://store.steampowered.com/app/415590,,415590,2017-04-26
+Barotrauma,,,27344,496735,Barotrauma,https://www.igdb.com/games/barotrauma,搶先體驗日期,2019-06-05,https://www.igdb.com/games/barotrauma,,602960,2019-06-05
+Darwin Project,,,27741,497416,Darwin Project,https://www.igdb.com/games/darwin-project,搶先體驗日期,2018-03-09,https://www.igdb.com/games/darwin-project,,544920,2018-03-09
 Rend,,,27770,496704,Rend,https://www.igdb.com/games/rend,搶先體驗日期,2018-07-28,https://store.steampowered.com/app/547860,,,
-PC Building Simulator,,,27792,496259,PC Building Simulator,https://www.igdb.com/games/pc-building-simulator,搶先體驗日期,2018-03-27,https://en.wikipedia.org/wiki/PC_Building_Simulator,,,
-Holdfast: Nations At War,,,28164,498983,Holdfast: Nations At War,https://www.igdb.com/games/holdfast-nations-at-war,搶先體驗日期,2017-09-21,https://www.igdb.com/games/holdfast-nations-at-war,,,
-Ready or Not,,,28489,511701,Ready or Not,https://www.igdb.com/games/ready-or-not,搶先體驗日期,2021-12-17,https://www.igdb.com/games/ready-or-not,,,
-Risk of Rain 2,,,28512,509110,Risk of Rain 2,https://www.igdb.com/games/risk-of-rain-2,搶先體驗日期,2019-03-28,https://www.igdb.com/games/risk-of-rain-2,,,
-Remothered: Tormented Fathers,,,28548,459508,Remothered: Tormented Fathers,https://www.igdb.com/games/remothered-tormented-fathers,搶先體驗日期,2017-10-31,https://store.steampowered.com/app/633360,,,
-Golf It!,,,30099,495764,Golf It!,https://www.igdb.com/games/golf-it,搶先體驗日期,2017-02-17,https://www.igdb.com/games/golf-it,,,
-Kenshi,,,30225,34025,Kenshi,https://www.igdb.com/games/kenshi,搶先體驗日期,2013-03-21,https://en.wikipedia.org/wiki/Kenshi_(video_game),,,
-Witch It,,,30408,494792,Witch It,https://www.igdb.com/games/witch-it,搶先體驗日期,2017-05-31,https://www.igdb.com/games/witch-it,,,
-Abandon Ship,,,30647,500941,Abandon Ship,https://www.igdb.com/games/abandon-ship,搶先體驗日期,2018-02-21,https://store.steampowered.com/app/551860,,,
-Legion TD 2,,,32680,493489,Legion TD 2,https://www.igdb.com/games/legion-td-2,搶先體驗日期,2017-11-20,https://www.igdb.com/games/legion-td-2,,,
-Judgment: Apocalypse Survival Simulation,,,33153,492210,Judgment: Apocalypse Survival Simulation,https://www.igdb.com/games/judgment-apocalypse-survival-simulation,搶先體驗日期,2016-04-11,https://en.wikipedia.org/wiki/Judgment:_Apocalypse_Survival_Simulation,,,
-Die Young,,,33758,496381,Die Young,https://www.igdb.com/games/die-young,搶先體驗日期,2017-06-05,https://store.steampowered.com/app/433170,,,
-CrossCode,,,35282,491243,CrossCode,https://www.igdb.com/games/crosscode,搶先體驗日期,2015-05-15,https://www.igdb.com/games/crosscode,,,
-GTFO,,,36646,500627,GTFO,https://www.igdb.com/games/gtfo,搶先體驗日期,2019-12-09,https://www.igdb.com/games/gtfo,,,
-Griftlands,,,37057,497433,Griftlands,https://www.igdb.com/games/griftlands,搶先體驗日期,2019-07-11,https://en.wikipedia.org/wiki/Griftlands,,,
-My Time at Portia,,,43165,497883,My Time at Portia,https://www.igdb.com/games/my-time-at-portia,搶先體驗日期,2018-01-23,https://en.wikipedia.org/wiki/My_Time_at_Portia,,,
-Citadel: Forged With Fire,,,47823,497876,Citadel: Forged With Fire,https://www.igdb.com/games/citadel-forged-with-fire,搶先體驗日期,2017-07-26,https://store.steampowered.com/app/487120,,,
-Next Day: Survival,,,51495,495180,Next Day: Survival,https://www.igdb.com/games/next-day-survival,搶先體驗日期,2017-07-20,https://store.steampowered.com/app/519190,,,
-Desolate,,,51578,502502,Desolate,https://www.igdb.com/games/desolate,搶先體驗日期,2018-02-08,https://store.steampowered.com/app/671510,,,
-Noita,,,52006,505705,Noita,https://www.igdb.com/games/noita,搶先體驗日期,2019-09-24,https://en.wikipedia.org/wiki/Noita_(video_game),,,
-Descenders,,,52200,499461,Descenders,https://www.igdb.com/games/descenders,搶先體驗日期,2018-02-09,https://en.wikipedia.org/wiki/Descenders,,,
-Russian Fishing 4,,,56012,497304,Russian Fishing 4,https://www.igdb.com/games/russian-fishing-4,搶先體驗日期,2018-06-15,https://www.igdb.com/games/russian-fishing-4,,,
-Maelstrom,,,71446,3568,Maelstrom,https://www.igdb.com/games/maelstrom--1,搶先體驗日期,2018-04-11,https://store.steampowered.com/app/764050,,,
+PC Building Simulator,,,27792,496259,PC Building Simulator,https://www.igdb.com/games/pc-building-simulator,搶先體驗日期,2018-03-27,https://en.wikipedia.org/wiki/PC_Building_Simulator,,621060,2018-03-27
+Holdfast: Nations At War,,,28164,498983,Holdfast: Nations At War,https://www.igdb.com/games/holdfast-nations-at-war,搶先體驗日期,2017-09-21,https://www.igdb.com/games/holdfast-nations-at-war,,589290,2017-09-21
+Ready or Not,,,28489,511701,Ready or Not,https://www.igdb.com/games/ready-or-not,搶先體驗日期,2021-12-17,https://www.igdb.com/games/ready-or-not,,1144200,2021-12-17
+Risk of Rain 2,,,28512,509110,Risk of Rain 2,https://www.igdb.com/games/risk-of-rain-2,搶先體驗日期,2019-03-28,https://www.igdb.com/games/risk-of-rain-2,,632360,2019-03-28
+Remothered: Tormented Fathers,,,28548,459508,Remothered: Tormented Fathers,https://www.igdb.com/games/remothered-tormented-fathers,搶先體驗日期,2017-10-31,https://store.steampowered.com/app/633360,,633360,2017-10-31
+Kindergarten,,,29526,23549,Kindergarten,https://www.igdb.com/games/kindergarten,搶先體驗日期,,,,589590,2017-04-08
+Golf It!,,,30099,495764,Golf It!,https://www.igdb.com/games/golf-it,搶先體驗日期,2017-02-17,https://www.igdb.com/games/golf-it,,571740,2017-02-17
+Kenshi,,,30225,34025,Kenshi,https://www.igdb.com/games/kenshi,搶先體驗日期,2013-03-21,https://en.wikipedia.org/wiki/Kenshi_(video_game),,233860,2013-03-21
+Witch It,,,30408,494792,Witch It,https://www.igdb.com/games/witch-it,搶先體驗日期,2017-05-31,https://www.igdb.com/games/witch-it,,559650,2017-05-31
+Abandon Ship,,,30647,500941,Abandon Ship,https://www.igdb.com/games/abandon-ship,搶先體驗日期,2018-02-21,https://store.steampowered.com/app/551860,,551860,2018-02-21
+Hell Let Loose,,,32365,497440,Hell Let Loose,https://www.igdb.com/games/hell-let-loose,搶先體驗日期,,,,686810,2019-06-06
+Legion TD 2,,,32680,493489,Legion TD 2,https://www.igdb.com/games/legion-td-2,搶先體驗日期,2017-11-20,https://www.igdb.com/games/legion-td-2,,469600,2017-11-20
+Judgment: Apocalypse Survival Simulation,,,33153,492210,Judgment: Apocalypse Survival Simulation,https://www.igdb.com/games/judgment-apocalypse-survival-simulation,搶先體驗日期,2016-04-11,https://en.wikipedia.org/wiki/Judgment:_Apocalypse_Survival_Simulation,,455980,2016-04-11
+Die Young,,,33758,496381,Die Young,https://www.igdb.com/games/die-young,搶先體驗日期,2017-06-05,https://store.steampowered.com/app/433170,,433170,2017-06-05
+CrossCode,,,35282,491243,CrossCode,https://www.igdb.com/games/crosscode,搶先體驗日期,2015-05-15,https://www.igdb.com/games/crosscode,,368340,2015-05-15
+Ylands,,,36297,494166,Ylands,https://www.igdb.com/games/ylands,搶先體驗日期,,,,298610,2017-12-06
+Bio Inc. Redemption,,,36627,497530,Bio Inc. Redemption,https://www.igdb.com/games/bio-inc-redemption,搶先體驗日期,,,,612470,2017-05-18
+GTFO,,,36646,500627,GTFO,https://www.igdb.com/games/gtfo,搶先體驗日期,2019-12-09,https://www.igdb.com/games/gtfo,,493520,2019-12-09
+Griftlands,,,37057,497433,Griftlands,https://www.igdb.com/games/griftlands,搶先體驗日期,2019-07-11,https://en.wikipedia.org/wiki/Griftlands,,601840,2020-06-14
+My Time at Portia,,,43165,497883,My Time at Portia,https://www.igdb.com/games/my-time-at-portia,搶先體驗日期,2018-01-23,https://en.wikipedia.org/wiki/My_Time_at_Portia,,666140,2018-01-23
+Citadel: Forged With Fire,,,47823,497876,Citadel: Forged With Fire,https://www.igdb.com/games/citadel-forged-with-fire,搶先體驗日期,2017-07-26,https://store.steampowered.com/app/487120,,487120,2017-07-26
+Next Day: Survival,,,51495,495180,Next Day: Survival,https://www.igdb.com/games/next-day-survival,搶先體驗日期,2017-07-20,https://store.steampowered.com/app/519190,,519190,2017-07-20
+Desolate,,,51578,502502,Desolate,https://www.igdb.com/games/desolate,搶先體驗日期,2018-02-08,https://store.steampowered.com/app/671510,,671510,2018-02-08
+Noita,,,52006,505705,Noita,https://www.igdb.com/games/noita,搶先體驗日期,2019-09-24,https://en.wikipedia.org/wiki/Noita_(video_game),,881100,2019-09-24
+Hobo: Tough Life,,,52028,498093,Hobo: Tough Life,https://www.igdb.com/games/hobo-tough-life,搶先體驗日期,,,,632300,2017-07-25
+Descenders,,,52200,499461,Descenders,https://www.igdb.com/games/descenders,搶先體驗日期,2018-02-09,https://en.wikipedia.org/wiki/Descenders,,681280,2018-02-09
+Russian Fishing 4,,,56012,497304,Russian Fishing 4,https://www.igdb.com/games/russian-fishing-4,搶先體驗日期,2018-06-15,https://www.igdb.com/games/russian-fishing-4,,766570,2018-06-15
+PixArk,,,56347,496326,PixArk,https://www.igdb.com/games/pixark,搶先體驗日期,,,,593600,2018-03-27
+Shoppe Keep 2,,,68842,505830,Shoppe Keep 2,https://www.igdb.com/games/shoppe-keep-2,搶先體驗日期,,,,684580,2018-05-03
+Maelstrom,,,71446,3568,Maelstrom,https://www.igdb.com/games/maelstrom--1,搶先體驗日期,2018-04-11,https://store.steampowered.com/app/764050,,764050,2018-04-11
 Hide Or Die,,,74910,501417,Hide or Die,https://www.igdb.com/games/hide-or-die,搶先體驗日期,2019-08-01,https://www.igdb.com/games/hide-or-die,,,
-Farmer's Dynasty,,,75102,500965,Farmer's Dynasty,https://www.igdb.com/games/farmers-dynasty,搶先體驗日期,2017-12-14,https://store.steampowered.com/app/678900,,,
+Farmer's Dynasty,,,75102,500965,Farmer's Dynasty,https://www.igdb.com/games/farmers-dynasty,搶先體驗日期,2017-12-14,https://store.steampowered.com/app/678900,,678900,2017-12-14
 CardLife,,,77558,500076,CardLife,https://www.igdb.com/games/cardlife,搶先體驗日期,2018-10-09,https://store.steampowered.com/app/920690,,,
+Beat Saber,,,83731,503116,Beat Saber,https://www.igdb.com/games/beat-saber,搶先體驗日期,,,,620980,2018-05-01
 Fear the Wolves,,,86478,503928,Fear the Wolves,https://www.igdb.com/games/fear-the-wolves,搶先體驗日期,2018-08-28,https://store.steampowered.com/app/819500,,,
-Farm Together,,,86737,504126,Farm Together,https://www.igdb.com/games/farm-together,搶先體驗日期,2018-02-22,https://store.steampowered.com/app/673950,,,
-Breathedge,,,89326,509256,Breathedge,https://www.igdb.com/games/breathedge,搶先體驗日期,2018-09-13,https://en.wikipedia.org/wiki/Breathedge,,,
-Supraland,,,89354,504059,Supraland,https://www.igdb.com/games/supraland,搶先體驗日期,2018-03-09,https://en.wikipedia.org/wiki/Supraland,,,
-Assetto Corsa Competizione,,,89444,1789308250,Assetto Corsa Competizione,https://www.igdb.com/games/assetto-corsa-competizione,搶先體驗日期,2018-09-12,https://en.wikipedia.org/wiki/Assetto_Corsa_Competizione,,,
-Iratus: Lord of the Dead,,,93694,505799,Iratus: Lord of the Dead,https://www.igdb.com/games/iratus-lord-of-the-dead,搶先體驗日期,2019-07-24,https://en.wikipedia.org/wiki/Iratus:_Lord_of_the_Dead,,,
-Temtem,,,100357,510336,Temtem,https://www.igdb.com/games/temtem,搶先體驗日期,2020-01-21,https://www.igdb.com/games/temtem,,,
-Green Hell,,,101461,506078,Green Hell,https://www.igdb.com/games/green-hell,搶先體驗日期,2018-08-29,https://www.igdb.com/games/green-hell,,,
-World War 3,,,102868,505956,World War 3,https://www.igdb.com/games/world-war-3,搶先體驗日期,2018-10-19,https://www.igdb.com/games/world-war-3,,,
-XERA: Survival,,,103538,494531,Xera: Survival,https://www.igdb.com/games/xera-survival,搶先體驗日期,2019-05-24,https://www.igdb.com/games/xera-survival,,,
-Metro Sim Hustle,,,105601,513060,Metro Sim Hustle,https://www.igdb.com/games/metro-sim-hustle,搶先體驗日期,2019-05-31,https://store.steampowered.com/app/882250,,,
-The Swordsmen X,,,106137,508941,The Swordsmen X,https://www.igdb.com/games/the-swordsmen-x,搶先體驗日期,2018-07-27,https://store.steampowered.com/app/840140,,,
-UnderMine,,,107198,502030,UnderMine,https://www.igdb.com/games/undermine--1,搶先體驗日期,2019-08-20,https://en.wikipedia.org/wiki/UnderMine,,,
-Subnautica: Below Zero,,,107315,511212,Subnautica: Below Zero,https://www.igdb.com/games/subnautica-below-zero,搶先體驗日期,2019-01-30,https://www.igdb.com/games/subnautica-below-zero,,,
-HALF DEAD 2,,,110817,511433,Half Dead 2,https://www.igdb.com/games/half-dead-2,搶先體驗日期,2019-03-01,https://store.steampowered.com/app/914260,,,
-Project Winter,,,111033,509893,Project Winter,https://www.igdb.com/games/project-winter,搶先體驗日期,2019-02-07,https://store.steampowered.com/app/774861,,,
-Pagan Online,,,111835,512221,Pagan: Absent Gods,https://www.igdb.com/games/pagan-absent-gods,搶先體驗日期,2019-04-18,https://store.steampowered.com/app/992640,,,
+Farm Together,,,86737,504126,Farm Together,https://www.igdb.com/games/farm-together,搶先體驗日期,2018-02-22,https://store.steampowered.com/app/673950,,673950,2018-02-22
+Breathedge,,,89326,509256,Breathedge,https://www.igdb.com/games/breathedge,搶先體驗日期,2018-09-13,https://en.wikipedia.org/wiki/Breathedge,,738520,2018-09-13
+Supraland,,,89354,504059,Supraland,https://www.igdb.com/games/supraland,搶先體驗日期,2018-03-09,https://en.wikipedia.org/wiki/Supraland,,813630,2018-03-09
+Assetto Corsa Competizione,,,89444,1789308250,Assetto Corsa Competizione,https://www.igdb.com/games/assetto-corsa-competizione,搶先體驗日期,2018-09-12,https://en.wikipedia.org/wiki/Assetto_Corsa_Competizione,,805550,2018-09-12
+Iratus: Lord of the Dead,,,93694,505799,Iratus: Lord of the Dead,https://www.igdb.com/games/iratus-lord-of-the-dead,搶先體驗日期,2019-07-24,https://en.wikipedia.org/wiki/Iratus:_Lord_of_the_Dead,,807120,2019-07-24
+Temtem,,,100357,510336,Temtem,https://www.igdb.com/games/temtem,搶先體驗日期,2020-01-21,https://www.igdb.com/games/temtem,,745920,2020-01-21
+Green Hell,,,101461,506078,Green Hell,https://www.igdb.com/games/green-hell,搶先體驗日期,2018-08-29,https://www.igdb.com/games/green-hell,,815370,2018-08-29
+World War 3,,,102868,505956,World War 3,https://www.igdb.com/games/world-war-3,搶先體驗日期,2018-10-19,https://www.igdb.com/games/world-war-3,,674020,2018-10-19
+XERA: Survival,,,103538,494531,Xera: Survival,https://www.igdb.com/games/xera-survival,搶先體驗日期,2019-05-24,https://www.igdb.com/games/xera-survival,,625340,2019-05-24
+Metro Sim Hustle,,,105601,513060,Metro Sim Hustle,https://www.igdb.com/games/metro-sim-hustle,搶先體驗日期,2019-05-31,https://store.steampowered.com/app/882250,,882250,2019-05-31
+The Swordsmen X,,,106137,508941,The Swordsmen X,https://www.igdb.com/games/the-swordsmen-x,搶先體驗日期,2018-07-27,https://store.steampowered.com/app/840140,,840140,2018-07-27
+Torchlight III,,,106987,509044,Torchlight III,https://www.igdb.com/games/torchlight-iii,搶先體驗日期,,,,1030210,2020-06-13
+Battlerite Royale,,,107022,509146,Battlerite Royale,https://www.igdb.com/games/battlerite-royale,搶先體驗日期,,,,879160,2018-09-26
+UnderMine,,,107198,502030,UnderMine,https://www.igdb.com/games/undermine--1,搶先體驗日期,2019-08-20,https://en.wikipedia.org/wiki/UnderMine,,656350,2019-08-20
+Subnautica: Below Zero,,,107315,511212,Subnautica: Below Zero,https://www.igdb.com/games/subnautica-below-zero,搶先體驗日期,2019-01-30,https://www.igdb.com/games/subnautica-below-zero,,848450,2019-01-30
+HALF DEAD 2,,,110817,511433,Half Dead 2,https://www.igdb.com/games/half-dead-2,搶先體驗日期,2019-03-01,https://store.steampowered.com/app/914260,,914260,2019-03-01
+Project Winter,,,111033,509893,Project Winter,https://www.igdb.com/games/project-winter,搶先體驗日期,2019-02-07,https://store.steampowered.com/app/774861,,774861,2019-02-07
+Pagan Online,,,111835,512221,Pagan: Absent Gods,https://www.igdb.com/games/pagan-absent-gods,搶先體驗日期,2019-04-18,https://store.steampowered.com/app/992640,,992640,2019-04-18
 Last Oasis,,,114422,512969,Last Oasis,https://www.igdb.com/games/last-oasis,搶先體驗日期,2020-03-26,https://www.igdb.com/games/last-oasis,,,
-Blazing Sails,,,114776,514179,Blazing Sails,https://www.igdb.com/games/blazing-sails,搶先體驗日期,2020-09-09,https://www.igdb.com/games/blazing-sails,,,
-Chernobylite,,,115054,513597,Chernobylite,https://www.igdb.com/games/chernobylite,搶先體驗日期,2019-10-16,https://en.wikipedia.org/wiki/Chernobylite_(video_game),,,
+Blazing Sails,,,114776,514179,Blazing Sails,https://www.igdb.com/games/blazing-sails,搶先體驗日期,2020-09-09,https://www.igdb.com/games/blazing-sails,,1158940,2020-09-09
+Chernobylite,,,115054,513597,Chernobylite,https://www.igdb.com/games/chernobylite,搶先體驗日期,2019-10-16,https://en.wikipedia.org/wiki/Chernobylite_(video_game),,1016800,2019-10-16
+Unrailed!,,,115201,512058,Unrailed!,https://www.igdb.com/games/unrailed,搶先體驗日期,,,,1016920,2019-09-09
 Darkest Dungeon II,,,115425,511471,Darkest Dungeon II,https://www.igdb.com/games/darkest-dungeon-ii,搶先體驗日期,2021-10-26,https://www.igdb.com/games/darkest-dungeon-ii,,,
-Reventure,,,118922,512565,Reventure,https://www.igdb.com/games/reventure,搶先體驗日期,2018-10-23,https://en.wikipedia.org/wiki/Reventure,,,
-Ranch Simulator,,,121087,1366210635,Ranch Simulator,https://www.igdb.com/games/ranch-simulator,搶先體驗日期,2021-03-04,https://www.igdb.com/games/ranch-simulator,,,
-The Last Spell,,,121501,513769,The Last Spell,https://www.igdb.com/games/the-last-spell,搶先體驗日期,2021-06-03,https://www.igdb.com/games/the-last-spell,,,
-Medieval Dynasty,,,121998,519492,Medieval Dynasty,https://www.igdb.com/games/medieval-dynasty,搶先體驗日期,2020-09-17,https://www.igdb.com/games/medieval-dynasty,,,
-Teardown,,,122666,514795,Teardown,https://www.igdb.com/games/teardown,搶先體驗日期,2020-10-29,https://www.igdb.com/games/teardown,,,
-Curse of the Dead Gods,,,125373,515072,Curse of the Dead Gods,https://www.igdb.com/games/curse-of-the-dead-gods,搶先體驗日期,2020-03-03,https://www.igdb.com/games/curse-of-the-dead-gods,,,
-Mortal Online 2,,,127546,517282,Mortal Online 2,https://www.igdb.com/games/mortal-online-2,搶先體驗日期,2021-11-23,https://www.igdb.com/games/mortal-online-2,,,
-Skul: The Hero Slayer,,,127842,515386,Skul: The Hero Slayer,https://www.igdb.com/games/skul-the-hero-slayer,搶先體驗日期,2020-02-18,https://www.igdb.com/games/skul-the-hero-slayer,,,
-Rogue Legacy 2,,,132058,516914,Rogue Legacy 2,https://www.igdb.com/games/rogue-legacy-2,搶先體驗日期,2020-08-18,https://en.wikipedia.org/wiki/Rogue_Legacy_2,,,
-Gunfire Reborn,,,134483,517645,Gunfire Reborn,https://www.igdb.com/games/gunfire-reborn,搶先體驗日期,2020-05-22,https://www.igdb.com/games/gunfire-reborn,,,
-PowerWash Simulator,,,138590,519103,PowerWash Simulator,https://www.igdb.com/games/powerwash-simulator,搶先體驗日期,2021-05-19,https://www.igdb.com/games/powerwash-simulator,,,
+Reventure,,,118922,512565,Reventure,https://www.igdb.com/games/reventure,搶先體驗日期,2018-10-23,https://en.wikipedia.org/wiki/Reventure,,900270,2018-10-23
+Ranch Simulator,,,121087,1366210635,Ranch Simulator,https://www.igdb.com/games/ranch-simulator,搶先體驗日期,2021-03-04,https://www.igdb.com/games/ranch-simulator,,1119730,2021-03-04
+Ratropolis,,,121270,514193,Ratropolis,https://www.igdb.com/games/ratropolis,搶先體驗日期,,,,1108370,2019-11-01
+The Last Spell,,,121501,513769,The Last Spell,https://www.igdb.com/games/the-last-spell,搶先體驗日期,2021-06-03,https://www.igdb.com/games/the-last-spell,,1105670,2021-06-03
+First Class Trouble,,,121898,515486,First Class Trouble,https://www.igdb.com/games/first-class-trouble,搶先體驗日期,,,,953880,2021-04-08
+Medieval Dynasty,,,121998,519492,Medieval Dynasty,https://www.igdb.com/games/medieval-dynasty,搶先體驗日期,2020-09-17,https://www.igdb.com/games/medieval-dynasty,,1129580,2020-09-17
+Teardown,,,122666,514795,Teardown,https://www.igdb.com/games/teardown,搶先體驗日期,2020-10-29,https://www.igdb.com/games/teardown,,1167630,2020-10-29
+Curse of the Dead Gods,,,125373,515072,Curse of the Dead Gods,https://www.igdb.com/games/curse-of-the-dead-gods,搶先體驗日期,2020-03-03,https://www.igdb.com/games/curse-of-the-dead-gods,,1123770,2020-03-03
+Mortal Online 2,,,127546,517282,Mortal Online 2,https://www.igdb.com/games/mortal-online-2,搶先體驗日期,2021-11-23,https://www.igdb.com/games/mortal-online-2,,1170950,2021-11-23
+Skul: The Hero Slayer,,,127842,515386,Skul: The Hero Slayer,https://www.igdb.com/games/skul-the-hero-slayer,搶先體驗日期,2020-02-18,https://www.igdb.com/games/skul-the-hero-slayer,,1147560,2020-02-19
+Rogue Legacy 2,,,132058,516914,Rogue Legacy 2,https://www.igdb.com/games/rogue-legacy-2,搶先體驗日期,2020-08-18,https://en.wikipedia.org/wiki/Rogue_Legacy_2,,1253920,2020-08-18
+King of Crabs,,,133077,518531,King of Crabs,https://www.igdb.com/games/king-of-crabs,搶先體驗日期,,,,1273710,2020-07-03
+Gunfire Reborn,,,134483,517645,Gunfire Reborn,https://www.igdb.com/games/gunfire-reborn,搶先體驗日期,2020-05-22,https://www.igdb.com/games/gunfire-reborn,,1217060,2020-05-22
+PowerWash Simulator,,,138590,519103,PowerWash Simulator,https://www.igdb.com/games/powerwash-simulator,搶先體驗日期,2021-05-19,https://www.igdb.com/games/powerwash-simulator,,1290000,2021-05-19
 Sign of Silence,,,139275,1292045662,Sign of Silence,https://www.igdb.com/games/sign-of-silence,搶先體驗日期,2020-10-01,https://store.steampowered.com/app/1346070,,,
-King Arthur: Knight's Tale,,,139883,417145015,King Arthur: Knight's Tale,https://www.igdb.com/games/king-arthur-knights-tale,搶先體驗日期,2021-01-26,https://www.igdb.com/games/king-arthur-knights-tale,,,
-My Time at Sandrock,,,140427,1480440720,My Time at Sandrock,https://www.igdb.com/games/my-time-at-sandrock,搶先體驗日期,2022-05-25,https://www.igdb.com/games/my-time-at-sandrock,,,
-Mad Games Tycoon 2,,,142661,1997107609,Mad Games Tycoon 2,https://www.igdb.com/games/mad-games-tycoon-2,搶先體驗日期,2021-01-21,https://www.igdb.com/games/mad-games-tycoon-2,,,
-Potion Craft,,,142941,362350179,Potion Craft,https://www.igdb.com/games/potion-craft,搶先體驗日期,2021-09-21,https://www.igdb.com/games/potion-craft,,,
-Weed Shop 3,,,143798,1109340850,Weed Shop 3,https://www.igdb.com/games/weed-shop-3,搶先體驗日期,2021-04-03,https://www.igdb.com/games/weed-shop-3,,,
-Sun Haven,,,144098,1768794134,Sun Haven,https://www.igdb.com/games/sun-haven,搶先體驗日期,2021-06-25,https://www.igdb.com/games/sun-haven,,,
-SANABI,,,144569,1296062304,Sanabi,https://www.igdb.com/games/sanabi,搶先體驗日期,2022-06-20,https://www.igdb.com/games/sanabi,,,
-Against the Storm,,,147519,175235379,Against the Storm,https://www.igdb.com/games/against-the-storm,搶先體驗日期,2021-10-18,https://en.wikipedia.org/wiki/Against_the_Storm_(video_game),,,
-Wartales,,,152257,749092120,Wartales,https://www.igdb.com/games/wartales,搶先體驗日期,2021-12-01,https://en.wikipedia.org/wiki/Wartales,,,
+King Arthur: Knight's Tale,,,139883,417145015,King Arthur: Knight's Tale,https://www.igdb.com/games/king-arthur-knights-tale,搶先體驗日期,2021-01-26,https://www.igdb.com/games/king-arthur-knights-tale,,1157390,2021-01-26
+In Silence,,,140038,2010603021,In Silence,https://www.igdb.com/games/in-silence,搶先體驗日期,,,,1361000,2020-10-16
+My Time at Sandrock,,,140427,1480440720,My Time at Sandrock,https://www.igdb.com/games/my-time-at-sandrock,搶先體驗日期,2022-05-25,https://www.igdb.com/games/my-time-at-sandrock,,1084600,2022-05-26
+Mad Games Tycoon 2,,,142661,1997107609,Mad Games Tycoon 2,https://www.igdb.com/games/mad-games-tycoon-2,搶先體驗日期,2021-01-21,https://www.igdb.com/games/mad-games-tycoon-2,,1342330,2021-01-21
+Potion Craft,,,142941,362350179,Potion Craft,https://www.igdb.com/games/potion-craft,搶先體驗日期,2021-09-21,https://www.igdb.com/games/potion-craft,,1210320,2021-09-21
+Tale of Immortal,,,143166,731378006,Tale of Immortal,https://www.igdb.com/games/tale-of-immortal,搶先體驗日期,,,,1468810,2021-01-27
+Weed Shop 3,,,143798,1109340850,Weed Shop 3,https://www.igdb.com/games/weed-shop-3,搶先體驗日期,2021-04-03,https://www.igdb.com/games/weed-shop-3,,1182110,2021-04-03
+Sun Haven,,,144098,1768794134,Sun Haven,https://www.igdb.com/games/sun-haven,搶先體驗日期,2021-06-25,https://www.igdb.com/games/sun-haven,,1432860,2021-06-25
+SANABI,,,144569,1296062304,Sanabi,https://www.igdb.com/games/sanabi,搶先體驗日期,2022-06-20,https://www.igdb.com/games/sanabi,,1562700,2022-06-20
+Against the Storm,,,147519,175235379,Against the Storm,https://www.igdb.com/games/against-the-storm,搶先體驗日期,2021-10-18,https://en.wikipedia.org/wiki/Against_the_Storm_(video_game),,1336490,2022-11-01
+Vampire: The Masquerade - Bloodhunt,,,152087,1411398523,Vampire: The Masquerade - Bloodhunt,https://www.igdb.com/games/vampire-the-masquerade-bloodhunt,搶先體驗日期,,,,760160,2021-09-07
+Wartales,,,152257,749092120,Wartales,https://www.igdb.com/games/wartales,搶先體驗日期,2021-12-01,https://en.wikipedia.org/wiki/Wartales,,1527950,2021-12-01
 The Cycle: Frontier,,,174521,470840663,The Cycle: Frontier,https://www.igdb.com/games/the-cycle-frontier,搶先體驗日期,2019-08-01,https://en.wikipedia.org/wiki/The_Cycle:_Frontier,,,
-Have a Nice Death,,,185241,375960865,Have a Nice Death,https://www.igdb.com/games/have-a-nice-death,搶先體驗日期,2022-03-08,https://www.igdb.com/games/have-a-nice-death,,,
-Backpack Hero,,,194504,1023917542,Backpack Hero,https://www.igdb.com/games/backpack-hero,搶先體驗日期,2022-08-15,https://en.wikipedia.org/wiki/Backpack_Hero,,,
-Disney Dreamlight Valley,,,198506,1515862749,Disney Dreamlight Valley,https://www.igdb.com/games/disney-dreamlight-valley,搶先體驗日期,2022-09-06,https://www.igdb.com/games/disney-dreamlight-valley,,,
-Brotato,,,199116,743214338,Brotato,https://www.igdb.com/games/brotato,搶先體驗日期,2022-09-27,https://www.igdb.com/games/brotato,,,
-20 Minutes Till Dawn,,,199748,2130534282,20 Minutes Till Dawn,https://www.igdb.com/games/20-minutes-till-dawn,搶先體驗日期,2022-06-08,https://www.igdb.com/games/20-minutes-till-dawn,,,
-ArmA Reforger,,,201789,478407715,Arma Reforger,https://www.igdb.com/games/arma-reforger,搶先體驗日期,2022-05-17,https://www.igdb.com/games/arma-reforger,,,
-Dave the Diver,,,203722,1470211036,Dave the Diver,https://www.igdb.com/games/dave-the-diver,搶先體驗日期,2022-10-27,https://www.igdb.com/games/dave-the-diver,,,
-Demonologist,,,241332,1286840579,Demonologist,https://www.igdb.com/games/demonologist,搶先體驗日期,2023-03-27,https://www.igdb.com/games/demonologist,,,
-Town of Salem 2,,,247531,1238739089,Town of Salem 2,https://www.igdb.com/games/town-of-salem-2,搶先體驗日期,2023-05-26,https://www.igdb.com/games/town-of-salem-2,,,
+Have a Nice Death,,,185241,375960865,Have a Nice Death,https://www.igdb.com/games/have-a-nice-death,搶先體驗日期,2022-03-08,https://www.igdb.com/games/have-a-nice-death,,1740720,2022-03-08
+Backpack Hero,,,194504,1023917542,Backpack Hero,https://www.igdb.com/games/backpack-hero,搶先體驗日期,2022-08-15,https://en.wikipedia.org/wiki/Backpack_Hero,,1970580,2022-08-15
+Disney Dreamlight Valley,,,198506,1515862749,Disney Dreamlight Valley,https://www.igdb.com/games/disney-dreamlight-valley,搶先體驗日期,2022-09-06,https://www.igdb.com/games/disney-dreamlight-valley,,1401590,2022-09-06
+Brotato,,,199116,743214338,Brotato,https://www.igdb.com/games/brotato,搶先體驗日期,2022-09-27,https://www.igdb.com/games/brotato,,1942280,2022-09-27
+20 Minutes Till Dawn,,,199748,2130534282,20 Minutes Till Dawn,https://www.igdb.com/games/20-minutes-till-dawn,搶先體驗日期,2022-06-08,https://www.igdb.com/games/20-minutes-till-dawn,,1966900,2022-06-08
+ArmA Reforger,,,201789,478407715,Arma Reforger,https://www.igdb.com/games/arma-reforger,搶先體驗日期,2022-05-17,https://www.igdb.com/games/arma-reforger,,1874880,2022-05-17
+Marvel Snap,,,202279,1743359147,Marvel Snap,https://www.igdb.com/games/marvel-snap,搶先體驗日期,,,,1997040,2022-10-18
+Dave the Diver,,,203722,1470211036,Dave the Diver,https://www.igdb.com/games/dave-the-diver,搶先體驗日期,2022-10-27,https://www.igdb.com/games/dave-the-diver,,1868140,2022-10-27
+Crimson Snow,,,221719,766247336,Crimson Snow,https://www.igdb.com/games/crimson-snow,搶先體驗日期,,,,2067790,2022-12-07
+Demonologist,,,241332,1286840579,Demonologist,https://www.igdb.com/games/demonologist,搶先體驗日期,2023-03-27,https://www.igdb.com/games/demonologist,,1929610,2023-03-27
+Town of Salem 2,,,247531,1238739089,Town of Salem 2,https://www.igdb.com/games/town-of-salem-2,搶先體驗日期,2023-05-26,https://www.igdb.com/games/town-of-salem-2,,2140510,2023-05-26
