@@ -52,6 +52,38 @@ def read_igdb() -> pd.DataFrame:
     )
 
 
+def read_steam(columns: list[str]) -> pd.DataFrame:
+    """讀 Steam 資料集的指定欄位，外加字串型別的 appID。"""
+    return pd.read_csv(
+        RAW / "steam_games.csv",
+        encoding="utf-8-sig",
+        usecols=["appID", *columns],
+        dtype={"appID": str},
+    )
+
+
+def month_key(rows: pd.DataFrame) -> pd.Series:
+    """榜單的 Year、Month 欄位組成 YYYY-MM。"""
+    return rows["Year"].astype(str) + "-" + rows["Month"].astype(str).str.zfill(2)
+
+
+def add_platform_share(rows: pd.DataFrame) -> pd.DataFrame:
+    """榜單列加上 Avg_viewers_share、Avg_channels_share：除以平台同月總量。"""
+    total = pd.read_csv(RAW / "twitch_global_monthly.csv").rename(
+        columns={"year": "Year"}
+    )
+    merged = rows.merge(
+        total[["Year", "Month", "Avg_viewers", "Avg_channels"]],
+        on=["Year", "Month"],
+        how="left",
+        suffixes=("", "_total"),
+        validate="many_to_one",
+    )
+    for column in ("Avg_viewers", "Avg_channels"):
+        merged[f"{column}_share"] = merged[column] / merged.pop(f"{column}_total")
+    return merged
+
+
 def category_games(igdb: pd.DataFrame) -> pd.Series:
     """分類編號 → igdb_id。一個分類對到多筆時取 Main Game，其次最早發售。"""
     ranked = (
@@ -82,7 +114,7 @@ def match_twitch() -> pd.DataFrame:
     rows["igdb_id"] = rows["twitch_game_id"].map(category_games(igdb))
 
     own_category = igdb.set_index("igdb_id")["twitch_game_id"].str.split("|").str[0]
-    month = rows["Year"].astype(str) + "-" + rows["Month"].astype(str).str.zfill(2)
+    month = month_key(rows)
     for override in read_table(OVERRIDES).fillna("").itertuples():
         hit = (rows["Game"] == override.Game) & month.between(
             override.from_month or "0000-00", override.until_month or "9999-99"

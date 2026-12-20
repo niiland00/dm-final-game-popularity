@@ -5,7 +5,7 @@ Steam 發售月為 0。
 """
 
 import pandas as pd
-from mapping import RAW, read_twitch
+from mapping import add_platform_share, month_key, read_steam, read_twitch
 
 OFFSETS = range(-3, 13)
 CHART_MONTHS = range(1, 13)
@@ -30,12 +30,7 @@ def pick_steam(igdb: pd.DataFrame, steam: pd.DataFrame) -> pd.Series:
 
     評論數是抓取當下的累計值，只用來選編號，不放進輸出。
     """
-    reviews = pd.read_csv(
-        RAW / "steam_games.csv",
-        encoding="utf-8-sig",
-        usecols=["appID", "positive", "negative"],
-        dtype={"appID": str},
-    )
+    reviews = read_steam(["positive", "negative"])
     reviews["total"] = reviews["positive"] + reviews["negative"]
     appids = igdb.set_index("igdb_id")["steam_appid"].str.split("|")
     appids = appids.explode().rename("appID").reset_index()
@@ -53,15 +48,13 @@ def rank200() -> pd.DataFrame:
     """每個月第 200 名的觀眾占比。名次含非遊戲分類，所以從原始榜單取。"""
     raw = read_twitch().sort_values("Rank")
     last = raw.drop_duplicates(["Year", "Month"], keep="last")
-    total = pd.read_csv(RAW / "twitch_global_monthly.csv")
-    merged = last.merge(
-        total.rename(columns={"year": "Year"})[["Year", "Month", "Avg_viewers"]],
-        on=["Year", "Month"],
-        suffixes=("", "_total"),
+    merged = add_platform_share(last)
+    return pd.DataFrame(
+        {
+            "month": month_key(merged),
+            "rank200_viewers_share": merged["Avg_viewers_share"],
+        }
     )
-    month = merged["Year"].astype(str) + "-" + merged["Month"].astype(str).str.zfill(2)
-    share = merged["Avg_viewers"] / merged["Avg_viewers_total"]
-    return pd.DataFrame({"month": month, "rank200_viewers_share": share})
 
 
 def month_of(release: pd.Series, offset: pd.Series) -> pd.Series:

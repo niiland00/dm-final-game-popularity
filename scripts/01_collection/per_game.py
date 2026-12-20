@@ -17,7 +17,7 @@ from typing import Any
 
 import pandas as pd
 import requests
-from mapping import RAW, match_twitch, matched_games
+from mapping import match_twitch, matched_games, read_steam
 
 INTERVAL = 1.0  # 每秒最多一個請求，避免造成對方負擔
 MAX_FAILURES_IN_A_ROW = 10  # 連續失敗這麼多款就檢查網站是否故障
@@ -31,12 +31,7 @@ class FetchError(Exception):
 def select_games() -> pd.DataFrame:
     games = matched_games(match_twitch())
     appids = set(games["steam_appid"].dropna().str.split("|").explode())
-    steam = pd.read_csv(
-        RAW / "steam_games.csv",
-        encoding="utf-8-sig",
-        usecols=["appID", "name", "release_date"],
-        dtype=str,
-    )
+    steam = read_steam(["name", "release_date"])
     games = steam[steam["appID"].isin(appids)].copy()
     games["release_date"] = pd.to_datetime(games["release_date"], format="mixed")
     return games[games["release_date"].dt.year.between(2016, 2023)]

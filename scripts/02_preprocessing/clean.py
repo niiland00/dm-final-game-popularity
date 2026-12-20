@@ -3,7 +3,15 @@
 import re
 
 import pandas as pd
-from mapping import RAW, match_twitch, matched_games, read_twitch
+from mapping import (
+    RAW,
+    add_platform_share,
+    match_twitch,
+    matched_games,
+    month_key,
+    read_steam,
+    read_twitch,
+)
 from per_game import select_games
 
 # 一個 IGDB 欄位拆成多個 0/1 欄位時的前綴
@@ -56,20 +64,9 @@ def clean_twitch(games: pd.DataFrame) -> pd.DataFrame:
     )
     report("Twitch 同款同月份只留一列", len(games), len(unique))
 
-    total = pd.read_csv(RAW / "twitch_global_monthly.csv").rename(
-        columns={"year": "Year"}
-    )
-    merged = unique.merge(
-        total[["Year", "Month", "Avg_viewers", "Avg_channels"]],
-        on=["Year", "Month"],
-        how="left",
-        suffixes=("", "_total"),
-        validate="many_to_one",
-    )
-    for column in ("Avg_viewers", "Avg_channels"):
-        merged[f"{column}_share"] = merged[column] / merged.pop(f"{column}_total")
-    month = merged.pop("Year").astype(str) + "-"
-    merged["Month"] = month + merged["Month"].astype(str).str.zfill(2)
+    merged = add_platform_share(unique)
+    merged["Month"] = month_key(merged)
+    merged = merged.drop(columns="Year")
     first = ["igdb_id", "twitch_game_id", "Game", "Month", "Rank"]
     return merged[first + [c for c in merged.columns if c not in first]]
 
@@ -95,12 +92,7 @@ def clean_igdb(games: pd.DataFrame) -> pd.DataFrame:
 
 def clean_steam() -> pd.DataFrame:
     games = select_games()
-    features = pd.read_csv(
-        RAW / "steam_games.csv",
-        encoding="utf-8-sig",
-        usecols=["appID", *STEAM_FEATURES],
-        dtype={"appID": str},
-    )
+    features = read_steam(STEAM_FEATURES)
     report("Steam 只留研究範圍內的遊戲", len(features), len(games))
     result = games.merge(features, on="appID", validate="one_to_one")
     result["release_date"] = result["release_date"].dt.strftime("%Y-%m-%d")
