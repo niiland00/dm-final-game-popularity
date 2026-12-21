@@ -5,8 +5,8 @@ import itertools
 import matplotlib.pyplot as plt
 import pandas as pd
 from classify_data import MAIN_THRESHOLD
+from classify_models import Fitted
 from plot import AQUA, BLUE, INK, MUTED, ORANGE, percent, save_figure, tint
-from sklearn.tree import DecisionTreeClassifier
 
 VERSIONS = {"month1": "第 1 個月結束時預測", "month3": "第 3 個月結束時預測"}
 COLORS = {"DecisionTree": AQUA, "RandomForest": BLUE, "NaiveBayes": ORANGE}
@@ -133,20 +133,28 @@ def _condition(column: str, label: str, cut: float) -> str:
     return f"{label} 不超過 {cut:.1f}"
 
 
-def _draw_tree(axis, tree: DecisionTreeClassifier, labels: dict[str, str]) -> None:
+def _draw_tree(
+    axis, fitted: Fitted, labels: dict[str, str], horizontal: bool = False
+) -> None:
+    """一棵樹：節點是樣本數與正例比例；加權的樹另標訓練時用的權重。
+
+    horizontal 時根在左、葉在右，葉節點多的樹這樣排版文字才放得下。
+    """
+    tree, raw = fitted.model, fitted.node_counts
     nodes = tree.tree_
-    counts = nodes.value[:, 0, :] * nodes.weighted_n_node_samples[:, None]
+    weighted = tree.class_weight == "balanced"
+    weights = nodes.value[:, 0, :] * nodes.weighted_n_node_samples[:, None]
     leaf_order = itertools.count()
-    position: dict[int, tuple[float, int]] = {}
+    position: dict[int, tuple[float, float]] = {}
 
     def place(node: int, depth: int) -> float:
         left, right = nodes.children_left[node], nodes.children_right[node]
         if left == -1:
-            x = float(next(leaf_order))
+            across = float(next(leaf_order))
         else:
-            x = (place(left, depth + 1) + place(right, depth + 1)) / 2
-        position[node] = (x, -depth)
-        return x
+            across = (place(left, depth + 1) + place(right, depth + 1)) / 2
+        position[node] = (depth * 2.2, -across) if horizontal else (across, -depth)
+        return across
 
     place(0, 0)
     for node, (x, y) in position.items():
@@ -155,50 +163,78 @@ def _draw_tree(axis, tree: DecisionTreeClassifier, labels: dict[str, str]) -> No
             continue
         for child, answer in ((left, "是"), (right, "否")):
             cx, cy = position[child]
-            axis.plot([x, cx], [y - 0.28, cy + 0.28], color=MUTED, linewidth=1)
+            axis.plot([x, cx], [y, cy], color=MUTED, linewidth=1, zorder=1)
             axis.text((x + cx) / 2, (y + cy) / 2, answer, ha="center", va="center",
-                      fontsize=9, color=MUTED, backgroundcolor="white")  # fmt: skip
+                      fontsize=8, color=MUTED, backgroundcolor="white", zorder=2)  # fmt: skip
     for node, (x, y) in position.items():
-        total, positive = counts[node].sum(), counts[node, 1]
+        total, positive = raw[node].sum(), raw[node, 1]
         rate = positive / total
         leaf = nodes.children_left[node] == -1
         if leaf:
-            head = "預測持續上榜" if positive > total - positive else "預測不持續"
+            head = "預測持續上榜" if weights[node].argmax() == 1 else "預測不持續"
         else:
             column = tree.feature_names_in_[nodes.feature[node]]
-            head = (
-                _condition(column, labels.get(column, column), nodes.threshold[node])
-                + "？"
-            )
+            cut = nodes.threshold[node]
+            head = _condition(column, labels.get(column, column), cut) + "？"
         text = f"{head}\n{int(total):,} 款，正例 {rate:.0%}（{int(positive)}）"
+        if weighted:
+            text += f"\n權重 {weights[node].sum():.0f}，正例占 {weights[node, 1] / weights[node].sum():.0%}"
         face = tint(BLUE, 0.1 + 0.6 * rate) if leaf else "white"
-        axis.text(x, y, text, ha="center", va="center", fontsize=9, color=INK, linespacing=1.5,
-                  bbox={"boxstyle": "round,pad=0.45", "facecolor": face,
+        axis.text(x, y, text, ha="center", va="center", fontsize=8 if horizontal else 9,
+                  color=INK, linespacing=1.5, zorder=3,
+                  bbox={"boxstyle": "round,pad=0.4", "facecolor": face,
                         "edgecolor": BLUE if leaf else MUTED, "linewidth": 1})  # fmt: skip
-    axis.set_xlim(-0.7, tree.get_n_leaves() - 0.3)
-    axis.set_ylim(min(y for _, y in position.values()) - 0.6, 0.6)
+    xs, ys = zip(*position.values(), strict=True)
+    margin = (1.3, 0.7) if horizontal else (0.7, 0.6)
+    axis.set_xlim(min(xs) - margin[0], max(xs) + margin[0])
+    axis.set_ylim(min(ys) - margin[1], max(ys) + margin[1])
     axis.axis("off")
 
 
-def decision_trees(trees: dict[str, tuple[DecisionTreeClassifier, dict[str, str]]]):
-    """不做類別加權的決策樹，訓練集的節點樣本數與正例比例。"""
+TreeFits = dict[tuple[str, str], tuple[Fitted, dict[str, str]]]
+
+
+def decision_trees(trees: TreeFits) -> None:
+    """決策樹。不加權的由上而下，加權的葉節點多，改由左而右。"""
     figure, axes = plt.subplots(
         1, 2, figsize=(14, 5), width_ratios=[4, 3], layout="constrained"
     )
     for axis, (version, title) in zip(axes, VERSIONS.items(), strict=True):
-        tree, labels = trees[version]
-        _draw_tree(axis, tree, labels)
-        axis.set_title(
-            f"{title}（{tree.get_n_leaves()} 個葉節點）", loc="left", fontsize=11
-        )
-    root = trees["month1"][0].tree_
+        fitted, labels = trees[version, "none"]
+        _draw_tree(axis, fitted, labels)
+        leaves = fitted.model.get_n_leaves()
+        axis.set_title(f"{title}（{leaves} 個葉節點）", loc="left", fontsize=11)
+    train = trees["month1", "none"][0].node_counts[0]
     save_figure(
         figure,
         "decision_trees",
         "決策樹的切分條件與各節點的正例比例",
-        f"訓練集 {int(root.n_node_samples[0])} 款，正例：相對月份 4–12 至少 6 個月在前 200 名。"
+        f"訓練集 {int(train.sum())} 款，正例：相對月份 4–12 至少 6 個月在前 200 名。"
         "節點框內是樣本數與其中的正例比例；深色的葉節點正例比例高。"
         "樹以訓練資料 5 折交叉驗證挑出修剪強度，不做類別加權。",
+    )  # fmt: skip
+
+    leaf_counts = [
+        trees[version, "balanced"][0].model.get_n_leaves() for version in VERSIONS
+    ]
+    figure, axes = plt.subplots(
+        2, 1, figsize=(26, 0.62 * sum(leaf_counts) + 3),
+        height_ratios=leaf_counts, layout="constrained",
+    )  # fmt: skip
+    for axis, (version, title), leaves in zip(
+        axes, VERSIONS.items(), leaf_counts, strict=True
+    ):
+        fitted, labels = trees[version, "balanced"]
+        _draw_tree(axis, fitted, labels, horizontal=True)
+        axis.set_title(f"{title}（{leaves} 個葉節點）", loc="left", fontsize=12)
+    save_figure(
+        figure,
+        "decision_trees_balanced",
+        "類別加權的決策樹",
+        f"訓練集 {int(train.sum())} 款。類別加權讓正例與負例在訓練時的總權重相等，"
+        f"所以正例每款的權重約是負例的 {train[0] / train[1]:.1f} 倍；節點的「權重」是這個節點裡所有遊戲的權重合計，不是款數，"
+        "切分與預測都看加權後的正例占比，因此樹會為了抓出少數正例切得很細。"
+        "樹以訓練資料 5 折交叉驗證挑出修剪強度。",
     )  # fmt: skip
 
 
@@ -285,7 +321,7 @@ def run(
     predictions: pd.DataFrame,
     importances: pd.DataFrame,
     bootstrap: pd.DataFrame,
-    trees: dict[str, tuple[DecisionTreeClassifier, dict[str, str]]],
+    trees: TreeFits,
 ):
     pr_curves(predictions)
     feature_importance(importances)

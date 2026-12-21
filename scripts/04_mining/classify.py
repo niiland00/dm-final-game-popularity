@@ -204,11 +204,10 @@ def main() -> None:
                     if is_main and algorithm == "DecisionTree":
                         title = f"=== {version} / {balance} ==="
                         trees.append(f"{title}\n{tree_rules(fitted, used)}")
-                        if balance == "none":
-                            drawn_trees[version] = (
-                                fitted.model,
-                                {f.name: f.label for f in used},
-                            )
+                        drawn_trees[version, balance] = (
+                            fitted,
+                            {f.name: f.label for f in used},
+                        )
                     if is_main and algorithm == "RandomForest":
                         ranked = importance(fitted, used)
                         ranked.insert(0, "balance", balance)

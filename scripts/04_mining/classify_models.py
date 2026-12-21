@@ -28,6 +28,8 @@ class Fitted:
     model: object
     # 模型實際看到的欄位名
     columns: list[str]
+    # 只有決策樹有：每個節點經過的訓練遊戲，[負例款數, 正例款數]，不含類別加權
+    node_counts: np.ndarray | None = None
 
 
 def _tree_matrix(data: pd.DataFrame) -> pd.DataFrame:
@@ -101,4 +103,9 @@ def fit_predict(
         },
         index=x.index[test],
     )
-    return Fitted(result, model, list(x.columns))
+    node_counts = None
+    if algorithm == "DecisionTree":
+        reach = model.decision_path(x[train]).T.astype(int)
+        actual = labels[train].to_numpy()
+        node_counts = np.column_stack([reach @ (actual == 0), reach @ (actual == 1)])
+    return Fitted(result, model, list(x.columns), node_counts)

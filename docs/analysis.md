@@ -406,6 +406,10 @@ RandomForest（`rf_importance.csv`、`rf_importance.png`）用各特徵帶來的
 
 ![決策樹的切分條件與各節點的正例比例](../results/classification/decision_trees.png)
 
+類別加權讓正例與負例在訓練時的總權重相等，正例每款的權重約是負例的 6.3 倍。節點標的「權重」是節點內遊戲的權重合計，不是款數。切分與預測都看加權後的正例占比，所以加權的樹為了抓出少數正例，第 1 個月版本切成 19 個葉節點，第 3 個月版本 7 個，比不加權的 4 個與 3 個細得多。圖的葉節點多，由左向右排版，圖寬需放大或捲動閱讀。
+
+![類別加權的決策樹](../results/classification/decision_trees_balanced.png)
+
 和描述分析對照，以下都是訓練集 620 款的數字（`train_positive_rates.csv`）：
 
 | 描述分析的發現 | 訓練集 |
