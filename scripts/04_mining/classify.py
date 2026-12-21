@@ -24,19 +24,10 @@ from classify_data import (
     table,
 )
 from classify_models import BALANCES, MODELS, Fitted, fit_predict
-from igdb_describe import GENRES, THEMES
+from igdb_describe import GENRES, MODES, PERSPECTIVES, THEMES
 from samples import read
 from sklearn.metrics import average_precision_score
 from sklearn.tree import export_text
-
-OTHER_NAMES = {
-    "battle_royale": "大逃殺", "co_operative": "合作",
-    "massively_multiplayer_online_mmo": "大型多人線上", "multiplayer": "多人",
-    "single_player": "單人", "split_screen": "分割畫面", "auditory": "聽覺",
-    "bird_view_isometric": "俯瞰／等角", "first_person": "第一人稱",
-    "side_view": "側視", "text": "文字", "third_person": "第三人稱",
-    "virtual_reality": "虛擬實境",
-}  # fmt: skip
 
 
 def evaluate(result: pd.DataFrame) -> dict:
@@ -185,11 +176,12 @@ def main() -> None:
     plot.setup("classification")
     chosen_games = sample(games)
     part = split(chosen_games)
-    translations = GENRES | THEMES | OTHER_NAMES
+    translations = GENRES | THEMES | MODES | PERSPECTIVES
     third = panel[panel["month_offset"] == 3].set_index("igdb_id")
     listed_m3 = third.loc[chosen_games.index, "in_top200"].astype(int)
 
     metrics, predictions, trees, importances = [], [], [], []
+    drawn_trees = {}
     runs = [(threshold, "zero") for threshold in THRESHOLDS]
     runs += [(MAIN_THRESHOLD, mode) for mode in HYPES_MODES if mode != "zero"]
     for threshold, hypes in runs:
@@ -212,6 +204,11 @@ def main() -> None:
                     if is_main and algorithm == "DecisionTree":
                         title = f"=== {version} / {balance} ==="
                         trees.append(f"{title}\n{tree_rules(fitted, used)}")
+                        if balance == "none":
+                            drawn_trees[version] = (
+                                fitted.model,
+                                {f.name: f.label for f in used},
+                            )
                     if is_main and algorithm == "RandomForest":
                         ranked = importance(fitted, used)
                         ranked.insert(0, "balance", balance)
@@ -264,12 +261,13 @@ def main() -> None:
     plot.save_table(metrics, "metrics")
     # 指標要能從這個檔重算，分數不能四捨五入成同分
     plot.save_table(predictions, "predictions", float_format="%.17g")
-    plot.save_table(bootstrap(predictions), "bootstrap")
+    intervals = bootstrap(predictions)
+    plot.save_table(intervals, "bootstrap")
     plot.save_table(importances, "rf_importance")
     (plot.OUT / "tree_rules.txt").write_text(
         "\n\n".join(trees) + "\n", encoding="utf-8", newline="\n"
     )
-    classify_figures.run(metrics, predictions, importances)
+    classify_figures.run(metrics, predictions, importances, intervals, drawn_trees)
     print(f"輸出到 {plot.OUT}")
 
 

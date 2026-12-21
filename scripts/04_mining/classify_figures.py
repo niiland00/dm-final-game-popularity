@@ -1,9 +1,12 @@
 """分類結果的圖。"""
 
+import itertools
+
 import matplotlib.pyplot as plt
 import pandas as pd
 from classify_data import MAIN_THRESHOLD
-from plot import AQUA, BLUE, MUTED, ORANGE, percent, save_figure
+from plot import AQUA, BLUE, INK, MUTED, ORANGE, percent, save_figure, tint
+from sklearn.tree import DecisionTreeClassifier
 
 VERSIONS = {"month1": "第 1 個月結束時預測", "month3": "第 3 個月結束時預測"}
 COLORS = {"DecisionTree": AQUA, "RandomForest": BLUE, "NaiveBayes": ORANGE}
@@ -121,7 +124,172 @@ def threshold_sensitivity(metrics: pd.DataFrame) -> None:
     )
 
 
-def run(metrics: pd.DataFrame, predictions: pd.DataFrame, importances: pd.DataFrame):
+def _condition(column: str, label: str, cut: float) -> str:
+    """樹裡的切點換回讀者看得懂的單位：觀眾占比取過 log10，頻道數占比是小數。"""
+    if column.startswith("log_viewers_share"):
+        return f"{label} 不超過 {10**cut:.3%}"
+    if column.startswith("channels_share"):
+        return f"{label} 不超過 {cut:.2%}"
+    return f"{label} 不超過 {cut:.1f}"
+
+
+def _draw_tree(axis, tree: DecisionTreeClassifier, labels: dict[str, str]) -> None:
+    nodes = tree.tree_
+    counts = nodes.value[:, 0, :] * nodes.weighted_n_node_samples[:, None]
+    leaf_order = itertools.count()
+    position: dict[int, tuple[float, int]] = {}
+
+    def place(node: int, depth: int) -> float:
+        left, right = nodes.children_left[node], nodes.children_right[node]
+        if left == -1:
+            x = float(next(leaf_order))
+        else:
+            x = (place(left, depth + 1) + place(right, depth + 1)) / 2
+        position[node] = (x, -depth)
+        return x
+
+    place(0, 0)
+    for node, (x, y) in position.items():
+        left, right = nodes.children_left[node], nodes.children_right[node]
+        if left == -1:
+            continue
+        for child, answer in ((left, "是"), (right, "否")):
+            cx, cy = position[child]
+            axis.plot([x, cx], [y - 0.28, cy + 0.28], color=MUTED, linewidth=1)
+            axis.text((x + cx) / 2, (y + cy) / 2, answer, ha="center", va="center",
+                      fontsize=9, color=MUTED, backgroundcolor="white")  # fmt: skip
+    for node, (x, y) in position.items():
+        total, positive = counts[node].sum(), counts[node, 1]
+        rate = positive / total
+        leaf = nodes.children_left[node] == -1
+        if leaf:
+            head = "預測持續上榜" if positive > total - positive else "預測不持續"
+        else:
+            column = tree.feature_names_in_[nodes.feature[node]]
+            head = (
+                _condition(column, labels.get(column, column), nodes.threshold[node])
+                + "？"
+            )
+        text = f"{head}\n{int(total):,} 款，正例 {rate:.0%}（{int(positive)}）"
+        face = tint(BLUE, 0.1 + 0.6 * rate) if leaf else "white"
+        axis.text(x, y, text, ha="center", va="center", fontsize=9, color=INK, linespacing=1.5,
+                  bbox={"boxstyle": "round,pad=0.45", "facecolor": face,
+                        "edgecolor": BLUE if leaf else MUTED, "linewidth": 1})  # fmt: skip
+    axis.set_xlim(-0.7, tree.get_n_leaves() - 0.3)
+    axis.set_ylim(min(y for _, y in position.values()) - 0.6, 0.6)
+    axis.axis("off")
+
+
+def decision_trees(trees: dict[str, tuple[DecisionTreeClassifier, dict[str, str]]]):
+    """不做類別加權的決策樹，訓練集的節點樣本數與正例比例。"""
+    figure, axes = plt.subplots(
+        1, 2, figsize=(14, 5), width_ratios=[4, 3], layout="constrained"
+    )
+    for axis, (version, title) in zip(axes, VERSIONS.items(), strict=True):
+        tree, labels = trees[version]
+        _draw_tree(axis, tree, labels)
+        axis.set_title(
+            f"{title}（{tree.get_n_leaves()} 個葉節點）", loc="left", fontsize=11
+        )
+    root = trees["month1"][0].tree_
+    save_figure(
+        figure,
+        "decision_trees",
+        "決策樹的切分條件與各節點的正例比例",
+        f"訓練集 {int(root.n_node_samples[0])} 款，正例：相對月份 4–12 至少 6 個月在前 200 名。"
+        "節點框內是樣本數與其中的正例比例；深色的葉節點正例比例高。"
+        "樹以訓練資料 5 折交叉驗證挑出修剪強度，不做類別加權。",
+    )  # fmt: skip
+
+
+def confusion_matrices(metrics: pd.DataFrame) -> None:
+    rows = metrics[
+        (metrics["threshold"] == MAIN_THRESHOLD)
+        & (metrics["hypes"] == "zero")
+        & (metrics["version"] == "month1")
+        & (metrics["balance"] == "none")
+    ].set_index("model")
+    figure, axes = plt.subplots(1, 2, figsize=(9, 4.4), layout="constrained")
+    for axis, model in zip(axes, ("RandomForest", "NaiveBayes"), strict=True):
+        row = rows.loc[model]
+        cells = [[row["tn"], row["fp"]], [row["fn"], row["tp"]]]
+        for y, counts in enumerate(cells):
+            for x, count in enumerate(counts):
+                share = count / sum(counts)
+                axis.add_patch(plt.Rectangle((x - 0.5, y - 0.5), 1, 1,
+                               facecolor=tint(BLUE if x == y else ORANGE, 0.1 + 0.75 * share),
+                               edgecolor="white", linewidth=3))  # fmt: skip
+                axis.text(x, y, f"{int(count)}\n該列的 {share:.0%}", ha="center",
+                          va="center", fontsize=11, color=INK, linespacing=1.6)  # fmt: skip
+        axis.set_xlim(-0.5, 1.5)
+        axis.set_ylim(1.5, -0.5)
+        axis.set_xticks([0, 1], ["預測不持續", "預測持續上榜"])
+        axis.set_yticks([0, 1], ["實際不持續", "實際持續上榜"])
+        axis.grid(False)
+        axis.tick_params(length=0)
+        for spine in axis.spines.values():
+            spine.set_visible(False)
+        axis.set_title(
+            f"{model}　精確率 {row['precision']:.0%}，召回率 {row['recall']:.0%}",
+            loc="left", fontsize=11,
+        )  # fmt: skip
+    save_figure(
+        figure,
+        "confusion_matrices",
+        "第 1 個月版本在測試集的混淆矩陣",
+        f"測試集 {int(row['test_games'])} 款，正例 {int(row['test_positives'])} 款。"
+        "不做類別加權、正例門檻 6、期待度空值當 0，預測用模型預設的判定"
+        "（RandomForest 取多數決，NaiveBayes 取機率較大的類別）。",
+    )
+
+
+def model_intervals(bootstrap: pd.DataFrame) -> None:
+    rows = bootstrap[
+        (bootstrap["metric"] == "average_precision") & (bootstrap["balance"] == "none")
+    ].set_index(["version", "model"])
+    figure, axes = plt.subplots(
+        1, 2, figsize=(10, 3.8), sharex=True, layout="constrained"
+    )
+    base = rows.loc[("any", "all_negative")]
+    for axis, (version, title) in zip(axes, VERSIONS.items(), strict=True):
+        names = list(COLORS) + (["listed_month3"] if version == "month3" else [])
+        labels = {"listed_month3": "第 3 個月在榜就猜正例"}
+        for y, name in enumerate(names):
+            row = rows.loc[(version, name)]
+            color = COLORS.get(name, INK)
+            axis.errorbar(row["estimate"], y, xerr=[[row["estimate"] - row["low"]],
+                          [row["high"] - row["estimate"]]], fmt="D" if name in labels else "o",
+                          color=color, capsize=4, markersize=8)  # fmt: skip
+            axis.text(row["high"] + 0.015, y, f"{row['estimate']:.3f}", va="center",
+                      fontsize=9, color=MUTED)  # fmt: skip
+        axis.axvspan(base["low"], base["high"], color=MUTED, alpha=0.15, linewidth=0)
+        axis.axvline(base["estimate"], color=MUTED, linestyle=":", linewidth=1.5)
+        axis.set_yticks(range(len(names)), [labels.get(n, n) for n in names])
+        axis.invert_yaxis()
+        axis.set_xlim(0, 1.05)
+        axis.set_title(title, loc="left", fontsize=11)
+        axis.set_xlabel("PR 曲線下面積")
+        axis.grid(axis="y", visible=False)
+    axes[0].text(base["estimate"] + 0.01, 2.45, "全猜負", fontsize=9, color=MUTED)
+    save_figure(
+        figure,
+        "model_intervals",
+        "各模型 PR 曲線下面積與 95% 區間",
+        "點是測試集的估計值，線是重抽測試集 2,000 次的 95% 區間，不含訓練資料換一批的變動。"
+        "灰色虛線與色帶是全猜負（正例率）的估計與區間。不做類別加權，正例門檻 6。",
+    )
+
+
+def run(
+    metrics: pd.DataFrame,
+    predictions: pd.DataFrame,
+    importances: pd.DataFrame,
+    bootstrap: pd.DataFrame,
+    trees: dict[str, tuple[DecisionTreeClassifier, dict[str, str]]],
+):
     pr_curves(predictions)
     feature_importance(importances)
     threshold_sensitivity(metrics)
+    decision_trees(trees)
+    confusion_matrices(metrics)
+    model_intervals(bootstrap)

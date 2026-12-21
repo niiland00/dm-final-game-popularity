@@ -41,6 +41,15 @@ MODES = {
     "single_player": "單人",
     "split_screen": "分割畫面",
 }
+PERSPECTIVES = {
+    "auditory": "聽覺",
+    "bird_view_isometric": "俯瞰／等角",
+    "first_person": "第一人稱",
+    "side_view": "側視",
+    "text": "文字",
+    "third_person": "第三人稱",
+    "virtual_reality": "虛擬實境",
+}
 
 
 def category_table(games: pd.DataFrame, prefix: str, labels: dict) -> pd.DataFrame:

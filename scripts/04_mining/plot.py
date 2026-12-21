@@ -11,6 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib import font_manager
+from matplotlib.colors import to_rgb
 from matplotlib.ticker import FuncFormatter, NullFormatter
 
 RESULTS = Path(__file__).parents[2] / "results"
@@ -57,6 +58,11 @@ def setup(name: str) -> None:
             "figure.dpi": 150,
         }
     )
+
+
+def tint(color: str, strength: float) -> tuple[float, float, float]:
+    """strength 0 是白、1 是原色，用來表達由淺到深的量。"""
+    return tuple(1 - strength * (1 - channel) for channel in to_rgb(color))
 
 
 def share_ticks(axis, ticks: list[float]) -> None:

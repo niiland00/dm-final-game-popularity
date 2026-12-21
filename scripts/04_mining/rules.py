@@ -4,10 +4,13 @@
 「無」的欄位若也當成項目，項目集組合會爆炸。
 """
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from igdb_describe import GENRES, MODES, PERSPECTIVES, THEMES
+from matplotlib.colors import LinearSegmentedColormap
 from mlxtend.frequent_patterns import apriori, association_rules
-from plot import save_table
+from plot import BLUE, INK, MUTED, percent, save_figure, save_table, tint
 
 PREFIXES = ("genre_", "theme_", "mode_", "perspective_")
 HYPES_TREATMENTS = {"zero": "缺值當 0", "missing": "缺值當缺值"}
@@ -16,6 +19,8 @@ SUPPORTS = (0.02, 0.05)
 # 共同筆數低於這個值的規則標為筆數少
 MIN_COUNT = 30
 TOP_PER_GROUP = 5
+# 散布圖標出提升度最高的幾條穩定規則
+LABELED_RULES = 5
 GROUP = "group="
 
 
@@ -178,6 +183,60 @@ def robustness(high: pd.Series, assignments: pd.DataFrame) -> list[dict]:
     return rows
 
 
+def readable(antecedent: str) -> str:
+    """hypes=低 → 期待度低，genre_adventure → 冒險。"""
+    names = {
+        "genre_": GENRES,
+        "theme_": THEMES,
+        "mode_": MODES,
+        "perspective_": PERSPECTIVES,
+    }
+    items = []
+    for item in antecedent.split(" & "):
+        if item.startswith("hypes="):
+            items.append("期待度" + item.removeprefix("hypes="))
+            continue
+        prefix = next(p for p in names if item.startswith(p))
+        items.append(names[prefix][item.removeprefix(prefix)])
+    return "、".join(items)
+
+
+def scatter(table: pd.DataFrame) -> None:
+    """全部規則的支持度、信賴度與提升度；標號的是穩定規則裡提升度最高的幾條。"""
+    solid = table[(table["few"] == 0) & (table["unstable_lift"] == 0)]
+    best = solid.nlargest(LABELED_RULES, "lift")
+    colors = LinearSegmentedColormap.from_list("lift", [tint(BLUE, 0.15), "#0b3a73"])
+    figure, axis = plt.subplots(figsize=(10, 5.6), layout="constrained")
+    points = axis.scatter(table["support"], table["confidence"], c=table["lift"],
+                          cmap=colors, s=14, alpha=0.75, linewidths=0)  # fmt: skip
+    axis.scatter(best["support"], best["confidence"], s=60, facecolors="none",
+                 edgecolors=INK, linewidths=1.2)  # fmt: skip
+    notes = []
+    for number, row in enumerate(best.itertuples(), start=1):
+        axis.annotate(str(number), (row.support, row.confidence), xytext=(6, 5),
+                      textcoords="offset points", fontsize=10, fontweight="bold")  # fmt: skip
+        notes.append(
+            f"{number}　{readable(row.antecedent)} → {row.group}"
+            f"（{row.count} 款，提升度 {row.lift:.2f}）"
+        )
+    axis.axvline(0.05, color=MUTED, linestyle=":", linewidth=1)
+    axis.text(0.052, 1.0, "支持度 5%", fontsize=9, color=MUTED, va="top")
+    axis.set_xlabel("支持度")
+    axis.set_ylabel("信賴度")
+    axis.xaxis.set_major_formatter(percent)
+    axis.yaxis.set_major_formatter(percent)
+    axis.set_ylim(0, 1.02)
+    figure.colorbar(points, ax=axis, label="提升度", shrink=0.8)
+    save_figure(
+        figure,
+        "rules_scatter",
+        f"關聯規則：支持度、信賴度與提升度（共 {len(table):,} 條）",
+        "期待度空值當 0，最低支持度 2%，結論是熱度曲線群別。顏色是提升度。"
+        f"圈出的是共同筆數至少 30、提升度區間不含 1 的規則中提升度最高的 {LABELED_RULES} 條：\n"
+        + "\n".join(notes),
+    )
+
+
 def run(games: pd.DataFrame, assignments: pd.DataFrame) -> None:
     games = games.set_index("igdb_id").sort_index()
     groups = assignments["group"]
@@ -198,6 +257,8 @@ def run(games: pd.DataFrame, assignments: pd.DataFrame) -> None:
         table = table.sort_values("group", kind="stable")
         save_table(table, f"rules_hypes_{treatment}")
         save_table(top_rules(table), f"top_rules_hypes_{treatment}")
+        if treatment == "zero":
+            scatter(table)
         solid = (table["few"] == 0) & (table["unstable_lift"] == 0)
         summary.append(
             {
