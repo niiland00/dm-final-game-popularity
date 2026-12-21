@@ -174,8 +174,11 @@ def _draw_tree(
             head = "預測持續上榜" if weights[node].argmax() == 1 else "預測不持續"
         else:
             column = tree.feature_names_in_[nodes.feature[node]]
-            cut = nodes.threshold[node]
-            head = _condition(column, labels.get(column, column), cut) + "？"
+            head = _condition(column, labels.get(column, column), nodes.threshold[node])
+            # 缺值（該月不在前 200 名）依訓練時決定的方向走，圖上要標出
+            head += (
+                " 或缺值？" if nodes.missing_go_to_left[node] else "？（缺值走「否」）"
+            )
         text = f"{head}\n{int(total):,} 款，正例 {rate:.0%}（{int(positive)}）"
         if weighted:
             text += f"\n權重 {weights[node].sum():.0f}，正例占 {weights[node, 1] / weights[node].sum():.0%}"
@@ -211,6 +214,7 @@ def decision_trees(trees: TreeFits) -> None:
         "決策樹的切分條件與各節點的正例比例",
         f"訓練集 {int(train.sum())} 款，正例：相對月份 4–12 至少 6 個月在前 200 名。"
         "節點框內是樣本數與其中的正例比例；深色的葉節點正例比例高。"
+        "缺值是該月不在前 200 名；缺值依訓練時決定的方向走，已標在條件上，所以節點的款數包含缺值走到這裡的遊戲。"
         "樹以訓練資料 5 折交叉驗證挑出修剪強度，不做類別加權。",
     )  # fmt: skip
 
@@ -234,6 +238,7 @@ def decision_trees(trees: TreeFits) -> None:
         f"訓練集 {int(train.sum())} 款。類別加權讓正例與負例在訓練時的總權重相等，"
         f"所以正例每款的權重約是負例的 {train[0] / train[1]:.1f} 倍；節點的「權重」是這個節點裡所有遊戲的權重合計，不是款數，"
         "切分與預測都看加權後的正例占比，因此樹會為了抓出少數正例切得很細。"
+        "缺值是該月不在前 200 名，依訓練時決定的方向走，已標在條件上。"
         "樹以訓練資料 5 折交叉驗證挑出修剪強度。",
     )  # fmt: skip
 
@@ -275,7 +280,7 @@ def confusion_matrices(metrics: pd.DataFrame) -> None:
         "第 1 個月版本在測試集的混淆矩陣",
         f"測試集 {int(row['test_games'])} 款，正例 {int(row['test_positives'])} 款。"
         "不做類別加權、正例門檻 6、期待度空值當 0，預測用模型預設的判定"
-        "（RandomForest 取多數決，NaiveBayes 取機率較大的類別）。",
+        "（RandomForest 平均各樹的類別機率後取最大，NaiveBayes 取機率較大的類別）。",
     )
 
 

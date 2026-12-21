@@ -21,6 +21,7 @@ MIN_COUNT = 30
 TOP_PER_GROUP = 5
 # 散布圖標出提升度最高的幾條穩定規則
 LABELED_RULES = 5
+LABEL_OFFSETS = [(11, 8), (11, 8), (11, 8), (-11, 9), (-12, -11)]
 GROUP = "group="
 
 
@@ -213,8 +214,11 @@ def scatter(table: pd.DataFrame) -> None:
                  edgecolors=INK, linewidths=1.2)  # fmt: skip
     notes = []
     for number, row in enumerate(best.itertuples(), start=1):
-        axis.annotate(str(number), (row.support, row.confidence), xytext=(6, 5),
-                      textcoords="offset points", fontsize=10, fontweight="bold")  # fmt: skip
+        # 標號依序換方向，避免相鄰的圈互相壓到
+        offset = LABEL_OFFSETS[(number - 1) % len(LABEL_OFFSETS)]
+        axis.annotate(str(number), (row.support, row.confidence), xytext=offset,
+                      textcoords="offset points", fontsize=10, fontweight="bold",
+                      ha="center", va="center")  # fmt: skip
         notes.append(
             f"{number}　{readable(row.antecedent)} → {row.group}"
             f"（{row.count} 款，提升度 {row.lift:.2f}）"
@@ -232,7 +236,7 @@ def scatter(table: pd.DataFrame) -> None:
         "rules_scatter",
         f"關聯規則：支持度、信賴度與提升度（共 {len(table):,} 條）",
         "期待度空值當 0，最低支持度 2%，結論是熱度曲線群別。顏色是提升度。"
-        f"圈出的是共同筆數至少 30、提升度區間不含 1 的規則中提升度最高的 {LABELED_RULES} 條：\n"
+        f"圈出的是同時符合條件且落在該群的遊戲至少 30 款、提升度區間不含 1 的規則中，提升度最高的 {LABELED_RULES} 條：\n"
         + "\n".join(notes),
     )
 

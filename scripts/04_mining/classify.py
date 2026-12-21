@@ -160,15 +160,44 @@ def importance(fitted: Fitted, chosen: list) -> pd.DataFrame:
     return result.sort_values(["share", "feature"], ascending=[False, True])
 
 
+def _mark_missing(model, rules: str) -> str:
+    """export_text 不標缺值走向：在缺值會走到的那一側的條件行後面加「（含缺值）」。
+
+    條件行出現的順序是先序走訪：節點的「<=」行、左子樹、「>」行、右子樹。
+    """
+    tree = model.tree_
+
+    def sides(node: int):
+        if tree.children_left[node] == -1:
+            return
+        yield node, True
+        yield from sides(tree.children_left[node])
+        yield node, False
+        yield from sides(tree.children_right[node])
+
+    pending = sides(0)
+    lines = []
+    for line in rules.splitlines():
+        if "|--- " in line and "weights:" not in line:
+            node, is_left = next(pending)
+            if tree.missing_go_to_left[node] == is_left:
+                line += "（含缺值）"
+        lines.append(line)
+    return "\n".join(lines)
+
+
 def tree_rules(fitted: Fitted, chosen: list) -> str:
     labels = {f.name: f.label for f in chosen}
     names = [
         labels.get(c, c.replace("game_type_", "版本類型：")) for c in fitted.columns
     ]
     model = fitted.model
-    header = f"ccp_alpha={model.ccp_alpha:.6g}，葉節點 {model.get_n_leaves()} 個"
+    header = (
+        f"ccp_alpha={model.ccp_alpha:.6g}，葉節點 {model.get_n_leaves()} 個。"
+        "缺值（該月不在前 200 名）走標有「含缺值」的一側"
+    )
     rules = export_text(model, feature_names=names, decimals=4, show_weights=True)
-    return f"{header}\n{rules.rstrip()}"
+    return f"{header}\n{_mark_missing(model, rules.rstrip())}"
 
 
 def main() -> None:
