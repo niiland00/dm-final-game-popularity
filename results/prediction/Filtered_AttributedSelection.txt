@@ -1,0 +1,144 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.meta.FilteredClassifier -F "weka.filters.supervised.attribute.AttributeSelection -E \"weka.attributeSelection.CfsSubsetEval -P 1 -E 1\" -S \"weka.attributeSelection.BestFirst -D 1 -N 5\"" -S 1 -W weka.classifiers.trees.RandomForest -- -P 100 -I 100 -num-slots 1 -K 0 -M 1.0 -V 0.001 -S 1
+Relation:     twitch_train
+Instances:    620
+Attributes:   76
+              game_type
+              hypes
+              genre_adventure
+              genre_arcade
+              genre_card_board_game
+              genre_fighting
+              genre_hack_and_slash_beat_em_up
+              genre_indie
+              genre_moba
+              genre_music
+              genre_platform
+              genre_point_and_click
+              genre_puzzle
+              genre_quiz_trivia
+              genre_racing
+              genre_real_time_strategy_rts
+              genre_role_playing_rpg
+              genre_shooter
+              genre_simulator
+              genre_sport
+              genre_strategy
+              genre_tactical
+              genre_turn_based_strategy_tbs
+              genre_visual_novel
+              theme_4x_explore_expand_exploit_and_exterminate
+              theme_action
+              theme_business
+              theme_comedy
+              theme_drama
+              theme_educational
+              theme_fantasy
+              theme_historical
+              theme_horror
+              theme_kids
+              theme_mystery
+              theme_non_fiction
+              theme_open_world
+              theme_party
+              theme_romance
+              theme_sandbox
+              theme_science_fiction
+              theme_stealth
+              theme_survival
+              theme_thriller
+              theme_warfare
+              mode_battle_royale
+              mode_co_operative
+              mode_massively_multiplayer_online_mmo
+              mode_multiplayer
+              mode_single_player
+              mode_split_screen
+              perspective_auditory
+              perspective_bird_view_isometric
+              perspective_first_person
+              perspective_side_view
+              perspective_text
+              perspective_third_person
+              perspective_virtual_reality
+              steam_required_age
+              steam_windows
+              steam_mac
+              steam_linux
+              early_m0_Avg_viewers_share
+              early_m0_Avg_channels_share
+              early_m0_Avg_viewer_ratio
+              early_m0_Streamers
+              early_m0_Peak_viewers
+              early_m0_rank200_viewers_share
+              early_m1_Avg_viewers_share
+              early_m1_Avg_channels_share
+              early_m1_Avg_viewer_ratio
+              early_m1_Streamers
+              early_m1_Peak_viewers
+              early_m1_rank200_viewers_share
+              early_m0_m1_hits
+              persistent_top200
+Test mode:    user supplied test set:  size unknown (reading incrementally)
+
+=== Classifier model (full training set) ===
+
+FilteredClassifier using weka.classifiers.trees.RandomForest -P 100 -I 100 -num-slots 1 -K 0 -M 1.0 -V 0.001 -S 193202195 on data filtered through weka.filters.supervised.attribute.AttributeSelection -E "weka.attributeSelection.CfsSubsetEval -P 1 -E 1" -S "weka.attributeSelection.BestFirst -D 1 -N 5"
+
+Filtered Header
+@relation 'twitch_train-weka.filters.supervised.attribute.AttributeSelection-Eweka.attributeSelection.CfsSubsetEval -P 1 -E 1-Sweka.attributeSelection.BestFirst -D 1 -N 5'
+
+@attribute genre_indie numeric
+@attribute genre_racing numeric
+@attribute mode_multiplayer numeric
+@attribute perspective_auditory numeric
+@attribute early_m0_Avg_viewers_share numeric
+@attribute early_m0_Avg_channels_share numeric
+@attribute early_m0_Streamers numeric
+@attribute early_m1_Avg_viewers_share numeric
+@attribute early_m1_Avg_channels_share numeric
+@attribute early_m1_Peak_viewers numeric
+@attribute early_m0_m1_hits numeric
+@attribute persistent_top200 {no,yes}
+
+@data
+
+
+Classifier Model
+RandomForest
+
+Bagging with 100 iterations and base learner
+
+weka.classifiers.trees.RandomTree -K 0 -M 1.0 -V 0.001 -S 193202195 -do-not-check-capabilities
+
+Time taken to build model: 0.14 seconds
+
+=== Evaluation on test set ===
+
+Time taken to test model on supplied test set: 0.02 seconds
+
+=== Summary ===
+
+Correctly Classified Instances         402               93.4884 %
+Incorrectly Classified Instances        28                6.5116 %
+Kappa statistic                          0.6065
+Mean absolute error                      0.1151
+Root mean squared error                  0.2386
+Relative absolute error                 53.3925 %
+Root relative squared error             76.8173 %
+Total Number of Instances              430     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.982    0.457    0.947      0.982    0.964      0.619    0.902     0.985     no
+                 0.543    0.018    0.781      0.543    0.641      0.619    0.902     0.671     yes
+Weighted Avg.    0.935    0.410    0.929      0.935    0.930      0.619    0.902     0.951     
+
+=== Confusion Matrix ===
+
+   a   b   <-- classified as
+ 377   7 |   a = no
+  21  25 |   b = yes
+

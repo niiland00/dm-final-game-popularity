@@ -1,0 +1,208 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.meta.FilteredClassifier -F "weka.filters.supervised.instance.SpreadSubsample -M 1.0 -X 0.0 -S 1" -S 1 -W weka.classifiers.trees.RandomForest -- -P 100 -I 100 -num-slots 1 -K 0 -M 1.0 -V 0.001 -S 1
+Relation:     twitch_train
+Instances:    620
+Attributes:   76
+              game_type
+              hypes
+              genre_adventure
+              genre_arcade
+              genre_card_board_game
+              genre_fighting
+              genre_hack_and_slash_beat_em_up
+              genre_indie
+              genre_moba
+              genre_music
+              genre_platform
+              genre_point_and_click
+              genre_puzzle
+              genre_quiz_trivia
+              genre_racing
+              genre_real_time_strategy_rts
+              genre_role_playing_rpg
+              genre_shooter
+              genre_simulator
+              genre_sport
+              genre_strategy
+              genre_tactical
+              genre_turn_based_strategy_tbs
+              genre_visual_novel
+              theme_4x_explore_expand_exploit_and_exterminate
+              theme_action
+              theme_business
+              theme_comedy
+              theme_drama
+              theme_educational
+              theme_fantasy
+              theme_historical
+              theme_horror
+              theme_kids
+              theme_mystery
+              theme_non_fiction
+              theme_open_world
+              theme_party
+              theme_romance
+              theme_sandbox
+              theme_science_fiction
+              theme_stealth
+              theme_survival
+              theme_thriller
+              theme_warfare
+              mode_battle_royale
+              mode_co_operative
+              mode_massively_multiplayer_online_mmo
+              mode_multiplayer
+              mode_single_player
+              mode_split_screen
+              perspective_auditory
+              perspective_bird_view_isometric
+              perspective_first_person
+              perspective_side_view
+              perspective_text
+              perspective_third_person
+              perspective_virtual_reality
+              steam_required_age
+              steam_windows
+              steam_mac
+              steam_linux
+              early_m0_Avg_viewers_share
+              early_m0_Avg_channels_share
+              early_m0_Avg_viewer_ratio
+              early_m0_Streamers
+              early_m0_Peak_viewers
+              early_m0_rank200_viewers_share
+              early_m1_Avg_viewers_share
+              early_m1_Avg_channels_share
+              early_m1_Avg_viewer_ratio
+              early_m1_Streamers
+              early_m1_Peak_viewers
+              early_m1_rank200_viewers_share
+              early_m0_m1_hits
+              persistent_top200
+Test mode:    user supplied test set:  size unknown (reading incrementally)
+
+=== Classifier model (full training set) ===
+
+FilteredClassifier using weka.classifiers.trees.RandomForest -P 100 -I 100 -num-slots 1 -K 0 -M 1.0 -V 0.001 -S -797058620 on data filtered through weka.filters.supervised.instance.SpreadSubsample -M 1.0 -X 0.0 -S 193202195
+
+Filtered Header
+@relation twitch_train-weka.filters.supervised.instance.SpreadSubsample-M1.0-X0.0-S193202195
+
+@attribute game_type {Bundle,'Expanded Game',Expansion,Fork,'Main Game',Remake,Remaster,'Standalone Expansion'}
+@attribute hypes numeric
+@attribute genre_adventure numeric
+@attribute genre_arcade numeric
+@attribute genre_card_board_game numeric
+@attribute genre_fighting numeric
+@attribute genre_hack_and_slash_beat_em_up numeric
+@attribute genre_indie numeric
+@attribute genre_moba numeric
+@attribute genre_music numeric
+@attribute genre_platform numeric
+@attribute genre_point_and_click numeric
+@attribute genre_puzzle numeric
+@attribute genre_quiz_trivia numeric
+@attribute genre_racing numeric
+@attribute genre_real_time_strategy_rts numeric
+@attribute genre_role_playing_rpg numeric
+@attribute genre_shooter numeric
+@attribute genre_simulator numeric
+@attribute genre_sport numeric
+@attribute genre_strategy numeric
+@attribute genre_tactical numeric
+@attribute genre_turn_based_strategy_tbs numeric
+@attribute genre_visual_novel numeric
+@attribute theme_4x_explore_expand_exploit_and_exterminate numeric
+@attribute theme_action numeric
+@attribute theme_business numeric
+@attribute theme_comedy numeric
+@attribute theme_drama numeric
+@attribute theme_educational numeric
+@attribute theme_fantasy numeric
+@attribute theme_historical numeric
+@attribute theme_horror numeric
+@attribute theme_kids numeric
+@attribute theme_mystery numeric
+@attribute theme_non_fiction numeric
+@attribute theme_open_world numeric
+@attribute theme_party numeric
+@attribute theme_romance numeric
+@attribute theme_sandbox numeric
+@attribute theme_science_fiction numeric
+@attribute theme_stealth numeric
+@attribute theme_survival numeric
+@attribute theme_thriller numeric
+@attribute theme_warfare numeric
+@attribute mode_battle_royale numeric
+@attribute mode_co_operative numeric
+@attribute mode_massively_multiplayer_online_mmo numeric
+@attribute mode_multiplayer numeric
+@attribute mode_single_player numeric
+@attribute mode_split_screen numeric
+@attribute perspective_auditory numeric
+@attribute perspective_bird_view_isometric numeric
+@attribute perspective_first_person numeric
+@attribute perspective_side_view numeric
+@attribute perspective_text numeric
+@attribute perspective_third_person numeric
+@attribute perspective_virtual_reality numeric
+@attribute steam_required_age numeric
+@attribute steam_windows numeric
+@attribute steam_mac numeric
+@attribute steam_linux numeric
+@attribute early_m0_Avg_viewers_share numeric
+@attribute early_m0_Avg_channels_share numeric
+@attribute early_m0_Avg_viewer_ratio numeric
+@attribute early_m0_Streamers numeric
+@attribute early_m0_Peak_viewers numeric
+@attribute early_m0_rank200_viewers_share numeric
+@attribute early_m1_Avg_viewers_share numeric
+@attribute early_m1_Avg_channels_share numeric
+@attribute early_m1_Avg_viewer_ratio numeric
+@attribute early_m1_Streamers numeric
+@attribute early_m1_Peak_viewers numeric
+@attribute early_m1_rank200_viewers_share numeric
+@attribute early_m0_m1_hits numeric
+@attribute persistent_top200 {no,yes}
+
+@data
+
+
+Classifier Model
+RandomForest
+
+Bagging with 100 iterations and base learner
+
+weka.classifiers.trees.RandomTree -K 0 -M 1.0 -V 0.001 -S -797058620 -do-not-check-capabilities
+
+Time taken to build model: 0.05 seconds
+
+=== Evaluation on test set ===
+
+Time taken to test model on supplied test set: 0.01 seconds
+
+=== Summary ===
+
+Correctly Classified Instances         365               84.8837 %
+Incorrectly Classified Instances        65               15.1163 %
+Kappa statistic                          0.475 
+Mean absolute error                      0.2757
+Root mean squared error                  0.3493
+Relative absolute error                127.831  %
+Root relative squared error            112.4432 %
+Total Number of Instances              430     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.846    0.130    0.982      0.846    0.909      0.526    0.906     0.985     no
+                 0.870    0.154    0.404      0.870    0.552      0.526    0.906     0.697     yes
+Weighted Avg.    0.849    0.133    0.920      0.849    0.871      0.526    0.906     0.954     
+
+=== Confusion Matrix ===
+
+   a   b   <-- classified as
+ 325  59 |   a = no
+   6  40 |   b = yes
+
