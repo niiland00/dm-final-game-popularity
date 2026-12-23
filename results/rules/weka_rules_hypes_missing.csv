@@ -1,0 +1,161 @@
+﻿rank,antecedent,group,group_zh,ant_count,joint_count,support,confidence,baseline,lift
+151,theme_action=yes mode_multiplayer=yes mode_single_player=yes hypes_level=high,multi_month,多月在榜,131,28,0.020275162925416364,0.21374045801526717,0.10354815351194786,2.064164842790797
+12,genre_role_playing_rpg=yes theme_action=yes mode_multiplayer=yes hypes_level=low,short_lived,短暫上榜,48,28,0.020275162925416364,0.5833333333333334,0.33743664011585806,1.7287195994277542
+13,theme_action=yes mode_co_operative=yes perspective_third_person=yes hypes_level=low,short_lived,短暫上榜,48,28,0.020275162925416364,0.5833333333333334,0.33743664011585806,1.7287195994277542
+14,theme_action=yes mode_co_operative=yes mode_multiplayer=yes perspective_third_person=yes hypes_level=low,short_lived,短暫上榜,48,28,0.020275162925416364,0.5833333333333334,0.33743664011585806,1.7287195994277542
+23,genre_indie=yes theme_action=yes hypes_level=high,short_lived,短暫上榜,53,28,0.020275162925416364,0.5283018867924528,0.33743664011585806,1.5656328447647583
+25,genre_indie=yes theme_action=yes mode_single_player=yes hypes_level=high,short_lived,短暫上榜,53,28,0.020275162925416364,0.5283018867924528,0.33743664011585806,1.5656328447647583
+26,theme_action=yes mode_multiplayer=yes mode_single_player=yes perspective_third_person=yes hypes_level=low,short_lived,短暫上榜,53,28,0.020275162925416364,0.5283018867924528,0.33743664011585806,1.5656328447647583
+1,genre_adventure=yes genre_puzzle=yes mode_single_player=yes hypes_level=mid,only_1m,只上榜 1 個月,40,28,0.020275162925416364,0.7,0.4489500362056481,1.5591935483870967
+2,genre_adventure=yes genre_puzzle=yes hypes_level=mid,only_1m,只上榜 1 個月,41,28,0.020275162925416364,0.6829268292682927,0.4489500362056481,1.5211644374508262
+29,genre_adventure=yes theme_action=yes mode_multiplayer=yes mode_single_player=yes hypes_level=low,short_lived,短暫上榜,55,28,0.020275162925416364,0.509090909090909,0.33743664011585806,1.508700741318767
+32,theme_action=yes theme_science_fiction=yes perspective_third_person=yes hypes_level=high,short_lived,短暫上榜,56,28,0.020275162925416364,0.5,0.33743664011585806,1.4817596566523605
+33,genre_adventure=yes theme_action=yes theme_survival=yes mode_single_player=yes perspective_third_person=yes,short_lived,短暫上榜,56,28,0.020275162925416364,0.5,0.33743664011585806,1.4817596566523605
+39,theme_science_fiction=yes mode_single_player=yes perspective_third_person=yes hypes_level=high,short_lived,短暫上榜,57,28,0.020275162925416364,0.49122807017543857,0.33743664011585806,1.455763873202319
+3,genre_indie=yes genre_simulator=yes mode_single_player=yes hypes_level=mid,only_1m,只上榜 1 個月,43,28,0.020275162925416364,0.6511627906976745,0.4489500362056481,1.4504126031507878
+4,genre_simulator=yes genre_strategy=yes hypes_level=mid,only_1m,只上榜 1 個月,45,28,0.020275162925416364,0.6222222222222222,0.4489500362056481,1.3859498207885304
+44,genre_adventure=yes mode_co_operative=yes mode_multiplayer=yes hypes_level=low,short_lived,短暫上榜,60,28,0.020275162925416364,0.4666666666666667,0.33743664011585806,1.3829756795422032
+46,theme_drama=yes,short_lived,短暫上榜,61,28,0.020275162925416364,0.45901639344262296,0.33743664011585806,1.3603039470906917
+47,genre_adventure=yes mode_co_operative=yes hypes_level=low,short_lived,短暫上榜,61,28,0.020275162925416364,0.45901639344262296,0.33743664011585806,1.3603039470906917
+49,theme_action=yes theme_science_fiction=yes mode_multiplayer=yes perspective_third_person=yes,short_lived,短暫上榜,61,28,0.020275162925416364,0.45901639344262296,0.33743664011585806,1.3603039470906917
+5,genre_indie=yes perspective_bird_view_isometric=yes hypes_level=mid,only_1m,只上榜 1 個月,46,28,0.020275162925416364,0.6086956521739131,0.4489500362056481,1.355820476858345
+6,genre_indie=yes genre_simulator=yes theme_survival=yes mode_single_player=yes,only_1m,只上榜 1 個月,46,28,0.020275162925416364,0.6086956521739131,0.4489500362056481,1.355820476858345
+7,genre_indie=yes mode_single_player=yes perspective_bird_view_isometric=yes hypes_level=mid,only_1m,只上榜 1 個月,46,28,0.020275162925416364,0.6086956521739131,0.4489500362056481,1.355820476858345
+8,genre_indie=yes mode_single_player=yes perspective_first_person=yes hypes_level=low,only_1m,只上榜 1 個月,46,28,0.020275162925416364,0.6086956521739131,0.4489500362056481,1.355820476858345
+9,genre_simulator=yes theme_action=yes mode_single_player=yes hypes_level=low,only_1m,只上榜 1 個月,46,28,0.020275162925416364,0.6086956521739131,0.4489500362056481,1.355820476858345
+152,genre_role_playing_rpg=yes mode_multiplayer=yes mode_single_player=yes,multi_month,多月在榜,200,28,0.020275162925416364,0.14,0.10354815351194786,1.3520279720279722
+10,theme_action=yes mode_single_player=yes perspective_first_person=yes hypes_level=low,only_1m,只上榜 1 個月,47,28,0.020275162925416364,0.5957446808510638,0.4489500362056481,1.3269732326698696
+54,genre_role_playing_rpg=yes mode_single_player=yes perspective_first_person=yes,short_lived,短暫上榜,63,28,0.020275162925416364,0.4444444444444444,0.33743664011585806,1.3171196948020982
+11,genre_simulator=yes theme_action=yes theme_survival=yes,only_1m,只上榜 1 個月,48,28,0.020275162925416364,0.5833333333333334,0.4489500362056481,1.2993279569892473
+58,genre_adventure=yes genre_role_playing_rpg=yes genre_shooter=yes,short_lived,短暫上榜,64,28,0.020275162925416364,0.4375,0.33743664011585806,1.2965396995708156
+60,genre_adventure=yes genre_role_playing_rpg=yes genre_shooter=yes theme_action=yes,short_lived,短暫上榜,64,28,0.020275162925416364,0.4375,0.33743664011585806,1.2965396995708156
+61,genre_indie=yes mode_multiplayer=yes hypes_level=low,short_lived,短暫上榜,65,28,0.020275162925416364,0.4307692307692308,0.33743664011585806,1.2765929349620337
+15,genre_indie=yes genre_shooter=yes mode_multiplayer=yes,only_1m,只上榜 1 個月,49,28,0.020275162925416364,0.5714285714285714,0.4489500362056481,1.272811059907834
+16,genre_adventure=yes genre_indie=yes genre_simulator=yes perspective_first_person=yes,only_1m,只上榜 1 個月,49,28,0.020275162925416364,0.5714285714285714,0.4489500362056481,1.272811059907834
+17,genre_role_playing_rpg=yes genre_simulator=yes genre_strategy=yes mode_single_player=yes,only_1m,只上榜 1 個月,49,28,0.020275162925416364,0.5714285714285714,0.4489500362056481,1.272811059907834
+153,theme_action=yes mode_co_operative=yes perspective_third_person=yes,multi_month,多月在榜,214,28,0.020275162925416364,0.1308411214953271,0.10354815351194786,1.2635775439513757
+65,genre_adventure=yes theme_horror=yes theme_survival=yes mode_single_player=yes,short_lived,短暫上榜,66,28,0.020275162925416364,0.42424242424242425,0.33743664011585806,1.2572506177656393
+67,genre_fighting=yes theme_action=yes mode_single_player=yes,short_lived,短暫上榜,67,28,0.020275162925416364,0.417910447761194,0.33743664011585806,1.2384856831721223
+69,genre_adventure=yes theme_fantasy=yes perspective_third_person=yes hypes_level=high,short_lived,短暫上榜,67,28,0.020275162925416364,0.417910447761194,0.33743664011585806,1.2384856831721223
+70,theme_action=yes theme_survival=yes mode_single_player=yes perspective_first_person=yes,short_lived,短暫上榜,67,28,0.020275162925416364,0.417910447761194,0.33743664011585806,1.2384856831721223
+154,theme_open_world=yes,multi_month,多月在榜,220,28,0.020275162925416364,0.12727272727272726,0.10354815351194786,1.2291163382072472
+18,genre_strategy=yes theme_action=yes hypes_level=mid,only_1m,只上榜 1 個月,51,28,0.020275162925416364,0.5490196078431373,0.4489500362056481,1.2228969006957622
+19,genre_adventure=yes genre_simulator=yes genre_strategy=yes mode_single_player=yes,only_1m,只上榜 1 個月,51,28,0.020275162925416364,0.5490196078431373,0.4489500362056481,1.2228969006957622
+75,genre_shooter=yes mode_multiplayer=yes mode_single_player=yes perspective_third_person=yes,short_lived,短暫上榜,68,28,0.020275162925416364,0.4117647058823529,0.33743664011585806,1.220272658419591
+76,theme_action=yes mode_multiplayer=yes perspective_first_person=yes perspective_third_person=yes,short_lived,短暫上榜,68,28,0.020275162925416364,0.4117647058823529,0.33743664011585806,1.220272658419591
+77,genre_fighting=yes mode_single_player=yes,short_lived,短暫上榜,69,28,0.020275162925416364,0.4057971014492754,0.33743664011585806,1.2025875474280028
+79,mode_multiplayer=yes perspective_first_person=yes hypes_level=high,short_lived,短暫上榜,69,28,0.020275162925416364,0.4057971014492754,0.33743664011585806,1.2025875474280028
+80,theme_action=yes theme_horror=yes theme_survival=yes mode_single_player=yes,short_lived,短暫上榜,69,28,0.020275162925416364,0.4057971014492754,0.33743664011585806,1.2025875474280028
+20,genre_strategy=yes genre_tactical=yes mode_single_player=yes,only_1m,只上榜 1 個月,52,28,0.020275162925416364,0.5384615384615384,0.4489500362056481,1.199379652605459
+21,genre_indie=yes genre_role_playing_rpg=yes theme_action=yes theme_fantasy=yes mode_single_player=yes,only_1m,只上榜 1 個月,52,28,0.020275162925416364,0.5384615384615384,0.4489500362056481,1.199379652605459
+155,genre_shooter=yes theme_action=yes mode_single_player=yes,multi_month,多月在榜,227,28,0.020275162925416364,0.12334801762114538,0.10354815351194786,1.191214072271341
+83,theme_action=yes theme_sandbox=yes,short_lived,短暫上榜,70,28,0.020275162925416364,0.4,0.33743664011585806,1.1854077253218887
+84,genre_adventure=yes mode_multiplayer=yes mode_single_player=yes hypes_level=mid,short_lived,短暫上榜,70,28,0.020275162925416364,0.4,0.33743664011585806,1.1854077253218887
+85,genre_role_playing_rpg=yes theme_fantasy=yes mode_multiplayer=yes perspective_third_person=yes,short_lived,短暫上榜,70,28,0.020275162925416364,0.4,0.33743664011585806,1.1854077253218887
+86,genre_adventure=yes genre_role_playing_rpg=yes theme_action=yes theme_open_world=yes perspective_third_person=yes,short_lived,短暫上榜,70,28,0.020275162925416364,0.4,0.33743664011585806,1.1854077253218887
+156,genre_shooter=yes mode_single_player=yes,multi_month,多月在榜,229,28,0.020275162925416364,0.1222707423580786,0.10354815351194786,1.1808104559196262
+22,genre_indie=yes genre_strategy=yes mode_co_operative=yes,only_1m,只上榜 1 個月,53,28,0.020275162925416364,0.5283018867924528,0.4489500362056481,1.1767498478393181
+24,genre_indie=yes genre_strategy=yes mode_co_operative=yes mode_multiplayer=yes,only_1m,只上榜 1 個月,53,28,0.020275162925416364,0.5283018867924528,0.4489500362056481,1.1767498478393181
+87,mode_split_screen=yes,short_lived,短暫上榜,71,28,0.020275162925416364,0.39436619718309857,0.33743664011585806,1.1687118418666504
+90,theme_sandbox=yes mode_multiplayer=yes,short_lived,短暫上榜,71,28,0.020275162925416364,0.39436619718309857,0.33743664011585806,1.1687118418666504
+91,mode_multiplayer=yes mode_split_screen=yes,short_lived,短暫上榜,71,28,0.020275162925416364,0.39436619718309857,0.33743664011585806,1.1687118418666504
+92,theme_fantasy=yes perspective_third_person=yes hypes_level=high,short_lived,短暫上榜,71,28,0.020275162925416364,0.39436619718309857,0.33743664011585806,1.1687118418666504
+93,genre_shooter=yes theme_action=yes mode_multiplayer=yes hypes_level=high,short_lived,短暫上榜,71,28,0.020275162925416364,0.39436619718309857,0.33743664011585806,1.1687118418666504
+96,genre_adventure=yes theme_open_world=yes mode_co_operative=yes mode_multiplayer=yes mode_single_player=yes,short_lived,短暫上榜,71,28,0.020275162925416364,0.39436619718309857,0.33743664011585806,1.1687118418666504
+97,theme_action=yes mode_multiplayer=yes mode_single_player=yes perspective_third_person=yes hypes_level=high,short_lived,短暫上榜,71,28,0.020275162925416364,0.39436619718309857,0.33743664011585806,1.1687118418666504
+157,mode_multiplayer=yes perspective_first_person=yes,multi_month,多月在榜,233,28,0.020275162925416364,0.12017167381974249,0.10354815351194786,1.160539031783667
+98,genre_adventure=yes genre_role_playing_rpg=yes theme_science_fiction=yes,short_lived,短暫上榜,72,28,0.020275162925416364,0.3888888888888889,0.33743664011585806,1.1524797329518361
+99,genre_indie=yes mode_multiplayer=yes perspective_third_person=yes,short_lived,短暫上榜,72,28,0.020275162925416364,0.3888888888888889,0.33743664011585806,1.1524797329518361
+100,genre_shooter=yes mode_multiplayer=yes hypes_level=high,short_lived,短暫上榜,72,28,0.020275162925416364,0.3888888888888889,0.33743664011585806,1.1524797329518361
+101,mode_co_operative=yes mode_single_player=yes perspective_third_person=yes hypes_level=high,short_lived,短暫上榜,72,28,0.020275162925416364,0.3888888888888889,0.33743664011585806,1.1524797329518361
+102,genre_shooter=yes mode_co_operative=yes perspective_third_person=yes,short_lived,短暫上榜,73,28,0.020275162925416364,0.3835616438356164,0.33743664011585806,1.136692339349756
+103,genre_simulator=yes theme_action=yes mode_single_player=yes perspective_first_person=yes,short_lived,短暫上榜,73,28,0.020275162925416364,0.3835616438356164,0.33743664011585806,1.136692339349756
+104,genre_adventure=yes genre_role_playing_rpg=yes theme_open_world=yes mode_single_player=yes perspective_third_person=yes,short_lived,短暫上榜,73,28,0.020275162925416364,0.3835616438356164,0.33743664011585806,1.136692339349756
+105,theme_action=yes theme_open_world=yes mode_co_operative=yes mode_multiplayer=yes mode_single_player=yes,short_lived,短暫上榜,73,28,0.020275162925416364,0.3835616438356164,0.33743664011585806,1.136692339349756
+27,genre_simulator=yes theme_science_fiction=yes mode_single_player=yes,only_1m,只上榜 1 個月,55,28,0.020275162925416364,0.509090909090909,0.4489500362056481,1.1339589442815248
+28,genre_indie=yes genre_simulator=yes theme_action=yes mode_multiplayer=yes,only_1m,只上榜 1 個月,55,28,0.020275162925416364,0.509090909090909,0.4489500362056481,1.1339589442815248
+106,genre_adventure=yes mode_multiplayer=yes hypes_level=mid,short_lived,短暫上榜,74,28,0.020275162925416364,0.3783783783783784,0.33743664011585806,1.1213316320612459
+108,genre_adventure=yes genre_indie=yes mode_single_player=yes perspective_third_person=yes,short_lived,短暫上榜,74,28,0.020275162925416364,0.3783783783783784,0.33743664011585806,1.1213316320612459
+109,genre_adventure=yes theme_open_world=yes mode_co_operative=yes mode_single_player=yes,short_lived,短暫上榜,74,28,0.020275162925416364,0.3783783783783784,0.33743664011585806,1.1213316320612459
+30,genre_simulator=yes theme_science_fiction=yes,only_1m,只上榜 1 個月,56,28,0.020275162925416364,0.5,0.4489500362056481,1.1137096774193547
+31,genre_adventure=yes mode_co_operative=yes mode_multiplayer=yes perspective_bird_view_isometric=yes,only_1m,只上榜 1 個月,56,28,0.020275162925416364,0.5,0.4489500362056481,1.1137096774193547
+110,theme_action=yes theme_open_world=yes mode_co_operative=yes mode_single_player=yes,short_lived,短暫上榜,75,28,0.020275162925416364,0.37333333333333335,0.33743664011585806,1.1063805436337626
+34,genre_indie=yes theme_sandbox=yes,only_1m,只上榜 1 個月,57,28,0.020275162925416364,0.49122807017543857,0.4489500362056481,1.0941709111488398
+35,genre_indie=yes genre_simulator=yes perspective_bird_view_isometric=yes,only_1m,只上榜 1 個月,57,28,0.020275162925416364,0.49122807017543857,0.4489500362056481,1.0941709111488398
+36,genre_adventure=yes genre_indie=yes theme_action=yes perspective_bird_view_isometric=yes,only_1m,只上榜 1 個月,57,28,0.020275162925416364,0.49122807017543857,0.4489500362056481,1.0941709111488398
+37,genre_indie=yes genre_simulator=yes mode_single_player=yes perspective_bird_view_isometric=yes,only_1m,只上榜 1 個月,57,28,0.020275162925416364,0.49122807017543857,0.4489500362056481,1.0941709111488398
+38,genre_role_playing_rpg=yes theme_action=yes mode_multiplayer=yes perspective_bird_view_isometric=yes,only_1m,只上榜 1 個月,57,28,0.020275162925416364,0.49122807017543857,0.4489500362056481,1.0941709111488398
+40,genre_adventure=yes genre_indie=yes theme_action=yes mode_single_player=yes perspective_bird_view_isometric=yes,only_1m,只上榜 1 個月,57,28,0.020275162925416364,0.49122807017543857,0.4489500362056481,1.0941709111488398
+113,genre_adventure=yes theme_fantasy=yes hypes_level=mid,short_lived,短暫上榜,76,28,0.020275162925416364,0.3684210526315789,0.33743664011585806,1.0918229049017394
+114,genre_adventure=yes theme_fantasy=yes mode_single_player=yes hypes_level=mid,short_lived,短暫上榜,76,28,0.020275162925416364,0.3684210526315789,0.33743664011585806,1.0918229049017394
+115,genre_adventure=yes genre_indie=yes perspective_third_person=yes,short_lived,短暫上榜,77,28,0.020275162925416364,0.36363636363636365,0.33743664011585806,1.0776433866562622
+116,genre_sport=yes mode_multiplayer=yes mode_single_player=yes perspective_third_person=yes,short_lived,短暫上榜,78,28,0.020275162925416364,0.358974358974359,0.33743664011585806,1.0638274458016947
+41,genre_adventure=yes mode_co_operative=yes mode_single_player=yes perspective_bird_view_isometric=yes,only_1m,只上榜 1 個月,59,28,0.020275162925416364,0.4745762711864407,0.4489500362056481,1.0570803717878623
+42,genre_role_playing_rpg=yes theme_action=yes theme_fantasy=yes perspective_bird_view_isometric=yes,only_1m,只上榜 1 個月,59,28,0.020275162925416364,0.4745762711864407,0.4489500362056481,1.0570803717878623
+117,theme_action=yes theme_comedy=yes,short_lived,短暫上榜,79,28,0.020275162925416364,0.35443037974683544,0.33743664011585806,1.0503612756016734
+118,genre_indie=yes genre_role_playing_rpg=yes mode_multiplayer=yes,short_lived,短暫上榜,79,28,0.020275162925416364,0.35443037974683544,0.33743664011585806,1.0503612756016734
+121,genre_role_playing_rpg=yes theme_action=yes theme_fantasy=yes mode_co_operative=yes mode_multiplayer=yes mode_single_player=yes,short_lived,短暫上榜,79,28,0.020275162925416364,0.35443037974683544,0.33743664011585806,1.0503612756016734
+43,genre_adventure=yes theme_action=yes theme_horror=yes theme_survival=yes,only_1m,只上榜 1 個月,60,28,0.020275162925416364,0.4666666666666667,0.4489500362056481,1.0394623655913977
+45,genre_platform=yes theme_action=yes mode_single_player=yes perspective_side_view=yes,only_1m,只上榜 1 個月,60,28,0.020275162925416364,0.4666666666666667,0.4489500362056481,1.0394623655913977
+123,genre_adventure=yes genre_puzzle=yes theme_action=yes mode_single_player=yes,short_lived,短暫上榜,80,28,0.020275162925416364,0.35,0.33743664011585806,1.0372317596566523
+158,genre_adventure=yes genre_role_playing_rpg=yes mode_single_player=yes,never_listed,從未上榜,339,28,0.020275162925416364,0.08259587020648967,0.07965242577842144,1.0369536068651113
+124,genre_adventure=yes genre_indie=yes theme_survival=yes,short_lived,短暫上榜,81,28,0.020275162925416364,0.345679012345679,0.33743664011585806,1.0244264292905207
+125,genre_adventure=yes genre_shooter=yes theme_action=yes mode_co_operative=yes,short_lived,短暫上榜,81,28,0.020275162925416364,0.345679012345679,0.33743664011585806,1.0244264292905207
+48,genre_role_playing_rpg=yes genre_simulator=yes theme_action=yes mode_single_player=yes,only_1m,只上榜 1 個月,61,28,0.020275162925416364,0.45901639344262296,0.4489500362056481,1.0224219989423584
+50,genre_adventure=yes genre_indie=yes genre_role_playing_rpg=yes mode_co_operative=yes mode_multiplayer=yes,only_1m,只上榜 1 個月,61,28,0.020275162925416364,0.45901639344262296,0.4489500362056481,1.0224219989423584
+126,genre_adventure=yes genre_puzzle=yes theme_action=yes,short_lived,短暫上榜,82,28,0.020275162925416364,0.34146341463414637,0.33743664011585806,1.0119334240552706
+127,genre_adventure=yes genre_shooter=yes mode_co_operative=yes,short_lived,短暫上榜,82,28,0.020275162925416364,0.34146341463414637,0.33743664011585806,1.0119334240552706
+51,genre_adventure=yes genre_indie=yes genre_role_playing_rpg=yes mode_co_operative=yes,only_1m,只上榜 1 個月,62,28,0.020275162925416364,0.45161290322580644,0.4489500362056481,1.0059313215400623
+129,genre_strategy=yes theme_action=yes perspective_bird_view_isometric=yes,short_lived,短暫上榜,83,28,0.020275162925416364,0.3373493975903614,0.33743664011585806,0.9997414550907493
+130,genre_adventure=yes genre_role_playing_rpg=yes theme_action=yes theme_fantasy=yes mode_multiplayer=yes,short_lived,短暫上榜,83,28,0.020275162925416364,0.3373493975903614,0.33743664011585806,0.9997414550907493
+52,theme_open_world=yes theme_survival=yes,only_1m,只上榜 1 個月,63,28,0.020275162925416364,0.4444444444444444,0.4489500362056481,0.989964157706093
+53,genre_adventure=yes genre_role_playing_rpg=yes theme_survival=yes,only_1m,只上榜 1 個月,63,28,0.020275162925416364,0.4444444444444444,0.4489500362056481,0.989964157706093
+55,genre_simulator=yes theme_action=yes mode_multiplayer=yes perspective_third_person=yes,only_1m,只上榜 1 個月,63,28,0.020275162925416364,0.4444444444444444,0.4489500362056481,0.989964157706093
+131,genre_adventure=yes genre_role_playing_rpg=yes theme_fantasy=yes mode_co_operative=yes mode_multiplayer=yes,short_lived,短暫上榜,84,28,0.020275162925416364,0.3333333333333333,0.33743664011585806,0.9878397711015737
+132,theme_historical=yes,short_lived,短暫上榜,85,28,0.020275162925416364,0.32941176470588235,0.33743664011585806,0.9762181267356729
+56,genre_hack_and_slash_beat_em_up=yes perspective_third_person=yes,only_1m,只上榜 1 個月,64,28,0.020275162925416364,0.4375,0.4489500362056481,0.9744959677419355
+57,theme_comedy=yes mode_multiplayer=yes,only_1m,只上榜 1 個月,64,28,0.020275162925416364,0.4375,0.4489500362056481,0.9744959677419355
+59,genre_hack_and_slash_beat_em_up=yes theme_action=yes perspective_third_person=yes,only_1m,只上榜 1 個月,64,28,0.020275162925416364,0.4375,0.4489500362056481,0.9744959677419355
+134,genre_indie=yes theme_action=yes mode_single_player=yes perspective_third_person=yes,short_lived,短暫上榜,86,28,0.020275162925416364,0.32558139534883723,0.33743664011585806,0.9648667531689791
+160,genre_simulator=yes mode_single_player=yes,never_listed,從未上榜,365,28,0.020275162925416364,0.07671232876712329,0.07965242577842144,0.9630884184308842
+62,genre_shooter=yes theme_science_fiction=yes perspective_first_person=yes,only_1m,只上榜 1 個月,65,28,0.020275162925416364,0.4307692307692308,0.4489500362056481,0.9595037220843673
+63,genre_shooter=yes theme_action=yes theme_science_fiction=yes perspective_first_person=yes,only_1m,只上榜 1 個月,65,28,0.020275162925416364,0.4307692307692308,0.4489500362056481,0.9595037220843673
+135,genre_indie=yes genre_simulator=yes genre_strategy=yes,short_lived,短暫上榜,87,28,0.020275162925416364,0.3218390804597701,0.33743664011585806,0.9537763307187608
+136,genre_strategy=yes theme_action=yes mode_co_operative=yes,short_lived,短暫上榜,87,28,0.020275162925416364,0.3218390804597701,0.33743664011585806,0.9537763307187608
+64,genre_adventure=yes genre_role_playing_rpg=yes theme_action=yes theme_science_fiction=yes,only_1m,只上榜 1 個月,66,28,0.020275162925416364,0.42424242424242425,0.4489500362056481,0.9449657869012708
+66,genre_adventure=yes theme_action=yes theme_open_world=yes mode_co_operative=yes mode_multiplayer=yes,only_1m,只上榜 1 個月,66,28,0.020275162925416364,0.42424242424242425,0.4489500362056481,0.9449657869012708
+68,genre_adventure=yes genre_simulator=yes mode_multiplayer=yes mode_single_player=yes,only_1m,只上榜 1 個月,67,28,0.020275162925416364,0.417910447761194,0.4489500362056481,0.930861819932595
+71,genre_tactical=yes theme_action=yes,only_1m,只上榜 1 個月,68,28,0.020275162925416364,0.4117647058823529,0.4489500362056481,0.9171726755218216
+72,genre_role_playing_rpg=yes theme_survival=yes mode_single_player=yes,only_1m,只上榜 1 個月,68,28,0.020275162925416364,0.4117647058823529,0.4489500362056481,0.9171726755218216
+73,genre_adventure=yes theme_action=yes theme_open_world=yes mode_co_operative=yes,only_1m,只上榜 1 個月,68,28,0.020275162925416364,0.4117647058823529,0.4489500362056481,0.9171726755218216
+74,genre_role_playing_rpg=yes theme_action=yes theme_science_fiction=yes mode_single_player=yes,only_1m,只上榜 1 個月,68,28,0.020275162925416364,0.4117647058823529,0.4489500362056481,0.9171726755218216
+78,genre_role_playing_rpg=yes theme_action=yes perspective_first_person=yes,only_1m,只上榜 1 個月,69,28,0.020275162925416364,0.4057971014492754,0.4489500362056481,0.9038803179055633
+81,genre_adventure=yes theme_action=yes theme_open_world=yes mode_multiplayer=yes mode_single_player=yes,only_1m,只上榜 1 個月,69,28,0.020275162925416364,0.4057971014492754,0.4489500362056481,0.9038803179055633
+141,perspective_bird_view_isometric=yes hypes_level=mid,short_lived,短暫上榜,92,28,0.020275162925416364,0.30434782608695654,0.33743664011585806,0.9019406605710022
+82,theme_action=yes theme_sandbox=yes,only_1m,只上榜 1 個月,70,28,0.020275162925416364,0.4,0.4489500362056481,0.8909677419354839
+88,genre_adventure=yes theme_sandbox=yes,only_1m,只上榜 1 個月,71,28,0.020275162925416364,0.39436619718309857,0.4489500362056481,0.8784189004997727
+89,theme_historical=yes mode_single_player=yes,only_1m,只上榜 1 個月,71,28,0.020275162925416364,0.39436619718309857,0.4489500362056481,0.8784189004997727
+94,genre_adventure=yes theme_action=yes mode_co_operative=yes mode_single_player=yes perspective_first_person=yes,only_1m,只上榜 1 個月,71,28,0.020275162925416364,0.39436619718309857,0.4489500362056481,0.8784189004997727
+95,genre_adventure=yes theme_open_world=yes mode_co_operative=yes mode_multiplayer=yes mode_single_player=yes,only_1m,只上榜 1 個月,71,28,0.020275162925416364,0.39436619718309857,0.4489500362056481,0.8784189004997727
+144,genre_adventure=yes genre_indie=yes theme_horror=yes mode_single_player=yes,short_lived,短暫上榜,96,28,0.020275162925416364,0.2916666666666667,0.33743664011585806,0.8643597997138771
+146,genre_strategy=yes mode_multiplayer=yes mode_single_player=yes perspective_bird_view_isometric=yes,short_lived,短暫上榜,96,28,0.020275162925416364,0.2916666666666667,0.33743664011585806,0.8643597997138771
+107,genre_adventure=yes theme_open_world=yes mode_co_operative=yes mode_single_player=yes,only_1m,只上榜 1 個月,74,28,0.020275162925416364,0.3783783783783784,0.4489500362056481,0.8428073234524848
+148,genre_adventure=yes genre_role_playing_rpg=yes mode_single_player=yes perspective_bird_view_isometric=yes,short_lived,短暫上榜,100,28,0.020275162925416364,0.28,0.33743664011585806,0.829785407725322
+111,theme_stealth=yes,only_1m,只上榜 1 個月,76,28,0.020275162925416364,0.3684210526315789,0.4489500362056481,0.8206281833616298
+112,theme_warfare=yes mode_multiplayer=yes,only_1m,只上榜 1 個月,76,28,0.020275162925416364,0.3684210526315789,0.4489500362056481,0.8206281833616298
+119,theme_fantasy=yes mode_multiplayer=yes mode_single_player=yes perspective_third_person=yes,only_1m,只上榜 1 個月,79,28,0.020275162925416364,0.35443037974683544,0.4489500362056481,0.789465087790935
+120,genre_role_playing_rpg=yes theme_action=yes theme_fantasy=yes mode_co_operative=yes mode_multiplayer=yes mode_single_player=yes,only_1m,只上榜 1 個月,79,28,0.020275162925416364,0.35443037974683544,0.4489500362056481,0.789465087790935
+122,theme_open_world=yes mode_multiplayer=yes perspective_third_person=yes,only_1m,只上榜 1 個月,80,28,0.020275162925416364,0.35,0.4489500362056481,0.7795967741935483
+159,mode_single_player=yes perspective_first_person=yes,multi_month,多月在榜,347,28,0.020275162925416364,0.08069164265129683,0.10354815351194786,0.7792668426674191
+128,genre_role_playing_rpg=yes theme_action=yes theme_fantasy=yes mode_co_operative=yes mode_single_player=yes,only_1m,只上榜 1 個月,82,28,0.020275162925416364,0.34146341463414637,0.4489500362056481,0.7605822187254131
+133,theme_action=yes theme_science_fiction=yes mode_single_player=yes hypes_level=high,only_1m,只上榜 1 個月,85,28,0.020275162925416364,0.32941176470588235,0.4489500362056481,0.7337381404174572
+137,genre_adventure=yes theme_action=yes mode_co_operative=yes hypes_level=high,only_1m,只上榜 1 個月,88,28,0.020275162925416364,0.3181818181818182,0.4489500362056481,0.708724340175953
+138,genre_adventure=yes mode_co_operative=yes mode_multiplayer=yes hypes_level=high,only_1m,只上榜 1 個月,89,28,0.020275162925416364,0.3146067415730337,0.4489500362056481,0.7007611453425153
+139,genre_adventure=yes mode_co_operative=yes mode_single_player=yes hypes_level=high,only_1m,只上榜 1 個月,89,28,0.020275162925416364,0.3146067415730337,0.4489500362056481,0.7007611453425153
+140,theme_action=yes theme_science_fiction=yes hypes_level=high,only_1m,只上榜 1 個月,90,28,0.020275162925416364,0.3111111111111111,0.4489500362056481,0.6929749103942652
+142,genre_adventure=yes genre_role_playing_rpg=yes theme_action=yes theme_open_world=yes,only_1m,只上榜 1 個月,93,28,0.020275162925416364,0.3010752688172043,0.4489500362056481,0.6706208810267082
+143,genre_adventure=yes theme_fantasy=yes mode_single_player=yes hypes_level=high,only_1m,只上榜 1 個月,94,28,0.020275162925416364,0.2978723404255319,0.4489500362056481,0.6634866163349348
+145,genre_role_playing_rpg=yes mode_co_operative=yes mode_multiplayer=yes perspective_third_person=yes,only_1m,只上榜 1 個月,96,28,0.020275162925416364,0.2916666666666667,0.4489500362056481,0.6496639784946237
+147,theme_action=yes theme_fantasy=yes mode_single_player=yes hypes_level=high,only_1m,只上榜 1 個月,96,28,0.020275162925416364,0.2916666666666667,0.4489500362056481,0.6496639784946237
+149,perspective_first_person=yes hypes_level=high,only_1m,只上榜 1 個月,105,28,0.020275162925416364,0.26666666666666666,0.4489500362056481,0.5939784946236558
+150,genre_shooter=yes hypes_level=high,only_1m,只上榜 1 個月,113,28,0.020275162925416364,0.24778761061946902,0.4489500362056481,0.5519269197830431
